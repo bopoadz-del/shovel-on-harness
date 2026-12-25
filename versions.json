@@ -2,5 +2,5 @@
  "python": "3.13",
  "the_shovel": {"repository": "bopoadz-del/the-shovel", "commit": "6ffec2d8302cb30f7a57c23be48828d4197dc47c"},
  "harness": {"repository": "bopoadz-del/universal-kernel-harness", "commit": "3bafc9700cfd2246b01229b9d2727ad318bc76cb", "version": "0.5.0"},
- "store": {"repository": "bopoadz-del/Cerebrum-Blocks-pub", "commit": "b5428bc86dee49f5d994696f808548c6243250f0", "pack": "block_store/packs/kernel_harness"}
+ "store": {"repository": "bopoadz-del/Cerebrum-Blocks-pub", "commit": "0f5fbc1e5de9b74ea8674f7f1612e4e7c862e93c", "pack": "block_store/packs/kernel_harness"}
 }
