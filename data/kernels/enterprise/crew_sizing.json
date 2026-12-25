@@ -1,0 +1,81 @@
+{
+ "name": "crew_sizing",
+ "purpose": "Crews needed to put a quantity in place within a stated duration at a rate per crew-day, rounded up to whole crews, with crew-days, man-hours (crew-days times persons per crew times hours per day) and the duration the fielded crews give. Man-hours need the hours per day and the persons per crew: without them the crews and crew-days are given and man-hours are reported not computed, never 0.",
+ "when_to_use": "Crews needed to put a quantity in place within a stated duration at a rate per crew-day, rounded up to whole crews, with crew-days, man-hours (crew-days times persons per crew times hours per day) and the duration the fielded crews give.",
+ "steps": [
+  "Call enterprise.crews_required (quantity in count, duration_days in days, rate_per_crew_day in count/d) gives crews_required in -",
+  "Call enterprise.crews_required_rounded_up (quantity in count, duration_days in days, rate_per_crew_day in count/d) gives crews_required_rounded_up in -",
+  "Call enterprise.crew_sizing_crew_days (quantity in count, rate_per_crew_day in count/d) gives crew_sizing_crew_days in days",
+  "Call enterprise.man_hours (quantity in count, rate_per_crew_day in count/d, hours_per_day in h/d, crew_size in count) gives man_hours in man-hour",
+  "Call enterprise.duration_for_crews (quantity in count, duration_days in days, rate_per_crew_day in count/d) gives duration_for_crews in days",
+  "Call enterprise.identity_check (quantity in count, duration_days in days, rate_per_crew_day in count/d) gives identity_check in -",
+  "Not for this: A crew size of 0 or less is refused.",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when hours_per_day <= 0: the formula would still give a figure, and there is none (working hours per day must be more than 0)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) <= 0: the formula would still give a figure, and there is none (quantity, duration_days and rate_per_crew_day must all be > 0.)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) > 0 and crew_size <= 0: the formula would still give a figure, and there is none (crew_size, the persons in one crew, must be > 0 when given.)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) > 0 and crews > 0 and crew_size <= 0: the formula would still give a figure, and there is none (crew_size, the persons in one crew, must be > 0 when given.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.crews_required",
+   "inputs": {
+    "quantity": 50.2,
+    "duration_days": 3460.0,
+    "rate_per_crew_day": 10000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.crews_required_rounded_up",
+   "inputs": {
+    "quantity": 50.2,
+    "duration_days": 3460.0,
+    "rate_per_crew_day": 10000.0
+   },
+   "expected": 1.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.crew_sizing_crew_days",
+   "inputs": {
+    "quantity": 13.3,
+    "rate_per_crew_day": 33500.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.man_hours",
+   "inputs": {
+    "quantity": 27.5,
+    "rate_per_crew_day": 187.0,
+    "hours_per_day": 0.00188,
+    "crew_size": 27.5
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.duration_for_crews",
+   "inputs": {
+    "quantity": 13.3,
+    "duration_days": 95100.0,
+    "rate_per_crew_day": 33500.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.identity_check",
+   "inputs": {
+    "quantity": 103.0,
+    "duration_days": 68.2,
+    "rate_per_crew_day": 16.1
+   },
+   "expected": 1098.02,
+   "tolerance": 1.09802e-06
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:crew_sizing (Crew sizing and productivity)"
+}

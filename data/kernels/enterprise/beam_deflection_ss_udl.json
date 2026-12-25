@@ -1,0 +1,25 @@
+{
+ "name": "beam_deflection_ss_udl",
+ "purpose": "Midspan deflection of a simply supported beam under a uniformly distributed load, 5 x w x L^4 / (384 x E x I): 10 kN/m on a 6 m span at 200000 MPa and 80000000 mm4 deflects 10.55 mm, and on 4 m 2.08 mm. Pass the load in kN or kN/m, the span in m, the modulus in MPa and the second moment of area in mm4; the deflection comes back in mm, to 2 decimals, under the key value. A modulus of 100 MPa is taken and 99 is refused; a span of 200 m is taken and 200.5 is refused; a span of 0 or a load of 0 gives 0 mm. Without the second moment of area it asks for it. It does not check the deflection against a span limit.",
+ "when_to_use": "Midspan deflection of a simply supported beam under a uniformly distributed load, 5 x w x L^4 / (384 x E x I): 10 kN/m on a 6 m span at 200000 MPa and 80000000 mm4 deflects 10.55 mm, and on 4 m 2.08 mm.",
+ "steps": [
+  "Call enterprise.beam_deflection_ss_udl (w_kn_m in kN/m, span_m in m, ec_mpa in MPa, i_mm4 in mm4) gives beam_deflection_ss_udl in -",
+  "Not for this: When the beam carries one point load at midspan (beam_deflection_ss_point_load_midspan) or is a cantilever (beam_deflection_cantilever_udl).",
+  "Not for this: When a span limit is to be checked: none is applied.",
+  "Not enterprise.beam_deflection_ss_point_load_midspan: beam_deflection_ss_point_load_midspan is one load at midspan (PL^3/48EI); this one is a load spread over the whole span."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.beam_deflection_ss_udl",
+   "inputs": {
+    "w_kn_m": 0.0,
+    "span_m": 0.304,
+    "ec_mpa": 808.0,
+    "i_mm4": 948000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:beam_deflection_ss_udl (Beam deflection under a uniform load)"
+}

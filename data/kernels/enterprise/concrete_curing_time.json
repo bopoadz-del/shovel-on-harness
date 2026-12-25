@@ -1,0 +1,23 @@
+{
+ "name": "concrete_curing_time",
+ "purpose": "Days for concrete to reach a fraction of its 28-day strength by the ACI 209 strength-gain curve, t = a times the fraction over (1 - b times the fraction); fraction 0.70, a 4 and b 0.85 are labelled defaults. Pass a fraction from 0 to 1 (0% to 100%): -0.1 and 1.01 are refused with a question, and a fraction of exactly 0 is refused; a fraction of 1 gives 26.67 days with the default constants, and with b given as 1, a fraction of 1 is refused as unreachable. No temperature is taken: it assumes standard moist curing.",
+ "when_to_use": "Days for concrete to reach a fraction of its 28-day strength by the ACI 209 strength-gain curve, t = a times the fraction over (1 - b times the fraction); fraction 0.70, a 4 and b 0.85 are labelled defaults.",
+ "steps": [
+  "Call enterprise.days_to_target (target_strength_fraction in fraction, gain_a in ratio, gain_b in ratio) gives days_to_target in days",
+  "Not for this: When a strength in N/mm2 is wanted: it gives days to a fraction of the 28-day strength.",
+  "Do not use enterprise.days_to_target when target_strength_fraction <= 0: the formula would still give a figure, and there is none (target_strength_fraction must be > 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.days_to_target",
+   "inputs": {
+    "target_strength_fraction": 0.00276,
+    "gain_a": 0.00295,
+    "gain_b": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:concrete_curing_time (Concrete curing time)"
+}

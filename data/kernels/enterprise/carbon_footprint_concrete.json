@@ -1,0 +1,31 @@
+{
+ "name": "carbon_footprint_concrete",
+ "purpose": "Embodied carbon of a concrete volume: the volume in m3 times a factor in kgCO2e/m3, given in kgCO2e and in tCO2e. The factor is the supplier's EPD figure when passed, otherwise an indicative table by grade: c20 260, c25 290, c30 320 (used when no grade is passed), c35 350 and c40 390. 50 m3 gives 16000.0 kgCO2e (16.0 t) with no grade, 19500.0 at C40 and 13000.0 at c20; at C45 with 410 passed, 20500.0. Another grade without a factor is refused naming the known ones; a written C32/40 is read as C32 and refused. A volume of 0 gives 0.",
+ "when_to_use": "Embodied carbon of a concrete volume: the volume in m3 times a factor in kgCO2e/m3, given in kgCO2e and in tCO2e.",
+ "steps": [
+  "Call enterprise.total_kgco2e (volume_m3 in m3) gives total_kgco2e in kgCO2e",
+  "Call enterprise.total_tco2e (volume_m3 in m3) gives total_tco2e in tCO2e",
+  "Not for this: When the concrete volume is not yet measured: the volume is an input.",
+  "Not for this: When a project's own figure is wanted: the grade table is indicative, so pass the supplier's own figure as the factor.",
+  "Not for this: A grade written as a pair such as C32/40 is not read."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.total_kgco2e",
+   "inputs": {
+    "volume_m3": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_tco2e",
+   "inputs": {
+    "volume_m3": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:carbon_footprint_concrete (Embodied carbon of concrete)"
+}

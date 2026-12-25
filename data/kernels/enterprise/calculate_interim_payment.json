@@ -1,0 +1,39 @@
+{
+ "name": "calculate_interim_payment",
+ "purpose": "Net payment from one gross valuation less a retention percentage; gives the retention amount and the net.",
+ "when_to_use": "Net payment from one gross valuation less a retention percentage; gives the retention amount and the net.",
+ "steps": [
+  "Call enterprise.gross_valuation (gross_valuation in currency) gives gross_valuation in currency",
+  "Call enterprise.retention_amount (gross_valuation in currency, retention_percent in %) gives retention_amount in currency",
+  "Call enterprise.net_payment (gross_valuation in currency, retention_percent in %) gives net_payment in currency"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.gross_valuation",
+   "inputs": {
+    "gross_valuation": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.retention_amount",
+   "inputs": {
+    "gross_valuation": 0.0,
+    "retention_percent": 2.33
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.net_payment",
+   "inputs": {
+    "gross_valuation": 0.0,
+    "retention_percent": 2.33
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:calculate_interim_payment (Interim payment)"
+}

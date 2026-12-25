@@ -1,0 +1,38 @@
+{
+ "name": "modulus_of_rupture",
+ "purpose": "Flexural tensile strength of concrete from its characteristic strength, by the code given: by default the metric-technical form 2.4 times the square root of f'c in kg/cm2 (in MPa, taking 1 N/mm2 as 10 kg/cm2), with a split-cylinder figure (1.78 times that root) and that split-cylinder figure as a percentage of the compressive; ACI 318-19 and aci318 give ACI 318-19 0.62 times the square root of f'c in MPa; write the code in one of those two forms: per ACI 318-19 and American Concrete Institute give the default form, and Acidic gives the ACI form. The default form is labelled when no code is given.",
+ "when_to_use": "Flexural tensile strength of concrete from its characteristic strength, by the code given: by default the metric-technical form 2.4 times the square root of f'c in kg/cm2 (in MPa, taking 1 N/mm2 as 10 kg/cm2), with a split-cylinder figure (1.78 times that root) and that split-cylinder figure as a percentage of the compressive; ACI 318-19 and aci318 give ACI 318-19 0.62 times the square root of f'c in MPa; write the code in one of those two forms: per ACI 318-19 and American Concrete Institute give the default form, and Acidic gives the ACI form.",
+ "steps": [
+  "Call enterprise.modulus_of_rupture_value (fck_n_mm2 in N/mm2) gives modulus_of_rupture_value in N/mm2",
+  "Call enterprise.split_cylinder_aci_n_mm2 (fck_n_mm2 in N/mm2) gives split_cylinder_aci_n_mm2 in N/mm2",
+  "Call enterprise.tensile_pct_of_compressive (fck_n_mm2 in N/mm2) gives tensile_pct_of_compressive in -",
+  "Not for this: When the code is not named: the metric-technical default form is used and labelled."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.modulus_of_rupture_value",
+   "inputs": {
+    "fck_n_mm2": 5.0
+   },
+   "expected": 1.697,
+   "tolerance": 1.6970000000000002e-09
+  },
+  {
+   "formula": "enterprise.split_cylinder_aci_n_mm2",
+   "inputs": {
+    "fck_n_mm2": 5.0
+   },
+   "expected": 1.259,
+   "tolerance": 1.2589999999999999e-09
+  },
+  {
+   "formula": "enterprise.tensile_pct_of_compressive",
+   "inputs": {
+    "fck_n_mm2": 150.0
+   },
+   "expected": 4.6,
+   "tolerance": 4.6e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:modulus_of_rupture (Concrete modulus of rupture)"
+}

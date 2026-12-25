@@ -1,0 +1,30 @@
+{
+ "name": "design.craft.order_of_work_a_sustainability_assessment",
+ "purpose": "Order of work: a sustainability assessment.",
+ "when_to_use": "Order of work: a sustainability assessment.",
+ "steps": [
+  "Order of work: a sustainability assessment.",
+  "Price the difference a lower-carbon choice makes from the project's own rates.",
+  "List the alternatives with what each saves and what each costs.",
+  "Check them against the rules the project is under, read from its documents."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.total_kgco2e",
+   "inputs": {
+    "volume_m3": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_tco2e",
+   "inputs": {
+    "volume_m3": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack craft note design.craft.order_of_work_a_sustainability_assessment; the platform's own cross-subject rules and job sequences, approved by the platform owner"
+}

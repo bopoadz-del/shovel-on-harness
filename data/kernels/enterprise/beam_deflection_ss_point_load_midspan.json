@@ -1,0 +1,26 @@
+{
+ "name": "beam_deflection_ss_point_load_midspan",
+ "purpose": "Midspan deflection of a simply supported beam under one point load at midspan, P x L^3 / (48 x E x I): 10 kN on a 6 m span at 200000 MPa and 80000000 mm4 deflects 2.81 mm, and on 4 m 0.83 mm. A load off midspan is not what it computes. Pass the load in kN or kN/m, the span in m, the modulus in MPa and the second moment of area in mm4; the deflection comes back in mm, to 2 decimals, under the key value. A modulus of 100 MPa is taken and 99 is refused; a span of 200 m is taken and 200.5 is refused; a span of 0 or a load of 0 gives 0 mm. Without the second moment of area it asks for it. It does not check the deflection against a span limit.",
+ "when_to_use": "Midspan deflection of a simply supported beam under one point load at midspan, P x L^3 / (48 x E x I): 10 kN on a 6 m span at 200000 MPa and 80000000 mm4 deflects 2.81 mm, and on 4 m 0.83 mm.",
+ "steps": [
+  "Call enterprise.beam_deflection_ss_point_load_midspan (p_kn in kN, span_m in m, ec_mpa in MPa, i_mm4 in mm4) gives beam_deflection_ss_point_load_midspan in -",
+  "Not for this: When the load is not at midspan: a load off midspan is not what it computes.",
+  "Not for this: When the load is spread (beam_deflection_ss_udl) or the beam is a cantilever.",
+  "Not for this: When a span limit is to be checked: none is applied.",
+  "Not enterprise.beam_deflection_cantilever_point_load: beam_deflection_cantilever_point_load is a cantilever with the load at its tip (PL^3/3EI, 45.0 mm for the same figures); this one is a beam on two supports loaded at midspan."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.beam_deflection_ss_point_load_midspan",
+   "inputs": {
+    "p_kn": 7860.0,
+    "span_m": 0.0,
+    "ec_mpa": 143.0,
+    "i_mm4": 50.6
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:beam_deflection_ss_point_load_midspan (Beam deflection under a central point load)"
+}

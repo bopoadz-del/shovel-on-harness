@@ -1,0 +1,54 @@
+{
+ "name": "progress_quantity",
+ "purpose": "Planned and actual percent complete of one quantity, the quantity remaining and the progress variance in percent.",
+ "when_to_use": "Planned and actual percent complete of one quantity, the quantity remaining and the progress variance in percent.",
+ "steps": [
+  "Call enterprise.planned_percent (total_qty in count, planned_qty in count) gives planned_percent in %",
+  "Call enterprise.actual_percent (total_qty in count, actual_qty in count) gives actual_percent in %",
+  "Call enterprise.remaining_qty (total_qty in count, actual_qty in count) gives remaining_qty in -",
+  "Call enterprise.progress_variance_percent (total_qty in count, planned_qty in count, actual_qty in count) gives progress_variance_percent in %",
+  "Not for this: A total quantity of 0 or less is refused; an output whose input is not given is left out, never shown as 0.",
+  "Do not use enterprise.planned_percent / enterprise.actual_percent / enterprise.remaining_qty when total_qty <= 0: the formula would still give a figure, and there is none (progress_quantity requires total_qty > 0 \u2014 refuse empty total.)",
+  "Do not use enterprise.planned_percent / enterprise.actual_percent / enterprise.remaining_qty when total_qty > 0: the formula would still give a figure, and there is none (progress_quantity needs planned_qty and/or actual_qty in addition to total_qty \u2014 no invented quantities.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.planned_percent",
+   "inputs": {
+    "total_qty": 1500.0,
+    "planned_qty": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.actual_percent",
+   "inputs": {
+    "total_qty": 1500.0,
+    "actual_qty": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.remaining_qty",
+   "inputs": {
+    "total_qty": 522.0,
+    "actual_qty": 916000.0
+   },
+   "expected": -915478.0,
+   "tolerance": 0.0009154780000000001
+  },
+  {
+   "formula": "enterprise.progress_variance_percent",
+   "inputs": {
+    "total_qty": 13.2,
+    "planned_qty": 962000.0,
+    "actual_qty": 594.0
+   },
+   "expected": -7283378.788,
+   "tolerance": 0.007283378788
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:progress_quantity (Progress and remaining quantity)"
+}

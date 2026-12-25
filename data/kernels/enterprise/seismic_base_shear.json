@@ -1,0 +1,33 @@
+{
+ "name": "seismic_base_shear",
+ "purpose": "Equivalent lateral-force base shear, V = Cs x W. A seismic coefficient passed is Cs, to either code. Otherwise ASCE 7-16 by default: Cs = SDS x Ie / R; to Eurocode: Cs = ag/g x S x 2.5 / q x lambda. SDS and R (ASCE), and ag/g, S and q (Eurocode), belong to the site and the structural system: when the chosen code needs one and it is not given, the call is refused naming it, not guessed. Ie 1.0 (ASCE) and lambda 0.85 (Eurocode) carry a code default, shown as an assumption the caller can change. 5000 kN at SDS 0.8, R 5 and Ie 1.25 gives 0.2 and 1000.0 kN. To Eurocode at ag/g 0.2, S 1.0, q 3.0 and lambda 1.0 gives 0.1667 and 1666.67 kN. A coefficient of 0.1 on 10000 kN gives 1000.0 kN. Only the words ec, eurocode and en select the Eurocode: EC8 is refused in words, not computed to ASCE. The period, the limits on Cs and the distribution up the height are not in it.",
+ "when_to_use": "Equivalent lateral-force base shear, V = Cs x W.",
+ "steps": [
+  "Call enterprise.base_shear_kn (seismic_weight_kn in kN, seismic_coefficient in fraction) gives base_shear_kn in kN",
+  "Call enterprise.seismic_response_coefficient_cs (seismic_coefficient in fraction) gives seismic_response_coefficient_cs in -",
+  "Not for this: When the period, the limits on Cs or the distribution of the force up the height are wanted: none is in it.",
+  "Do not use enterprise.base_shear_kn / enterprise.seismic_response_coefficient_cs when always: the formula would still give a figure, and there is none (ASCE 7-16 base shear needs the site and structural-system value(s) sds, r, which belong to the site and the chosen lateral system and are not assumed. Provide them, or give seismic_coefficient (Cs) directly.)",
+  "Do not use enterprise.base_shear_kn / enterprise.seismic_response_coefficient_cs when always: the formula would still give a figure, and there is none (ASCE 7-16 base shear needs the site and structural-system value(s) r, which belong to the site and the chosen lateral system and are not assumed. Provide them, or give seismic_coefficient (Cs) directly.)",
+  "Do not use enterprise.base_shear_kn / enterprise.seismic_response_coefficient_cs when always: the formula would still give a figure, and there is none (ASCE 7-16 base shear needs the site and structural-system value(s) sds, which belong to the site and the chosen lateral system and are not assumed. Provide them, or give seismic_coefficient (Cs) directly.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.base_shear_kn",
+   "inputs": {
+    "seismic_weight_kn": 0.0,
+    "seismic_coefficient": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.seismic_response_coefficient_cs",
+   "inputs": {
+    "seismic_coefficient": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:seismic_base_shear (Seismic base shear)"
+}

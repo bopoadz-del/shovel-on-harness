@@ -1,0 +1,74 @@
+{
+ "name": "supervision_ratio",
+ "purpose": "Supervisors per discipline and in total, HSE officers and document controllers for the quantities of concrete, steel, piping, cable and area the caller gives, at the quantity per supervisor the caller gives. Only the disciplines with a quantity are reported, and with no quantity at all it refuses. Each discipline's supervisors, the HSE officers and the document controllers are each rounded up to whole persons.",
+ "when_to_use": "Supervisors per discipline and in total, HSE officers and document controllers for the quantities of concrete, steel, piping, cable and area the caller gives, at the quantity per supervisor the caller gives.",
+ "steps": [
+  "Call enterprise.civil_supervisors (concrete_m3 in m3, concrete_m3_per_supervisor in m3) gives civil_supervisors in -",
+  "Call enterprise.structural_supervisors (structural_steel_t in t, steel_t_per_supervisor in t) gives structural_supervisors in -",
+  "Call enterprise.piping_supervisors (piping_dia_inch in in, dia_inch_per_supervisor in in) gives piping_supervisors in -",
+  "Call enterprise.electrical_supervisors (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, cable_km_per_supervisor in km) gives electrical_supervisors in -",
+  "Call enterprise.general_supervisors (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, area_m2 in m2, area_m2_per_supervisor in m2) gives general_supervisors in -",
+  "Not for this: Without a discipline's quantity per supervisor, the supervisors per HSE officer or the staff per document controller, it asks for them and assumes none.",
+  "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when always: the formula would still give a figure, and there is none (no quantity given: give at least one discipline's quantity)",
+  "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when area_m2 > 0 and area_m2 > 0: the formula would still give a figure, and there is none (project supervision ratios not given)",
+  "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when concrete_m3 > 0 and concrete_m3 > 0: the formula would still give a figure, and there is none (project supervision ratios not given)",
+  "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when electrical_cable_km > 0 and electrical_cable_km > 0: the formula would still give a figure, and there is none (project supervision ratios not given)",
+  "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when piping_dia_inch > 0 and piping_dia_inch > 0: the formula would still give a figure, and there is none (project supervision ratios not given)",
+  "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when structural_steel_t > 0 and structural_steel_t > 0: the formula would still give a figure, and there is none (project supervision ratios not given)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.civil_supervisors",
+   "inputs": {
+    "concrete_m3": 0.0,
+    "concrete_m3_per_supervisor": 124000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.structural_supervisors",
+   "inputs": {
+    "structural_steel_t": 0.0,
+    "steel_t_per_supervisor": 1000000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.piping_supervisors",
+   "inputs": {
+    "piping_dia_inch": 0.0,
+    "dia_inch_per_supervisor": 1750.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.electrical_supervisors",
+   "inputs": {
+    "concrete_m3": 1800.0,
+    "structural_steel_t": 0.0,
+    "piping_dia_inch": 17400.0,
+    "electrical_cable_km": 0.0,
+    "cable_km_per_supervisor": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.general_supervisors",
+   "inputs": {
+    "concrete_m3": 72700.0,
+    "structural_steel_t": 288.0,
+    "piping_dia_inch": 414000.0,
+    "electrical_cable_km": 18600.0,
+    "area_m2": 0.0,
+    "area_m2_per_supervisor": 36300.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:supervision_ratio (Supervision manpower)"
+}

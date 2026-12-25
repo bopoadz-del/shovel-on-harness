@@ -1,0 +1,23 @@
+{
+ "name": "beam_moment_point_load",
+ "purpose": "Largest bending moment of a simply supported beam under one point load: P x a x b / L under the load, a and b being its distances from the two supports, or P x L / 4 at midspan when no position is passed. 50 kN on 6 m gives 75.0 kN.m at midspan and 66.667 kN.m at 2 m from the left; a load on the support (6 m on a 6 m span) gives 0.0. A position off the span (7 m on 6 m) is refused, and a span of 0 is refused.",
+ "when_to_use": "Largest bending moment of a simply supported beam under one point load: P x a x b / L under the load, a and b being its distances from the two supports, or P x L / 4 at midspan when no position is passed. 50 kN on 6 m gives 75.0 kN.m at midspan and 66.667 kN.m at 2 m from the left; a load on the support (6 m on a 6 m span) gives 0.0.",
+ "steps": [
+  "Call enterprise.beam_moment_point_load_max_moment_kn_m (point_load_kn in kN, span_m in m) gives beam_moment_point_load_max_moment_kn_m in kN.m",
+  "Not for this: It is for a simply supported beam only.",
+  "Do not use enterprise.beam_moment_point_load_max_moment_kn_m when span_m <= 0: the formula would still give a figure, and there is none (span_m must be > 0.)",
+  "Do not use enterprise.beam_moment_point_load_max_moment_kn_m when span_m > 0 and point_load_kn >= 0 and distance_from_left_m >= 0 and distance_from_left_m > span_m: the formula would still give a figure, and there is none (distance_from_left_m must lie on the span [0, span_m].)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.beam_moment_point_load_max_moment_kn_m",
+   "inputs": {
+    "point_load_kn": 0.0,
+    "span_m": 0.276
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:beam_moment_point_load (Beam bending moment under a point load)"
+}

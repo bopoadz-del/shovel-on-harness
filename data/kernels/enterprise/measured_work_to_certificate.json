@@ -1,0 +1,81 @@
+{
+ "name": "measured_work_to_certificate",
+ "purpose": "Amount due on a certificate from a measured item: value the quantity done to date at its unit rate, then add the materials on site, take retention on the work at the contract rate up to its limit, and deduct what earlier certificates certified; when they certified more than is now due the amount due is negative.",
+ "when_to_use": "Amount due on a certificate from a measured item: value the quantity done to date at its unit rate, then add the materials on site, take retention on the work at the contract rate up to its limit, and deduct what earlier certificates certified; when they certified more than is now due the amount due is negative.",
+ "steps": [
+  "Step 1: Quantity times unit rate: enterprise.unit_cost_total_total_cost.",
+  "Step 2: Interim payment to date: enterprise.gross_to_date, enterprise.retention_to_date, enterprise.advance_recovery_to_date, enterprise.net_to_date, enterprise.amount_due, enterprise.previously_certified. Takes work_value_to_date from step 1 (total_cost).",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when always: the formula would still give a figure, and there is none (previously_certified is required (the net total of earlier certificates; 0 for the first), or previous_work_value (the value of their work before deductions); neither has a default.)",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when always: the formula would still give a figure, and there is none (Give the earlier certificates once: previously_certified (net, after deductions) or previous_work_value (before deductions), not both.)",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when materials_on_site != 0 and min(work_value_to_date, materials_on_site, previously_certified) >= 0 and (retention_percent + 0) >= 0 and (retention_percent + 0) <= 100 and advance_recovery_limit >= 0: the formula would still give a figure, and there is none (advance_recovery_limit is given without advance_recovery_percent: give the contract's rate of recovery.)",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when materials_on_site == 0 and min(work_value_to_date, 0, previously_certified) >= 0 and (retention_percent + 0) >= 0 and (retention_percent + 0) <= 100 and advance_recovery_limit >= 0: the formula would still give a figure, and there is none (advance_recovery_limit is given without advance_recovery_percent: give the contract's rate of recovery.)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.unit_cost_total_total_cost",
+   "inputs": {
+    "quantity": 1850.0,
+    "unit_rate": 42.5
+   },
+   "expected": 78625.0,
+   "tolerance": 7.8625e-05
+  },
+  {
+   "formula": "enterprise.gross_to_date",
+   "inputs": {
+    "work_value_to_date": 78625.0,
+    "materials_on_site": 6000.0
+   },
+   "expected": 84625.0,
+   "tolerance": 8.462500000000001e-05
+  },
+  {
+   "formula": "enterprise.retention_to_date",
+   "inputs": {
+    "work_value_to_date": 78625.0,
+    "retention_percent": 10.0
+   },
+   "expected": 7862.5,
+   "tolerance": 7.8625e-06
+  },
+  {
+   "formula": "enterprise.advance_recovery_to_date",
+   "inputs": {
+    "work_value_to_date": 78625.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.net_to_date",
+   "inputs": {
+    "work_value_to_date": 78625.0,
+    "retention_percent": 10.0,
+    "materials_on_site": 6000.0
+   },
+   "expected": 76762.5,
+   "tolerance": 7.67625e-05
+  },
+  {
+   "formula": "enterprise.amount_due",
+   "inputs": {
+    "work_value_to_date": 78625.0,
+    "retention_percent": 10.0,
+    "previously_certified": 50000.0,
+    "materials_on_site": 6000.0
+   },
+   "expected": 26762.5,
+   "tolerance": 2.67625e-05
+  },
+  {
+   "formula": "enterprise.previously_certified",
+   "inputs": {
+    "previously_certified": 50000.0
+   },
+   "expected": 50000.0,
+   "tolerance": 5e-05
+  }
+ ],
+ "source": "the-shovel teaching pack chain measured_work_to_certificate"
+}

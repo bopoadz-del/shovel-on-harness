@@ -1,0 +1,25 @@
+{
+ "name": "beam_deflection_cantilever_point_load",
+ "purpose": "Tip deflection of a cantilever under a point load at its free end, P x L^3 / (3 x E x I): 10 kN on a 6 m cantilever at 200000 MPa and 80000000 mm4 deflects 45.0 mm, and on 4 m 13.33 mm. Pass the load in kN or kN/m, the span in m, the modulus in MPa and the second moment of area in mm4; the deflection comes back in mm, to 2 decimals, under the key value. A modulus of 100 MPa is taken and 99 is refused; a span of 200 m is taken and 200.5 is refused; a span of 0 or a load of 0 gives 0 mm. Without the second moment of area it asks for it. It does not check the deflection against a span limit.",
+ "when_to_use": "Tip deflection of a cantilever under a point load at its free end, P x L^3 / (3 x E x I): 10 kN on a 6 m cantilever at 200000 MPa and 80000000 mm4 deflects 45.0 mm, and on 4 m 13.33 mm.",
+ "steps": [
+  "Call enterprise.beam_deflection_cantilever_point_load (p_kn in kN, span_m in m, ec_mpa in MPa, i_mm4 in mm4) gives beam_deflection_cantilever_point_load in -",
+  "Not for this: When the load is spread along the cantilever (beam_deflection_cantilever_udl) or the beam is supported at both ends.",
+  "Not for this: When the deflection is to be judged against a span limit: it only gives the deflection, no limit is applied.",
+  "Not enterprise.beam_deflection_cantilever_udl: beam_deflection_cantilever_udl is the same cantilever under a load spread along it (w x L^4 / 8EI); this one is a single load at the tip."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.beam_deflection_cantilever_point_load",
+   "inputs": {
+    "p_kn": 0.0,
+    "span_m": 0.0676,
+    "ec_mpa": 100.0,
+    "i_mm4": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:beam_deflection_cantilever_point_load (Cantilever deflection under a point load)"
+}

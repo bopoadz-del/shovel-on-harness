@@ -1,0 +1,38 @@
+{
+ "name": "dewatering_well_point_spacing",
+ "purpose": "Well-point spacing and stages from the soil's permeability in m/s and the drawdown in m: above 0.001 coarse sand or gravel at 1.5 m, above 0.0001 medium sand at 1.2 m, above 0.00001 fine sand at 0.9 m, and anything lower silty sand at 0.6 m with vacuum well points to consider; each bound itself falls in the finer soil, so 0.001 is medium sand. One stage per 5 m of drawdown, rounded up: 5 m is 1 stage and 5.1 m is 2; 12 m at 0.00001 is 3 stages at 0.6 m, and 18 m is 4 stages, past the 3-stage limit of 15 m, where a deep-well system is the note. A drawdown of 0 gives 0 stages. The well-point diameter is passed back, 0.05 m when none is passed, and does not change the spacing.",
+ "when_to_use": "Well-point spacing and stages from the soil's permeability in m/s and the drawdown in m: above 0.001 coarse sand or gravel at 1.5 m, above 0.0001 medium sand at 1.2 m, above 0.00001 fine sand at 0.9 m, and anything lower silty sand at 0.6 m with vacuum well points to consider; each bound itself falls in the finer soil, so 0.001 is medium sand.",
+ "steps": [
+  "Call enterprise.stages_needed (required_drawdown_m in m) gives stages_needed in -",
+  "Call enterprise.max_depth_capacity_m (required_drawdown_m in m) gives max_depth_capacity_m in m",
+  "Call enterprise.well_point_spacing_m (soil_permeability_m_s in m/s) gives well_point_spacing_m in m",
+  "Not for this: It does not design a deep-well system: past 15 m of drawdown it only notes that one is needed."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.stages_needed",
+   "inputs": {
+    "required_drawdown_m": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.max_depth_capacity_m",
+   "inputs": {
+    "required_drawdown_m": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.well_point_spacing_m",
+   "inputs": {
+    "soil_permeability_m_s": 1e-12
+   },
+   "expected": 0.6,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:dewatering_well_point_spacing (Well-point spacing for dewatering)"
+}

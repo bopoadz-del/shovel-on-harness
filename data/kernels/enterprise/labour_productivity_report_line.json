@@ -1,0 +1,194 @@
+{
+ "name": "labour_productivity_report_line",
+ "purpose": "One work package's line of a labour productivity report: budget man-hours for one unit (budget hours over budget quantity, or as given); quantity this period (to date less previous); hours to date; actual man-hours for one unit this period and to date; budget allowance this period and to date (quantity times the budget man-hours for one unit); variance as the allowance less the actual hours, so hours saved are positive; forecast man-hours (only with a forecast target rate); man-hours at forecast quantity at budget rate; percent complete to date and this period; the productivity factor this period and to date (actual hours over the allowance: below 1 means fewer hours than allowed, above 1 more); and, with the project total given, each allowance as a percent of it. Figures only: no band, no tolerance and no word such as good or low. A quantity this period of 0 or less leaves the period figures unworked with the reason.",
+ "when_to_use": "One work package's line of a labour productivity report: budget man-hours for one unit (budget hours over budget quantity, or as given); quantity this period (to date less previous); hours to date; actual man-hours for one unit this period and to date; budget allowance this period and to date (quantity times the budget man-hours for one unit); variance as the allowance less the actual hours, so hours saved are positive; forecast man-hours (only with a forecast target rate); man-hours at forecast quantity at budget rate; percent complete to date and this period; the productivity factor this period and to date (actual hours over the allowance: below 1 means fewer hours than allowed, above 1 more); and, with the project total given, each allowance as a percent of it.",
+ "steps": [
+  "Call enterprise.quantity_this_period (quantity_to_date in count, quantity_to_date_previous in count) gives quantity_this_period in count",
+  "Call enterprise.hours_to_date (hours_this_period in man-hour, hours_to_date_previous in man-hour) gives hours_to_date in man-hour",
+  "Call enterprise.actual_manhours_per_unit_this_period (quantity_to_date in count, quantity_to_date_previous in count, hours_this_period in man-hour) gives actual_manhours_per_unit_this_period in man-hour",
+  "Call enterprise.actual_manhours_per_unit_to_date (quantity_to_date in count, hours_this_period in man-hour, hours_to_date_previous in man-hour) gives actual_manhours_per_unit_to_date in man-hour",
+  "Call enterprise.budget_allowance_this_period (quantity_to_date in count, quantity_to_date_previous in count, budget_manhours_per_unit in man-hour) gives budget_allowance_this_period in man-hour",
+  "Call enterprise.budget_allowance_to_date (quantity_to_date in count, budget_manhours_per_unit in man-hour) gives budget_allowance_to_date in man-hour",
+  "Call enterprise.variance_this_period (quantity_to_date in count, quantity_to_date_previous in count, hours_this_period in man-hour, budget_manhours_per_unit in man-hour) gives variance_this_period in man-hour",
+  "Call enterprise.variance_to_date (quantity_to_date in count, hours_this_period in man-hour, hours_to_date_previous in man-hour, budget_manhours_per_unit in man-hour) gives variance_to_date in man-hour",
+  "Call enterprise.forecast_manhours (forecast_quantity in count, forecast_target_manhours_per_unit in man-hour) gives forecast_manhours in man-hour",
+  "Call enterprise.manhours_at_forecast_quantity_budget_rate (forecast_quantity in count, budget_manhours_per_unit in man-hour) gives manhours_at_forecast_quantity_budget_rate in man-hour",
+  "Call enterprise.percent_complete_to_date (quantity_to_date in count, forecast_quantity in count) gives percent_complete_to_date in %",
+  "Call enterprise.percent_complete_this_period (quantity_to_date in count, quantity_to_date_previous in count, forecast_quantity in count) gives percent_complete_this_period in %",
+  "Call enterprise.productivity_factor_this_period (quantity_to_date in count, quantity_to_date_previous in count, hours_this_period in man-hour, budget_manhours_per_unit in man-hour) gives productivity_factor_this_period in -",
+  "Call enterprise.productivity_factor_to_date (quantity_to_date in count, hours_this_period in man-hour, hours_to_date_previous in man-hour, budget_manhours_per_unit in man-hour) gives productivity_factor_to_date in -",
+  "Call enterprise.allowance_this_period_percent_of_project (quantity_to_date in count, quantity_to_date_previous in count, budget_manhours_per_unit in man-hour, project_total_manhours_at_forecast in man-hour) gives allowance_this_period_percent_of_project in %",
+  "Call enterprise.allowance_to_date_percent_of_project (quantity_to_date in count, budget_manhours_per_unit in man-hour, project_total_manhours_at_forecast in man-hour) gives allowance_to_date_percent_of_project in %",
+  "Not for this: Hours and quantity must be on the same quantity basis (the reconciled measured quantity); never compare hours on different quantities.",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when always: the formula would still give a figure, and there is none (budget man-hours for one unit not given, and not both budget hours and budget quantity)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when budget_manhours_per_unit <= 0: the formula would still give a figure, and there is none (budget man-hours for one unit must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when budget_quantity <= 0: the formula would still give a figure, and there is none (budget quantity must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when forecast_quantity <= 0: the formula would still give a figure, and there is none (forecast quantity must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when forecast_quantity_previous <= 0: the formula would still give a figure, and there is none (forecast quantity at the previous report must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when project_total_manhours_at_forecast <= 0: the formula would still give a figure, and there is none (project's total man-hours at forecast quantity at budget rate must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date <= 0 and (quantity_to_date - quantity_to_date_previous) <= 0 and (quantity_to_date - quantity_to_date_previous) == (quantity_to_date - quantity_to_date_previous) and forecast_quantity_previous != 0 and project_total_manhours_at_forecast == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date <= 0 and (quantity_to_date - quantity_to_date_previous) <= 0 and (quantity_to_date - quantity_to_date_previous) == (quantity_to_date - quantity_to_date_previous) and forecast_quantity_previous == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.quantity_this_period",
+   "inputs": {
+    "quantity_to_date": 2000.0,
+    "quantity_to_date_previous": 967000.0
+   },
+   "expected": -965000.0,
+   "tolerance": 0.000965
+  },
+  {
+   "formula": "enterprise.hours_to_date",
+   "inputs": {
+    "hours_this_period": 0.0,
+    "hours_to_date_previous": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.actual_manhours_per_unit_this_period",
+   "inputs": {
+    "quantity_to_date": 150.0,
+    "quantity_to_date_previous": 83.9,
+    "hours_this_period": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.actual_manhours_per_unit_to_date",
+   "inputs": {
+    "quantity_to_date": 194000.0,
+    "hours_this_period": 0.0,
+    "hours_to_date_previous": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.budget_allowance_this_period",
+   "inputs": {
+    "quantity_to_date": 392.0,
+    "quantity_to_date_previous": 228.0,
+    "budget_manhours_per_unit": 13.1
+   },
+   "expected": 2148.4,
+   "tolerance": 2.1484e-06
+  },
+  {
+   "formula": "enterprise.budget_allowance_to_date",
+   "inputs": {
+    "quantity_to_date": 0.0,
+    "budget_manhours_per_unit": 131.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.variance_this_period",
+   "inputs": {
+    "quantity_to_date": 25800.0,
+    "quantity_to_date_previous": 19600.0,
+    "hours_this_period": 485000.0,
+    "budget_manhours_per_unit": 39.7
+   },
+   "expected": -238859.99999999997,
+   "tolerance": 0.00023885999999999997
+  },
+  {
+   "formula": "enterprise.variance_to_date",
+   "inputs": {
+    "quantity_to_date": 0.0,
+    "hours_this_period": 660000.0,
+    "hours_to_date_previous": 660000.0,
+    "budget_manhours_per_unit": 13300.0
+   },
+   "expected": -1320000.0,
+   "tolerance": 0.00132
+  },
+  {
+   "formula": "enterprise.forecast_manhours",
+   "inputs": {
+    "forecast_quantity": 26.2,
+    "forecast_target_manhours_per_unit": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.manhours_at_forecast_quantity_budget_rate",
+   "inputs": {
+    "forecast_quantity": 131.0,
+    "budget_manhours_per_unit": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.percent_complete_to_date",
+   "inputs": {
+    "quantity_to_date": 0.0,
+    "forecast_quantity": 11.9
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.percent_complete_this_period",
+   "inputs": {
+    "quantity_to_date": 22.9,
+    "quantity_to_date_previous": 799000.0,
+    "forecast_quantity": 30.9
+   },
+   "expected": -2585686.4077669904,
+   "tolerance": 0.0025856864077669905
+  },
+  {
+   "formula": "enterprise.productivity_factor_this_period",
+   "inputs": {
+    "quantity_to_date": 150.0,
+    "quantity_to_date_previous": 83.9,
+    "hours_this_period": 0.0,
+    "budget_manhours_per_unit": 67900.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.productivity_factor_to_date",
+   "inputs": {
+    "quantity_to_date": 194000.0,
+    "hours_this_period": 0.0,
+    "hours_to_date_previous": 0.0,
+    "budget_manhours_per_unit": 1000000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.allowance_this_period_percent_of_project",
+   "inputs": {
+    "quantity_to_date": 183.0,
+    "quantity_to_date_previous": 59.3,
+    "budget_manhours_per_unit": 24.5,
+    "project_total_manhours_at_forecast": 54700.0
+   },
+   "expected": 5.540493601462523,
+   "tolerance": 5.540493601462524e-09
+  },
+  {
+   "formula": "enterprise.allowance_to_date_percent_of_project",
+   "inputs": {
+    "quantity_to_date": 0.0,
+    "budget_manhours_per_unit": 122.0,
+    "project_total_manhours_at_forecast": 96300.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:labour_productivity_report_line (Labour productivity report line)"
+}

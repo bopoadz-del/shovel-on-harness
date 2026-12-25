@@ -1,0 +1,96 @@
+{
+ "name": "programme_to_crew_productivity",
+ "purpose": "The crew plan a programme window implies: run the plumbing programme for the stated floors with the given stage rates and fixed days to get its window in working days, size the crews to deliver the stated quantity inside that window at the given crew-day rate, then read the productivity per man-hour that crew plan implies.",
+ "when_to_use": "The crew plan a programme window implies: run the plumbing programme for the stated floors with the given stage rates and fixed days to get its window in working days, size the crews to deliver the stated quantity inside that window at the given crew-day rate, then read the productivity per man-hour that crew plan implies.",
+ "steps": [
+  "Step 1: Plumbing installation programme. There is no formula for it here: work it out with your own arithmetic and say so.",
+  "Step 2: Crew sizing and productivity: enterprise.crews_required, enterprise.crews_required_rounded_up, enterprise.crew_sizing_crew_days, enterprise.man_hours, enterprise.duration_for_crews, enterprise.identity_check. Takes duration_days from step 1 (total_days).",
+  "Step 3: Quantity, productivity, manpower and duration: enterprise.productivity, enterprise.required_manpower, enterprise.manhours_required, enterprise.daily_required_production, enterprise.duration, enterprise.productivity_manpower_duration_total_cost, enterprise.crew_cost_per_day, enterprise.manhours. Takes man_hours from step 2 (man_hours).",
+  "Not for this: The stage rates, fixed days, crew rate, hours and crew size are the caller's; none is assumed.",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when hours_per_day <= 0: the formula would still give a figure, and there is none (working hours per day must be more than 0)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) <= 0: the formula would still give a figure, and there is none (quantity, duration_days and rate_per_crew_day must all be > 0.)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) > 0 and crew_size <= 0: the formula would still give a figure, and there is none (crew_size, the persons in one crew, must be > 0 when given.)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) > 0 and crews > 0 and crew_size <= 0: the formula would still give a figure, and there is none (crew_size, the persons in one crew, must be > 0 when given.)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when always: the formula would still give a figure, and there is none (productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days).)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when crew_cost_per_day <= 0: the formula would still give a figure, and there is none (productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days).)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when crew_cost_per_day <= 0 and day_rate <= 0 and gang_cost_per_day <= 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days: the formula would still give a figure, and there is none (The remaining duration must be greater than zero; 0.0 was given, so it cannot be used.)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when crew_cost_per_day <= 0 and day_rate <= 0 and gang_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days: the formula would still give a figure, and there is none (The remaining duration must be greater than zero; 0.0 was given, so it cannot be used.)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when crew_cost_per_day <= 0 and day_rate > 0 and man_hours <= 0 and man_hours == man_hours: the formula would still give a figure, and there is none (The man-hours must be greater than zero; 0.0 was given, so it cannot be used.)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when crew_cost_per_day <= 0 and day_rate > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) <= 0 and (quantity_executed / man_hours) == (quantity_executed / man_hours): the formula would still give a figure, and there is none (The labour productivity must be greater than zero; 0.0 was given, so it cannot be used.)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when crew_cost_per_day <= 0 and day_rate > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days: the formula would still give a figure, and there is none (The remaining duration must be greater than zero; 0.0 was given, so it cannot be used.)",
+  "Do not use enterprise.productivity / enterprise.required_manpower / enterprise.manhours_required when crew_cost_per_day > 0: the formula would still give a figure, and there is none (productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days).)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.crews_required",
+   "inputs": {
+    "quantity": 34000.0,
+    "duration_days": 291.0,
+    "rate_per_crew_day": 55.0
+   },
+   "expected": 2.124,
+   "tolerance": 2.124e-09
+  },
+  {
+   "formula": "enterprise.crews_required_rounded_up",
+   "inputs": {
+    "quantity": 34000.0,
+    "duration_days": 291.0,
+    "rate_per_crew_day": 55.0
+   },
+   "expected": 3.0,
+   "tolerance": 3.0000000000000004e-09
+  },
+  {
+   "formula": "enterprise.crew_sizing_crew_days",
+   "inputs": {
+    "quantity": 34000.0,
+    "rate_per_crew_day": 55.0
+   },
+   "expected": 618.18,
+   "tolerance": 6.181799999999999e-07
+  },
+  {
+   "formula": "enterprise.man_hours",
+   "inputs": {
+    "quantity": 34000.0,
+    "rate_per_crew_day": 55.0,
+    "hours_per_day": 8.0,
+    "crew_size": 6.0
+   },
+   "expected": 29672.7,
+   "tolerance": 2.96727e-05
+  },
+  {
+   "formula": "enterprise.duration_for_crews",
+   "inputs": {
+    "quantity": 34000.0,
+    "duration_days": 291.0,
+    "rate_per_crew_day": 55.0
+   },
+   "expected": 206.06,
+   "tolerance": 2.0606e-07
+  },
+  {
+   "formula": "enterprise.identity_check",
+   "inputs": {
+    "quantity": 34000.0,
+    "duration_days": 291.0,
+    "rate_per_crew_day": 55.0
+   },
+   "expected": 48015.0,
+   "tolerance": 4.8015e-05
+  },
+  {
+   "formula": "enterprise.productivity",
+   "inputs": {
+    "quantity_executed": 34000.0,
+    "man_hours": 29672.7
+   },
+   "expected": 1.145834,
+   "tolerance": 1.145834e-09
+  }
+ ],
+ "source": "the-shovel teaching pack chain programme_to_crew_productivity"
+}

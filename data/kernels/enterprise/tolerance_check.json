@@ -1,0 +1,51 @@
+{
+ "name": "tolerance_check",
+ "purpose": "Whether a measured value lies within a specified value plus or minus its tolerances, with the deviation, the two limits and the margin left (negative when outside); the minus tolerance is the plus one when not given, and the specified value and tolerance are asked for, never assumed.",
+ "when_to_use": "Whether a measured value lies within a specified value plus or minus its tolerances, with the deviation, the two limits and the margin left (negative when outside); the minus tolerance is the plus one when not given, and the specified value and tolerance are asked for, never assumed.",
+ "steps": [
+  "Call enterprise.deviation (measured in ratio, specified in ratio) gives deviation in same unit as specified",
+  "Call enterprise.lower_limit (specified in ratio, tolerance_plus in ratio) gives lower_limit in same unit as specified",
+  "Call enterprise.upper_limit (specified in ratio, tolerance_plus in ratio) gives upper_limit in same unit as specified",
+  "Call enterprise.margin (measured in ratio, specified in ratio, tolerance_plus in ratio) gives margin in same unit as specified"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.deviation",
+   "inputs": {
+    "measured": -1000000000.0,
+    "specified": 938000.0
+   },
+   "expected": -1000938000.0,
+   "tolerance": 1.000938
+  },
+  {
+   "formula": "enterprise.lower_limit",
+   "inputs": {
+    "specified": -1000000000.0,
+    "tolerance_plus": 757000.0
+   },
+   "expected": -1000757000.0,
+   "tolerance": 1.0007570000000001
+  },
+  {
+   "formula": "enterprise.upper_limit",
+   "inputs": {
+    "specified": -1000000000.0,
+    "tolerance_plus": 0.0
+   },
+   "expected": -1000000000.0,
+   "tolerance": 1.0
+  },
+  {
+   "formula": "enterprise.margin",
+   "inputs": {
+    "measured": -1000000000.0,
+    "specified": 938000.0,
+    "tolerance_plus": 171.0
+   },
+   "expected": -1000937829.0,
+   "tolerance": 1.0009378290000002
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:tolerance_check (Tolerance check)"
+}

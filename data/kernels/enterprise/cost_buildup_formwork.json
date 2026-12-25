@@ -1,0 +1,98 @@
+{
+ "name": "cost_buildup_formwork",
+ "purpose": "Selling price per square metre of formwork and the value of a given area: the shuttering supply price written off over the caller's number of uses, scaffold hire over the cycle days, labour hours per m2 at the labour rate, crane time at the caller's crane output per hour, then an indirect percent and a margin percent (margin on selling price, both written as percents, 15 for 15 percent).",
+ "when_to_use": "Selling price per square metre of formwork and the value of a given area: the shuttering supply price written off over the caller's number of uses, scaffold hire over the cycle days, labour hours per m2 at the labour rate, crane time at the caller's crane output per hour, then an indirect percent and a margin percent (margin on selling price, both written as percents, 15 for 15 percent).",
+ "steps": [
+  "Call enterprise.shuttering_per_m2 (shuttering_supply_per_m2 in currency/m2, shuttering_uses in count) gives shuttering_per_m2 in currency/m2",
+  "Call enterprise.scaffolding_per_m2 (scaffolding_per_m2_day in currency/m2/day, cycle_days in days) gives scaffolding_per_m2 in currency/m2",
+  "Call enterprise.material_per_m2 (shuttering_supply_per_m2 in currency/m2, shuttering_uses in count, scaffolding_per_m2_day in currency/m2/day, cycle_days in days) gives material_per_m2 in currency/m2",
+  "Call enterprise.labour_per_m2 (labour_mhr_m2 in man-hour/m2, labour_rate_per_hr in currency/h) gives labour_per_m2 in currency/m2",
+  "Call enterprise.selling_price_per_m2 (shuttering_supply_per_m2 in currency/m2, shuttering_uses in count, scaffolding_per_m2_day in currency/m2/day, cycle_days in days, labour_mhr_m2 in man-hour/m2, labour_rate_per_hr in currency/h, crane_rate_per_hr in currency/h, crane_output_m2_hr in m2/h, indirect_percent in %, margin_percent in %) gives selling_price_per_m2 in currency/m2",
+  "Call enterprise.total_for_area (area_m2 in m2, shuttering_supply_per_m2 in currency/m2, shuttering_uses in count, scaffolding_per_m2_day in currency/m2/day, cycle_days in days, labour_mhr_m2 in man-hour/m2, labour_rate_per_hr in currency/h, crane_rate_per_hr in currency/h, crane_output_m2_hr in m2/h, indirect_percent in %, margin_percent in %) gives total_for_area in currency",
+  "Not for this: When the area of formwork is not yet measured: the area is an input; it prices, it does not measure.",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.00288 reads as a fraction, and margin_percent is in percent: write 0.288 for 0.288 percent.)",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.444 reads as a fraction, and indirect_percent is in percent: write 44.4 for 44.4 percent.)",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (indirect_percent 0.00669 reads as a fraction, and indirect_percent is in percent: write 0.669 for 0.669 percent. margin_percent 0.378 reads as a fraction, and margin_percent is in percent: write 37.8 for 37.8 percent.)",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.013 reads as a fraction, and indirect_percent is in percent: write 1.3 for 1.3 percent.)",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (indirect_percent 0.0163 reads as a fraction, and indirect_percent is in percent: write 1.63 for 1.63 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.0016 reads as a fraction, and margin_percent is in percent: write 0.16 for 0.16 percent.)",
+  "Do not use enterprise.shuttering_per_m2 / enterprise.scaffolding_per_m2 / enterprise.material_per_m2 when area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.shuttering_per_m2",
+   "inputs": {
+    "shuttering_supply_per_m2": 0.0,
+    "shuttering_uses": 31.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.scaffolding_per_m2",
+   "inputs": {
+    "scaffolding_per_m2_day": 0.0,
+    "cycle_days": 107.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.material_per_m2",
+   "inputs": {
+    "shuttering_supply_per_m2": 0.0,
+    "shuttering_uses": 1.0,
+    "scaffolding_per_m2_day": 0.0,
+    "cycle_days": 107.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.labour_per_m2",
+   "inputs": {
+    "labour_mhr_m2": 0.0,
+    "labour_rate_per_hr": 25.8
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.selling_price_per_m2",
+   "inputs": {
+    "shuttering_supply_per_m2": 0.0,
+    "shuttering_uses": 1.0,
+    "scaffolding_per_m2_day": 0.0,
+    "cycle_days": 107.0,
+    "labour_mhr_m2": 9.24,
+    "labour_rate_per_hr": 0.0,
+    "crane_rate_per_hr": 0.0,
+    "crane_output_m2_hr": 100000.0,
+    "indirect_percent": 0.0,
+    "margin_percent": 21.2
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_for_area",
+   "inputs": {
+    "area_m2": 0.0,
+    "shuttering_supply_per_m2": 0.0,
+    "shuttering_uses": 26.0,
+    "scaffolding_per_m2_day": 1250.0,
+    "cycle_days": 1.0,
+    "labour_mhr_m2": 60.1,
+    "labour_rate_per_hr": 139.0,
+    "crane_rate_per_hr": 0.0,
+    "crane_output_m2_hr": 1000.0,
+    "indirect_percent": 30.5,
+    "margin_percent": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:cost_buildup_formwork (Formwork cost build-up)"
+}

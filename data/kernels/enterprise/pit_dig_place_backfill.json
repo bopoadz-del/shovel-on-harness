@@ -1,0 +1,94 @@
+{
+ "name": "pit_dig_place_backfill",
+ "purpose": "Earthwork round a footing: the bank volume dug from the pit, the footing's own concrete, and the backfill left once the footing is in, with the loose volume to bring in. The footing's net volume, not its volume with waste, is what takes up the pit.",
+ "when_to_use": "Earthwork round a footing: the bank volume dug from the pit, the footing's own concrete, and the backfill left once the footing is in, with the loose volume to bring in.",
+ "steps": [
+  "Step 1: Excavation volume: enterprise.bank_volume_m3, enterprise.loose_volume_m3.",
+  "Step 2: Concrete volume: enterprise.volume_m3, enterprise.net_volume_m3.",
+  "Step 3: Backfill volume: enterprise.void_volume_m3, enterprise.loose_backfill_needed_m3. Takes excavation_bank_m3 from step 1 (bank_volume_m3), structure_volume_m3 from step 2 (net_volume_m3).",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m != 0 and depth_m == 0: the formula would still give a figure, and there is none (depth_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m != 0: the formula would still give a figure, and there is none (width_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m == 0: the formula would still give a figure, and there is none (width_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m != 0: the formula would still give a figure, and there is none (length_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m == 0: the formula would still give a figure, and there is none (length_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m == 0 and depth_m != 0: the formula would still give a figure, and there is none (length_m and width_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m != 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m == 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m != 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m == 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m != 0: the formula would still give a figure, and there is none (width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m == 0: the formula would still give a figure, and there is none (width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m != 0: the formula would still give a figure, and there is none (height_m not given: a cylinder needs diameter_m and height_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m == 0: the formula would still give a figure, and there is none (height_m not given: a cylinder needs diameter_m and height_m.)",
+  "Do not use enterprise.void_volume_m3 / enterprise.loose_backfill_needed_m3 when excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 != 0 and (excavation_bank_m3 - structure_volume_m3) < 0 and structure_volume_m3 == structure_volume_m3 and excavation_bank_m3 == excavation_bank_m3: the formula would still give a figure, and there is none (structure_volume_m3 11800.0 is larger than excavation_bank_m3 10400.0: the structure cannot be larger than the excavation it stands in. Check both volumes.)",
+  "Do not use enterprise.void_volume_m3 / enterprise.loose_backfill_needed_m3 when excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 != 0 and (excavation_bank_m3 - structure_volume_m3) < 0 and structure_volume_m3 == structure_volume_m3 and excavation_bank_m3 == excavation_bank_m3: the formula would still give a figure, and there is none (structure_volume_m3 232000.0 is larger than excavation_bank_m3 12800.0: the structure cannot be larger than the excavation it stands in. Check both volumes.)",
+  "Do not use enterprise.void_volume_m3 / enterprise.loose_backfill_needed_m3 when excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 == 0: the formula would still give a figure, and there is none (excavation_bank_m3 is 0: backfill needs the excavated bank volume, more than 0, and the structure volume.)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.bank_volume_m3",
+   "inputs": {
+    "length_m": 6.0,
+    "width_m": 4.0,
+    "depth_m": 1.5
+   },
+   "expected": 36.0,
+   "tolerance": 3.6000000000000005e-08
+  },
+  {
+   "formula": "enterprise.loose_volume_m3",
+   "inputs": {
+    "length_m": 6.0,
+    "width_m": 4.0,
+    "depth_m": 1.5,
+    "bulking_factor": 1.25
+   },
+   "expected": 45.0,
+   "tolerance": 4.5000000000000006e-08
+  },
+  {
+   "formula": "enterprise.volume_m3",
+   "inputs": {
+    "length_m": 5.0,
+    "width_m": 3.0,
+    "thickness_m": 0.6,
+    "waste_percent": 5.0,
+    "quantity": 1.0
+   },
+   "expected": 9.45,
+   "tolerance": 9.45e-09
+  },
+  {
+   "formula": "enterprise.net_volume_m3",
+   "inputs": {
+    "length_m": 5.0,
+    "width_m": 3.0,
+    "thickness_m": 0.6,
+    "quantity": 1.0
+   },
+   "expected": 9.0,
+   "tolerance": 9.000000000000001e-09
+  },
+  {
+   "formula": "enterprise.void_volume_m3",
+   "inputs": {
+    "excavation_bank_m3": 36.0,
+    "structure_volume_m3": 9.0
+   },
+   "expected": 27.0,
+   "tolerance": 2.7e-08
+  },
+  {
+   "formula": "enterprise.loose_backfill_needed_m3",
+   "inputs": {
+    "excavation_bank_m3": 36.0,
+    "structure_volume_m3": 9.0,
+    "swell_factor": 1.15
+   },
+   "expected": 31.05,
+   "tolerance": 3.1050000000000003e-08
+  }
+ ],
+ "source": "the-shovel teaching pack chain pit_dig_place_backfill"
+}

@@ -1,0 +1,33 @@
+{
+ "name": "support_shear_to_section_shear_stress",
+ "purpose": "Shear stress on a beam section at the support: the largest shear of the simply supported beam, uniform load plus a central point load, is the shear force the section carries, spread over its width times its effective depth. The stress is not checked against the concrete's capacity.",
+ "when_to_use": "Shear stress on a beam section at the support: the largest shear of the simply supported beam, uniform load plus a central point load, is the shear force the section carries, spread over its width times its effective depth.",
+ "steps": [
+  "Step 1: Beam shear force: enterprise.max_shear_kn.",
+  "Step 2: Shear stress check: enterprise.shear_stress_n_mm2. Takes v_kn from step 1 (max_shear_kn).",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.max_shear_kn",
+   "inputs": {
+    "udl_w_kn_m": 20.0,
+    "span_m": 6.0,
+    "central_point_load_kn": 40.0
+   },
+   "expected": 80.0,
+   "tolerance": 8e-08
+  },
+  {
+   "formula": "enterprise.shear_stress_n_mm2",
+   "inputs": {
+    "v_kn": 80.0,
+    "b_mm": 300.0,
+    "d_mm": 500.0
+   },
+   "expected": 0.533,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack chain support_shear_to_section_shear_stress"
+}

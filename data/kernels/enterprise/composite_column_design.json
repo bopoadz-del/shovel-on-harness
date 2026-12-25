@@ -1,0 +1,56 @@
+{
+ "name": "composite_column_design",
+ "purpose": "Compares two different columns of one diameter under an axial load, EN 1994-1-1 \u00a76.7.3.2. A composite column is a structural steel section filled with or encased in concrete, worked from its steel section area (option A); a reinforced concrete column is rebar and concrete cast in a shutter, worked from its reinforcement area (option B). Neither stands in for the other: a column whose own steel is not given is named, not worked, and a call with neither names both missing. Cross-section resistance is Aa x fy + 0.85 x Ac x fck / 1.5 + As x fsk / 1.15; the recommendation is A, B, A or B, or NEITHER among the columns that were worked. For a 600 mm column of C60 with 10000 mm2 of steel and 3000 mm2 of bars, A is 14026 kN and B 10816 kN, so at 8000 kN A or B, at 12000 kN A, and at 20000 kN NEITHER. Steel and bars larger than the section are refused. Slenderness and buckling are not in it.",
+ "when_to_use": "Compares two different columns of one diameter under an axial load, EN 1994-1-1 \u00a76.7.3.2.",
+ "steps": [
+  "Call enterprise.concrete_area_mm2 (column_diameter_mm in mm, steel_area_mm2 in mm2) gives concrete_area_mm2 in -",
+  "Call enterprise.option_a_capacity_kn (column_diameter_mm in mm, concrete_grade_n_mm2 in N/mm2, steel_area_mm2 in mm2, steel_fy_mpa in MPa, rebar_fy_mpa in MPa) gives option_a_capacity_kn in -",
+  "Call enterprise.option_b_capacity_kn (column_diameter_mm in mm, concrete_grade_n_mm2 in N/mm2, steel_fy_mpa in MPa, rebar_area_mm2 in mm2, rebar_fy_mpa in MPa) gives option_b_capacity_kn in -",
+  "Not for this: When slenderness or buckling is to be checked: they are not in it.",
+  "Not for this: When a section mass is the only steel input: a mass is not an area, pass the steel area.",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 != 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (0 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2)): the formula would still give a figure, and there is none (ValueError: steel plus reinforcement area exceeds the gross section)",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 != 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (0 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2)): the formula would still give a figure, and there is none (ValueError: steel plus reinforcement area exceeds the gross section)",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 == 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0: the formula would still give a figure, and there is none (A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them.)",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 == 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0: the formula would still give a figure, and there is none (A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them.)",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 != 0 and steel_area_mm2 >= 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (steel_area_mm2 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2)): the formula would still give a figure, and there is none (ValueError: steel plus reinforcement area exceeds the gross section)",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 != 0 and steel_area_mm2 >= 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (0 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2)): the formula would still give a figure, and there is none (ValueError: steel plus reinforcement area exceeds the gross section)",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 == 0 and steel_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (steel_area_mm2 + 0) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2)): the formula would still give a figure, and there is none (ValueError: steel plus reinforcement area exceeds the gross section)",
+  "Do not use enterprise.concrete_area_mm2 / enterprise.option_a_capacity_kn / enterprise.option_b_capacity_kn when column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 == 0 and steel_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0: the formula would still give a figure, and there is none (A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.concrete_area_mm2",
+   "inputs": {
+    "column_diameter_mm": 139.0,
+    "steel_area_mm2": 12800.0
+   },
+   "expected": 2374.7,
+   "tolerance": 2.3747e-06
+  },
+  {
+   "formula": "enterprise.option_a_capacity_kn",
+   "inputs": {
+    "column_diameter_mm": 100.0,
+    "concrete_grade_n_mm2": 5.0,
+    "steel_area_mm2": 11.4,
+    "steel_fy_mpa": 2000.0,
+    "rebar_fy_mpa": 151.0
+   },
+   "expected": 45.0,
+   "tolerance": 4.5000000000000006e-08
+  },
+  {
+   "formula": "enterprise.option_b_capacity_kn",
+   "inputs": {
+    "column_diameter_mm": 100.0,
+    "concrete_grade_n_mm2": 5.0,
+    "steel_fy_mpa": 1080.0,
+    "rebar_area_mm2": 41.8,
+    "rebar_fy_mpa": 120.0
+   },
+   "expected": 26.0,
+   "tolerance": 2.6e-08
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:composite_column_design (Composite column comparison)"
+}

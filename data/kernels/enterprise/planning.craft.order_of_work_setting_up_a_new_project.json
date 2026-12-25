@@ -1,0 +1,22 @@
+{
+ "name": "planning.craft.order_of_work_setting_up_a_new_project",
+ "purpose": "Order of work: setting up a new project from its documents.",
+ "when_to_use": "Order of work: setting up a new project from its documents.",
+ "steps": [
+  "Order of work: setting up a new project from its documents.",
+  "List the contract's obligations, each with its clause and time limit quoted from the contract.",
+  "Give each part with its source; a part whose document is missing is said to be missing, not filled in."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.score",
+   "inputs": {
+    "probability": 1.0,
+    "impact": 1.0
+   },
+   "expected": 1.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack craft note planning.craft.order_of_work_setting_up_a_new_project; the platform's own cross-subject rules and job sequences, approved by the platform owner"
+}

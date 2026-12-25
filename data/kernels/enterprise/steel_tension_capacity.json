@@ -1,0 +1,43 @@
+{
+ "name": "steel_tension_capacity",
+ "purpose": "Design tension capacity of a steel member, the lesser of gross-section yield and net-section rupture. AISC 360-16 by default: 0.90 x Fy x Ag against 0.75 x Fu x Anet; to Eurocode (written EC3, Eurocode 3 or EN 1993-1-1): Ag x fy / 1.0 against 0.9 x Anet x fu / 1.25. Fy is 345 and Fu 450 MPa when none is passed. 2000 mm2 gross and 1600 mm2 net give yield 621.0 kN and rupture 540.0 kN, so 540.0 kN with rupture governing; to EC3 the same areas give 690.0 and 518.4 kN. With no net area the net is the gross: 2000 mm2 gives 621.0 kN with yield governing. 3000 and 2000 mm2 at 355 and 510 MPa to Eurocode 3 give 1065.0 and 734.4 kN. BS 5950 is computed to AISC: 540.0 kN. Block shear and the shear-lag factor are not in it: the net area is used as passed.",
+ "when_to_use": "Design tension capacity of a steel member, the lesser of gross-section yield and net-section rupture.",
+ "steps": [
+  "Call enterprise.steel_tension_capacity_capacity_kn (gross_area_mm2 in mm2, fy_mpa in MPa, fu_mpa in MPa) gives steel_tension_capacity_capacity_kn in kN",
+  "Call enterprise.yield_capacity_kn (gross_area_mm2 in mm2, fy_mpa in MPa) gives yield_capacity_kn in kN",
+  "Call enterprise.rupture_capacity_kn (gross_area_mm2 in mm2, fu_mpa in MPa) gives rupture_capacity_kn in kN",
+  "Not for this: When block shear or the shear-lag factor matters: the net area is used as passed.",
+  "Not for this: BS 5950 is computed to AISC, not to BS 5950."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.steel_tension_capacity_capacity_kn",
+   "inputs": {
+    "gross_area_mm2": 1.0,
+    "fy_mpa": 100.0,
+    "fu_mpa": 1420.0
+   },
+   "expected": 0.09,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.yield_capacity_kn",
+   "inputs": {
+    "gross_area_mm2": 1.0,
+    "fy_mpa": 100.0
+   },
+   "expected": 0.09,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.rupture_capacity_kn",
+   "inputs": {
+    "gross_area_mm2": 1.0,
+    "fu_mpa": 200.0
+   },
+   "expected": 0.15,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:steel_tension_capacity (Steel member tension capacity)"
+}

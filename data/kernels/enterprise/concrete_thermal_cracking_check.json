@@ -1,0 +1,22 @@
+{
+ "name": "concrete_thermal_cracking_check",
+ "purpose": "Mass-concrete check of two readings: the core temperature against a 70 degC limit and the core-to-surface difference against a 20 degC limit, with a thermal cracking risk flagged when either is above its limit: a core of exactly 70 degC is not flagged and 70.01 degC is; readings of 60 and 40 degC are not flagged, and 45.7 and 25.7 degC, shown as a difference of 20.0 degC, are flagged, because the difference is compared before it is rounded.",
+ "when_to_use": "Mass-concrete check of two readings: the core temperature against a 70 degC limit and the core-to-surface difference against a 20 degC limit, with a thermal cracking risk flagged when either is above its limit: a core of exactly 70 degC is not flagged and 70.01 degC is; readings of 60 and 40 degC are not flagged, and 45.7 and 25.7 degC, shown as a difference of 20.0 degC, are flagged, because the difference is compared before it is rounded.",
+ "steps": [
+  "Call enterprise.delta_t_c (core_temp_c in degC, surface_temp_c in degC) gives delta_t_c in degC",
+  "Not for this: When the limits are to be changed: they are fixed in the code, not inputs.",
+  "Not for this: When the strength of the pour is wanted: this checks two temperatures only."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.delta_t_c",
+   "inputs": {
+    "core_temp_c": -30.0,
+    "surface_temp_c": 100.0
+   },
+   "expected": -130.0,
+   "tolerance": 1.3e-07
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:concrete_thermal_cracking_check (Mass concrete thermal check)"
+}

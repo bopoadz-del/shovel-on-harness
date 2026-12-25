@@ -1,0 +1,22 @@
+{
+ "name": "beam_shear_simple",
+ "purpose": "Largest shear of a simply supported beam, at the support: w x L / 2 plus half a central point load. 20 kN/m on 6 m gives 60.0 kN, and with a central 40 kN load 80.0 kN; without a point load it takes 0 and says so. It needs both the uniform load and the span and asks for whichever is missing, even when a point load is given.",
+ "when_to_use": "Largest shear of a simply supported beam, at the support: w x L / 2 plus half a central point load. 20 kN/m on 6 m gives 60.0 kN, and with a central 40 kN load 80.0 kN; without a point load it takes 0 and says so.",
+ "steps": [
+  "Call enterprise.max_shear_kn (udl_w_kn_m in kN/m, span_m in m, central_point_load_kn in kN) gives max_shear_kn in kN",
+  "Not for this: When the beam is not simply supported, or the point load is not central: only a central point load is read."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.max_shear_kn",
+   "inputs": {
+    "udl_w_kn_m": 0.0,
+    "span_m": 0.0525,
+    "central_point_load_kn": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:beam_shear_simple (Beam shear force)"
+}

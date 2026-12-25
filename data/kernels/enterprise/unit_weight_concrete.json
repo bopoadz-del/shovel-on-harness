@@ -1,0 +1,21 @@
+{
+ "name": "unit_weight_concrete",
+ "purpose": "Indicative unit weight of concrete when none is given: 2500 kg/m3 reinforced, which is what it gives when nothing is passed, and 2400 kg/m3 plain, with the plain range 2330 to 2470 kg/m3. reinforced given as False or as no gives the plain figure. A project's own figure, when the documents give one, comes first.",
+ "when_to_use": "Indicative unit weight of concrete when none is given: 2500 kg/m3 reinforced, which is what it gives when nothing is passed, and 2400 kg/m3 plain, with the plain range 2330 to 2470 kg/m3. reinforced given as False or as no gives the plain figure.",
+ "steps": [
+  "Call enterprise.unit_weight_kg_m3 (reinforced in 1 yes, 0 no) gives unit_weight_kg_m3 in kg/m3",
+  "Not for this: When the project documents give their own unit weight: that figure comes first.",
+  "Not for this: It is an indicative figure, not a measured one, and it takes no section or mix."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.unit_weight_kg_m3",
+   "inputs": {
+    "reinforced": 0.0
+   },
+   "expected": 2400.0,
+   "tolerance": 2.4000000000000003e-06
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:unit_weight_concrete (Concrete unit weight)"
+}

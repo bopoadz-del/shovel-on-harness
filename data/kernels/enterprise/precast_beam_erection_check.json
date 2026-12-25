@@ -1,0 +1,37 @@
+{
+ "name": "precast_beam_erection_check",
+ "purpose": "Erection demand of a precast member against the allowable pick weight at the radius: (member weight plus rigging) times the dynamic allowance, as a percentage of that allowable, to 1 decimal; safe up to and including 100. Without rigging and allowance it takes 0.5 t and 1.25: a 20 t member on a 40 t allowable is 25.62 t and 64.1 per cent, 31.5 t is 40.0 t and 100.0 (safe), and 31.6 t is 100.3 (not safe); with 1 t of rigging and 1.1, 20 t is 23.1 t and 57.8. An allowance below 1 is refused. Pass the allowable pick weight at the pick radius from the load chart, above 0: at 0 the formula fails on a division by zero instead of asking. The member length and the radius are taken but do not change the result.",
+ "when_to_use": "Erection demand of a precast member against the allowable pick weight at the radius: (member weight plus rigging) times the dynamic allowance, as a percentage of that allowable, to 1 decimal; safe up to and including 100.",
+ "steps": [
+  "Call enterprise.effective_lift_weight_t (beam_weight_t in t, rigging_weight_t in t, dynamic_factor in factor) gives effective_lift_weight_t in t",
+  "Call enterprise.utilization_pct (beam_weight_t in t, crane_capacity_t in t, rigging_weight_t in t, dynamic_factor in factor) gives utilization_pct in %",
+  "Not for this: When the allowable pick weight at the radius is not known from the load chart: it is an input and must be above 0.",
+  "Not for this: When the member length or the radius is to change the result: they are taken but do not enter it.",
+  "Not for this: It is not a rigging or ground-bearing check.",
+  "Do not use enterprise.effective_lift_weight_t / enterprise.utilization_pct when crane_capacity_t == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.effective_lift_weight_t",
+   "inputs": {
+    "beam_weight_t": 0.0,
+    "rigging_weight_t": 0.0,
+    "dynamic_factor": 1.04
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.utilization_pct",
+   "inputs": {
+    "beam_weight_t": 0.0,
+    "crane_capacity_t": 10000.0,
+    "rigging_weight_t": 0.337,
+    "dynamic_factor": 1.2
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:precast_beam_erection_check (Precast member erection demand)"
+}

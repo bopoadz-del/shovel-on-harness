@@ -1,0 +1,32 @@
+{
+ "name": "cut_fill_balance",
+ "purpose": "Bank-volume balance of cut against fill (positive is surplus to export, negative is deficit to import) and the loose volume to haul: the balance times the bulking factor (1.25 for 25 percent bulking).",
+ "when_to_use": "Bank-volume balance of cut against fill (positive is surplus to export, negative is deficit to import) and the loose volume to haul: the balance times the bulking factor (1.25 for 25 percent bulking).",
+ "steps": [
+  "Call enterprise.balance_bank_m3 (cut_volume_m3 in m3, fill_volume_m3 in m3) gives balance_bank_m3 in m3",
+  "Call enterprise.haul_loose_m3 (cut_volume_m3 in m3, fill_volume_m3 in m3, bulking_factor in factor) gives haul_loose_m3 in m3",
+  "Not for this: The bulking factor is required and no bulking is assumed."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.balance_bank_m3",
+   "inputs": {
+    "cut_volume_m3": 42.5,
+    "fill_volume_m3": 998000.0
+   },
+   "expected": -997957.5,
+   "tolerance": 0.0009979575
+  },
+  {
+   "formula": "enterprise.haul_loose_m3",
+   "inputs": {
+    "cut_volume_m3": 642.0,
+    "fill_volume_m3": 642.0,
+    "bulking_factor": 1.72
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:cut_fill_balance (Cut and fill balance)"
+}

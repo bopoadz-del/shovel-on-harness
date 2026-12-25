@@ -1,0 +1,22 @@
+{
+ "name": "laser_scan_accuracy",
+ "purpose": "A scanner's stated accuracy at 10 m (2 mm as a labelled default) scaled in straight proportion to a working range, in mm. The figure belongs to the instrument's datasheet; the formula takes no tolerance and makes no comparison.",
+ "when_to_use": "A scanner's stated accuracy at 10 m (2 mm as a labelled default) scaled in straight proportion to a working range, in mm.",
+ "steps": [
+  "Call enterprise.estimated_accuracy_mm (range_m in m, accuracy_at_10m_mm in mm) gives estimated_accuracy_mm in mm",
+  "Not for this: When the instrument's own datasheet is at hand: the datasheet governs; this scales a stated accuracy in straight proportion.",
+  "Not for this: When a tolerance is to be compared: no tolerance is taken and no comparison made."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.estimated_accuracy_mm",
+   "inputs": {
+    "range_m": 2.92,
+    "accuracy_at_10m_mm": 0.00901
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:laser_scan_accuracy (Laser scan accuracy at range)"
+}

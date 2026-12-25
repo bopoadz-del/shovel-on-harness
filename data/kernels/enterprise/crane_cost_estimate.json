@@ -1,0 +1,94 @@
+{
+ "name": "crane_cost_estimate",
+ "purpose": "Hire cost of a number of cranes over a number of months: dry hire, the operator and riggers at their monthly rates when included, a remote-area factor the caller gives (1 for no uplift; when it is not given it is refused and named, never assumed), plus mobilisation and demobilisation as the caller's quoted lump sum per crane. The crane capacity, when given, is recorded only.",
+ "when_to_use": "Hire cost of a number of cranes over a number of months: dry hire, the operator and riggers at their monthly rates when included, a remote-area factor the caller gives (1 for no uplift; when it is not given it is refused and named, never assumed), plus mobilisation and demobilisation as the caller's quoted lump sum per crane.",
+ "steps": [
+  "Call enterprise.operator_per_month (include_operator in 1 yes, 0 no, operator_rate_per_month in currency/month) gives operator_per_month in currency/month",
+  "Call enterprise.riggers_per_month (include_riggers in 1 yes, 0 no, riggers_rate_per_month in currency/month) gives riggers_per_month in currency/month",
+  "Call enterprise.per_crane_monthly (dry_hire_rate_per_month in currency/month, remote_area_factor in factor) gives per_crane_monthly in currency/month",
+  "Call enterprise.total_project_cost (num_cranes in count, duration_months in month, dry_hire_rate_per_month in currency/month, remote_area_factor in factor) gives total_project_cost in currency",
+  "Call enterprise.mobilization (num_cranes in count, mobilization_per_crane in currency) gives mobilization in currency",
+  "Call enterprise.demobilization (num_cranes in count, demobilization_per_crane in currency) gives demobilization in currency",
+  "Call enterprise.crane_cost_estimate_grand_total (num_cranes in count, duration_months in month, dry_hire_rate_per_month in currency/month, mobilization_per_crane in currency, demobilization_per_crane in currency, remote_area_factor in factor) gives crane_cost_estimate_grand_total in currency",
+  "Not for this: When the operator or riggers are included and their rates are not given, it refuses and names them.",
+  "Not for this: Mobilisation and demobilisation are not worked out from the hire rate: they are inputs.",
+  "Not for this: When the remote-area factor is not given: it refuses and names it.",
+  "Do not use enterprise.operator_per_month / enterprise.riggers_per_month / enterprise.per_crane_monthly when always: the formula would still give a figure, and there is none (remote_area_factor not given: give 1 for no remote-area uplift)",
+  "Do not use enterprise.operator_per_month / enterprise.riggers_per_month / enterprise.per_crane_monthly when crane_capacity_tons <= 0: the formula would still give a figure, and there is none (crane capacity (recorded, not priced) must be more than 0)",
+  "Do not use enterprise.operator_per_month / enterprise.riggers_per_month / enterprise.per_crane_monthly when include_operator != 0 and include_riggers != 0: the formula would still give a figure, and there is none (crew included but its rate was not given)",
+  "Do not use enterprise.operator_per_month / enterprise.riggers_per_month / enterprise.per_crane_monthly when include_operator != 0 and include_riggers == 0: the formula would still give a figure, and there is none (crew included but its rate was not given)",
+  "Do not use enterprise.operator_per_month / enterprise.riggers_per_month / enterprise.per_crane_monthly when include_operator == 0 and include_riggers != 0: the formula would still give a figure, and there is none (crew included but its rate was not given)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.operator_per_month",
+   "inputs": {
+    "include_operator": 1.0,
+    "operator_rate_per_month": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.riggers_per_month",
+   "inputs": {
+    "include_riggers": 0.0,
+    "riggers_rate_per_month": 10400.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.per_crane_monthly",
+   "inputs": {
+    "dry_hire_rate_per_month": 0.0,
+    "remote_area_factor": 1.14
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_project_cost",
+   "inputs": {
+    "num_cranes": 76.0,
+    "duration_months": 6.0,
+    "dry_hire_rate_per_month": 0.0,
+    "remote_area_factor": 1.14
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.mobilization",
+   "inputs": {
+    "num_cranes": 39.0,
+    "mobilization_per_crane": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.demobilization",
+   "inputs": {
+    "num_cranes": 39.0,
+    "demobilization_per_crane": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.crane_cost_estimate_grand_total",
+   "inputs": {
+    "num_cranes": 39.0,
+    "duration_months": 102.0,
+    "dry_hire_rate_per_month": 0.0,
+    "mobilization_per_crane": 0.0,
+    "demobilization_per_crane": 0.0,
+    "remote_area_factor": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:crane_cost_estimate (Crane hire cost)"
+}

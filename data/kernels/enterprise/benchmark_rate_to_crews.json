@@ -1,0 +1,78 @@
+{
+ "name": "benchmark_rate_to_crews",
+ "purpose": "Crews for a finishing quantity: take the template's rate per crew-day for the work item, then size the crews for the quantity and the stated duration.",
+ "when_to_use": "Crews for a finishing quantity: take the template's rate per crew-day for the work item, then size the crews for the quantity and the stated duration.",
+ "steps": [
+  "Step 1: Productivity benchmark. There is no formula for it here: work it out with your own arithmetic and say so.",
+  "Step 2: Crew sizing and productivity: enterprise.crews_required, enterprise.crews_required_rounded_up, enterprise.crew_sizing_crew_days, enterprise.man_hours, enterprise.duration_for_crews, enterprise.identity_check. Takes rate_per_crew_day from step 1 (rate_per_crew_day).",
+  "Not for this: When the work item is not a template row: the chain stops at its first step with no rate.",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when hours_per_day <= 0: the formula would still give a figure, and there is none (working hours per day must be more than 0)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) <= 0: the formula would still give a figure, and there is none (quantity, duration_days and rate_per_crew_day must all be > 0.)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) > 0 and crew_size <= 0: the formula would still give a figure, and there is none (crew_size, the persons in one crew, must be > 0 when given.)",
+  "Do not use enterprise.crews_required / enterprise.crews_required_rounded_up / enterprise.crew_sizing_crew_days when min(quantity, duration_days, rate_per_crew_day) > 0 and crews > 0 and crew_size <= 0: the formula would still give a figure, and there is none (crew_size, the persons in one crew, must be > 0 when given.)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.crews_required",
+   "inputs": {
+    "quantity": 5000.0,
+    "duration_days": 40.0,
+    "rate_per_crew_day": 20.0
+   },
+   "expected": 6.25,
+   "tolerance": 6.2500000000000005e-09
+  },
+  {
+   "formula": "enterprise.crews_required_rounded_up",
+   "inputs": {
+    "quantity": 5000.0,
+    "duration_days": 40.0,
+    "rate_per_crew_day": 20.0
+   },
+   "expected": 7.0,
+   "tolerance": 7.000000000000001e-09
+  },
+  {
+   "formula": "enterprise.crew_sizing_crew_days",
+   "inputs": {
+    "quantity": 5000.0,
+    "rate_per_crew_day": 20.0
+   },
+   "expected": 250.0,
+   "tolerance": 2.5000000000000004e-07
+  },
+  {
+   "formula": "enterprise.man_hours",
+   "inputs": {
+    "quantity": 5000.0,
+    "rate_per_crew_day": 20.0,
+    "hours_per_day": 10.0,
+    "crew_size": 2.0
+   },
+   "expected": 5000.0,
+   "tolerance": 5e-06
+  },
+  {
+   "formula": "enterprise.duration_for_crews",
+   "inputs": {
+    "quantity": 5000.0,
+    "duration_days": 40.0,
+    "rate_per_crew_day": 20.0
+   },
+   "expected": 35.71,
+   "tolerance": 3.571e-08
+  },
+  {
+   "formula": "enterprise.identity_check",
+   "inputs": {
+    "quantity": 5000.0,
+    "duration_days": 40.0,
+    "rate_per_crew_day": 20.0
+   },
+   "expected": 5600.0,
+   "tolerance": 5.600000000000001e-06
+  }
+ ],
+ "source": "the-shovel teaching pack chain benchmark_rate_to_crews"
+}

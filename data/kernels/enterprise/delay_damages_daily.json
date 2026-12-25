@@ -1,0 +1,57 @@
+{
+ "name": "delay_damages_daily",
+ "purpose": "Delay damages per calendar day and their total over the days of delay (daily amount times days): 100 per day over 3 days gives a total of 300.00, while 100 per day over 0 days gives the daily amount and no total. Pass either a flat amount per day or a rate as a percent of the contract amount, FIDIC Sub-Clause 8.8.",
+ "when_to_use": "Delay damages per calendar day and their total over the days of delay (daily amount times days): 100 per day over 3 days gives a total of 300.00, while 100 per day over 0 days gives the daily amount and no total.",
+ "steps": [
+  "Call enterprise.total_amount (rate_percent in %, contract_amount in currency, days in day) gives total_amount in currency",
+  "Call enterprise.daily_amount (rate_percent in %, contract_amount in currency) gives daily_amount in currency",
+  "Call enterprise.rate_percent (rate_percent in %) gives rate_percent in %",
+  "Call enterprise.contract_amount (contract_amount in currency) gives contract_amount in currency",
+  "Not enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date: That one gives the amount due on an interim payment certificate and takes no delay damages; this one gives the damages only.",
+  "Taking the damages off an amount due is a separate step.",
+  "This one applies no limit: its total is the daily amount times the days, so compare it with the limit of delay damages the contract states before using it.",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent != 0 and contract_amount == 0 and rate_percent >= 0 and amount_per_day == 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent != 0 and contract_amount == 0 and rate_percent >= 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent == 0 and contract_amount == 0 and amount_per_day == 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent == 0 and contract_amount == 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.total_amount",
+   "inputs": {
+    "rate_percent": 0.0,
+    "contract_amount": 22.3,
+    "days": 558000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.daily_amount",
+   "inputs": {
+    "rate_percent": 0.0,
+    "contract_amount": 22.3
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.rate_percent",
+   "inputs": {
+    "rate_percent": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.contract_amount",
+   "inputs": {
+    "contract_amount": 10.1
+   },
+   "expected": 10.1,
+   "tolerance": 1.01e-08
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:delay_damages_daily (Delay damages per day)"
+}

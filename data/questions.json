@@ -1,0 +1,491 @@
+{
+ "schema_version": 1,
+ "questions": [
+  {
+   "id": "chain-crew_plan_to_productivity",
+   "question": "The productivity per man-hour a crew plan implies: size the crews, then divide the quantity by the plan's man-hours. Given quantity 1350 count, rate_per_crew_day 16 count/d, hours_per_day 9 h/d, crew_size 4 count; quantity_executed 1350 count: what is productivity?",
+   "expect": {
+    "figures": [
+     "0.444444"
+    ]
+   }
+  },
+  {
+   "id": "chain-measured_quantity_to_productivity_line",
+   "question": "A labour productivity line from a measured quantity: measure the quantity done to date, then set the hours booked against the allowance that quantity earns at the budget man-hours for one unit. Given length_m 40 m, width_m 3 m, depth_m 1.5 m; hours_this_period 50 man-hour, hours_to_date_previous 70 man-hour, budget_manhours_per_unit 0.6 man-hour: what is productivity_factor_to_date?",
+   "expect": {
+    "figures": [
+     "1.11111"
+    ]
+   }
+  },
+  {
+   "id": "chain-measured_work_to_certificate",
+   "question": "Amount due on a certificate from a measured item: value the quantity done to date at its unit rate, then add the materials on site, take retention on the work at the contract rate up to its limit, and deduct what earlier certificates certified; when they certified more than is now due the amount due is negative. Given quantity 1850 nr, unit_rate 42.5 currency; retention_percent 10 %, previously_certified 50000 currency, materials_on_site 6000 currency: what is amount_due?",
+   "expect": {
+    "figures": [
+     "26762.5"
+    ]
+   }
+  },
+  {
+   "id": "chain-measured_work_to_payment_due",
+   "question": "Payment due on a period claim from measured work: value the quantity done in the period at its unit rate to get the amount claimed, then take retention at the contract rate on the amount the certifier accepted (not on the claim), and deduct nothing for earlier certificates - what was certified before only adds to the cumulative certified, so the claim figures are this period's, not a to-date total. The gap between claimed and certified is the disputed amount. Given quantity 1240 nr, unit_rate 38.5 currency; certified_amount 45200 currency: what is disputed_amount?",
+   "expect": {
+    "figures": [
+     "2540"
+    ]
+   }
+  },
+  {
+   "id": "chain-net_chart_capacity_to_cranes_needed",
+   "question": "Cranes needed for a month's tonnage when each lift is planned at the crane's net capacity at the lift radius: the chart capacity less the rigging deductions is the crane capacity of the crane count. The first step's check of one lift against that net capacity is not carried into the count. Given chart_capacity_t 12 t, deductions_t 0.5 t; total_lift_demand_tons 15000 t, utilization_pct 65 %, shifts_per_day 2 count, hours_per_shift 9.5 h, cycle_time_minutes 20 min, working_days 26 days: what is cranes_required?",
+   "expect": {
+    "figures": [
+     "2"
+    ]
+   }
+  },
+  {
+   "id": "chain-pit_dig_place_backfill",
+   "question": "Earthwork round a footing: the bank volume dug from the pit, the footing's own concrete, and the backfill left once the footing is in, with the loose volume to bring in. The footing's net volume, not its volume with waste, is what takes up the pit. Given length_m 6 m, width_m 4 m, depth_m 1.5 m; length_m 5 m, width_m 3 m, thickness_m 0.6 m, quantity 1 nr; swell_factor 1.15 factor: what is loose_backfill_needed_m3?",
+   "expect": {
+    "figures": [
+     "31.05"
+    ]
+   }
+  },
+  {
+   "id": "chain-programme_to_crew_productivity",
+   "question": "The crew plan a programme window implies: run the plumbing programme for the stated floors with the given stage rates and fixed days to get its window in working days, size the crews to deliver the stated quantity inside that window at the given crew-day rate, then read the productivity per man-hour that crew plan implies. Given quantity 34000 count, rate_per_crew_day 55 count/d, hours_per_day 8 h/d, crew_size 6 count; quantity_executed 34000 count: what is productivity?",
+   "expect": {
+    "figures": [
+     "1.14583"
+    ]
+   }
+  },
+  {
+   "id": "chain-rebar_mass_to_cranes_and_hire",
+   "question": "Cranes and their monthly dry-hire cost to lift the reinforcement of one bar diameter fixed in a month: the bars' total length gives their mass in tonnes, which is the month's lift demand of the crane count, priced at the dry hire rate per crane per month. Given bar_diameter_mm 16 mm, total_length_m 2500000 m, density_kg_m3 7850 kg/m3; crane_capacity_tons 3 t, utilization_pct 65 %, shifts_per_day 2 count, hours_per_shift 9.5 h, cycle_time_minutes 20 min, working_days 26 days, dry_hire_rate_per_month 45000 currency/month: what is total_monthly_cost?",
+   "expect": {
+    "figures": [
+     "90000"
+    ]
+   }
+  },
+  {
+   "id": "chain-slab_concrete_to_certificate_due",
+   "question": "From a measured slab to what one certificate is due: measure the net volume (a certificate pays the measured quantity; waste is the contractor's cost, not the employer's), build up the price of that measured volume, then take retention on the work at the contract rate up to its limit, add the materials on site, deduct what earlier certificates certified, and finally deduct the advance repayment recovered with this certificate. Where the bill of quantities states a rate for the item, that rate values the measured quantity and no rate is built up; the build-up step is how a rate is derived only when the documents state none. Given quantity_m3 48 m3, cement_kg_m3 380 kg/m3, cement_price_per_t 310 currency/t, aggregate_price_per_t 42 currency/t, water_price_per_m3 6 currency/m3, microsilica_kg_m3 10 kg/m3, microsilica_price_per_kg 2.2 currency/kg, plasticizer_lit_m3 4 l/m3, plasticizer_price_per_lit 3.5 currency/l, plant_cost_per_m3 22 currency/m3, labour_cost_per_m3 38 currency/m3, erection_per_m3 12 currency/m3, power_per_m3 5 currency/m3, indirect_per_m3 9 currency/m3, indirect_percent 18 %, margin_percent 15 %, waste_percent 3 %, aggregate_kg_m3 1839 kg/m3, water_l_m3 160 L/m3; retention_percent 10 %, previously_certified 15000 currency, materials_on_site 4000 currency: what is amount_due?",
+   "expect": {
+    "figures": [
+     "8488.6"
+    ]
+   }
+  },
+  {
+   "id": "chain-slab_rebar_to_price",
+   "question": "Price the reinforcement of a slab mesh: straight bar length over the area from the spacing (no laps or hooks), the mass of that length, then build up the price of that mass with its waste percent (10 in the example). Given bar_diameter_mm 12 mm, total_length_m 1200 m, density_kg_m3 7850 kg/m3; material_price_per_t 2600 currency/t, labour_mhr_t 90 man-hour/t, labour_rate_per_hr 15 currency/h, crane_hr_t 2 h/t, crane_rate_per_hr 90 currency/h, waste_percent 10 %, indirect_percent 18 %, margin_percent 15 %: what is cost_buildup_rebar_total_project_value?",
+   "expect": {
+    "figures": [
+     "6492"
+    ]
+   }
+  },
+  {
+   "id": "chain-support_reaction_to_pad_bearing",
+   "question": "Bearing check of the pad under one support of a simply supported beam: the support reaction (uniform load plus a central point load, largest at the support) is the load the pad spreads over its plan area, with the soil overburden taken off before the factor against the allowable pressure. The pad's own weight is not added, and the allowable figure already holds the soil's own factor. Given udl_w_kn_m 12 kN/m, span_m 7 m, central_point_load_kn 25 kN; foundation_width_m 2 m, foundation_length_m 2 m, soil_bearing_capacity_kn_m2 200 kN/m2, foundation_depth_m 0.5 m: what is fos_against_bearing?",
+   "expect": {
+    "figures": [
+     "43.24"
+    ]
+   }
+  },
+  {
+   "id": "chain-support_shear_to_section_shear_stress",
+   "question": "Shear stress on a beam section at the support: the largest shear of the simply supported beam, uniform load plus a central point load, is the shear force the section carries, spread over its width times its effective depth. The stress is not checked against the concrete's capacity. Given udl_w_kn_m 20 kN/m, span_m 6 m, central_point_load_kn 40 kN; b_mm 300 mm, d_mm 500 mm: what is shear_stress_n_mm2?",
+   "expect": {
+    "figures": [
+     "0.533"
+    ]
+   }
+  },
+  {
+   "id": "file-asphalt_bitumen_budget",
+   "question": "The file quantities/knowledge_base/asphalt.bitumen_budget.md gives the method \"Budgeted bitumen for laid asphalt\". With tonnage_laid 0.114 tonne, budget_allowance 1.15 percent: what is the result?",
+   "expect": {
+    "figures": [
+     "0.001311"
+    ]
+   }
+  },
+  {
+   "id": "file-asphalt_haul_ton_km",
+   "question": "The file quantities/knowledge_base/asphalt.haul_ton_km.md gives the method \"Ton-kilometres of asphalt haulage\". With quantity_laid 0.205 tonne, average_haul_distance 0.102 kilometer: what is the result?",
+   "expect": {
+    "figures": [
+     "0.02091"
+    ]
+   }
+  },
+  {
+   "id": "file-asphalt_marshall_stiffness",
+   "question": "The file quantities/knowledge_base/asphalt.marshall_stiffness.md gives the method \"Marshall stiffness of an asphalt mix\". With marshall_stability 0.153 kilogram_force, marshall_flow 7.12 millimeter: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0214888"
+    ]
+   }
+  },
+  {
+   "id": "file-asphalt_material_overconsumption",
+   "question": "The file quantities/knowledge_base/asphalt.material_overconsumption.md gives the method \"Material consumed beyond the theoretical quantity\". With actual_consumption 10.9 tonne, theoretical_consumption 925 tonne: what is the result?",
+   "expect": {
+    "figures": [
+     "-914.1"
+    ]
+   }
+  },
+  {
+   "id": "file-asphalt_material_stock",
+   "question": "The file quantities/knowledge_base/asphalt.material_stock.md gives the method \"Material in stock on the asphalt material sheet\". With cumulative_received 0.218 tonne, cumulative_consumption 987 tonne: what is the result?",
+   "expect": {
+    "figures": [
+     "-986.782"
+    ]
+   }
+  },
+  {
+   "id": "file-asphalt_paving_hours",
+   "question": "The file quantities/knowledge_base/asphalt.paving_hours.md gives the method \"Paver hours to lay an asphalt quantity\". With tonnage_to_lay 0.11 tonne, paver_rate 327 tonne/hour: what is the result?",
+   "expect": {
+    "figures": [
+     "0.000336391"
+    ]
+   }
+  },
+  {
+   "id": "file-asphalt_theoretical_bitumen",
+   "question": "The file quantities/knowledge_base/asphalt.theoretical_bitumen.md gives the method \"Theoretical bitumen consumption of laid asphalt\". With tonnage_laid 0.103 tonne, bitumen_content 1.09 percent: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0011227"
+    ]
+   }
+  },
+  {
+   "id": "file-compaction_field_density",
+   "question": "The file qaqc/knowledge_base/compaction.field_density.md gives the method \"Field compaction percentage (sand-cone field density)\". With field_dry_density 0.411 ton/meter**3, lab_mdd 796 ton/meter**3: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0516332"
+    ]
+   }
+  },
+  {
+   "id": "file-concrete_equivalent_temperature_drop",
+   "question": "The file design/knowledge_base/concrete.equivalent_temperature_drop.md gives the method \"Temperature drop equivalent to a strain\". With strain 0.222 dimensionless, thermal_coefficient 665 1/delta_degC: what is the result?",
+   "expect": {
+    "figures": [
+     "0.000333835"
+    ]
+   }
+  },
+  {
+   "id": "file-concrete_modulus_of_rupture_beam",
+   "question": "The file qaqc/knowledge_base/concrete.modulus_of_rupture_beam.md gives the method \"Modulus of rupture from a centre-point beam test\". With failure_load 0.141 kilogram_force, span 0.944 centimeter, beam_width 113 centimeter, beam_depth 769 centimeter: what is the result?",
+   "expect": {
+    "figures": [
+     "2.9878e-09"
+    ]
+   }
+  },
+  {
+   "id": "file-concrete_split_cylinder_tensile",
+   "question": "The file qaqc/knowledge_base/concrete.split_cylinder_tensile.md gives the method \"Splitting tensile strength of a cylinder\". With failure_load 0.774 kilogram_force, cylinder_length 979 centimeter, cylinder_diameter 343 centimeter: what is the result?",
+   "expect": {
+    "figures": [
+     "1.46739e-06"
+    ]
+   }
+  },
+  {
+   "id": "file-concrete_target_mean_strength",
+   "question": "The file qaqc/knowledge_base/concrete.target_mean_strength.md gives the method \"Target mean strength of a concrete mix\". With characteristic_strength 0.18 N/mm**2, standard_deviation 0.147 N/mm**2: what is the result?",
+   "expect": {
+    "figures": [
+     "0.42108"
+    ]
+   }
+  },
+  {
+   "id": "file-concrete_workability_water",
+   "question": "The file qaqc/knowledge_base/concrete.workability_water.md gives the method \"Mix water beyond what hydration needs\". With water_cement_ratio 0.197 dimensionless, cement_content 430 kilogram, hydration_fraction 706 dimensionless: what is the result?",
+   "expect": {
+    "figures": [
+     "-303495"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_compacted_material",
+   "question": "The file quantities/knowledge_base/earthworks.compacted_material.md gives the method \"Compacted volume from loose volume and swelling factor\". With E_loose 0.11 meter**3, D 1.78 dimensionless: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0617978"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_compaction_water",
+   "question": "The file quantities/knowledge_base/earthworks.compaction_water.md gives the method \"Water to add for compaction per day\". With daily_quantity 788 meter**3, density 1.45 tonne/meter**3, optimum_moisture 46.2 percent, natural_moisture 747 percent: what is the result?",
+   "expect": {
+    "figures": [
+     "-8007.34"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_dry_density",
+   "question": "The file qaqc/knowledge_base/earthworks.dry_density.md gives the method \"Dry density from wet density and moisture content\". With wet_density 0.125 megagram/meter**3, moisture_percent 675 percent: what is the result?",
+   "expect": {
+    "figures": [
+     "0.016129"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_fill_layers",
+   "question": "The file quantities/knowledge_base/earthworks.fill_layers.md gives the method \"Number of compacted fill layers\". With fill_volume 4.07 meter**3, area 930 meter**2, layer_thickness 0.701 meter: what is the result?",
+   "expect": {
+    "figures": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_grader_volume_rate",
+   "question": "The file planning/knowledge_base/earthworks.grader_volume_rate.md gives the method \"Grader output in volume from its area rate and the layer thickness\". With grader_area_rate 0.245 meter**2/hour, layer_thickness 0.12 meter: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0294"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_grading_area_rate",
+   "question": "The file planning/knowledge_base/earthworks.grading_area_rate.md gives the method \"Area to grade and roll per working hour over the whole fill\". With layer_count 0.659 dimensionless, fill_area 0.163 meter**2, working_days 253 day, hours_per_day 659 hour/day: what is the result?",
+   "expect": {
+    "figures": [
+     "6.44269e-07"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_loader_buckets_per_truck",
+   "question": "The file planning/knowledge_base/earthworks.loader_buckets_per_truck.md gives the method \"Loader buckets needed to fill one truck\". With truck_capacity 2.18 meter**3, bucket_capacity 9.66 meter**3: what is the result?",
+   "expect": {
+    "figures": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_moisture_content",
+   "question": "The file qaqc/knowledge_base/earthworks.moisture_content.md gives the method \"Moisture content from container weighings\". With wet_with_container 210 gram, dry_with_container 0.135 gram, container_mass 0.173 gram: what is the result?",
+   "expect": {
+    "figures": [
+     "-552276"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_sand_bulk_density",
+   "question": "The file qaqc/knowledge_base/earthworks.sand_bulk_density.md gives the method \"Calibrated bulk density of the sand-cone sand\". With sand_mass 0.179 gram, container_volume 481 centimeter**3: what is the result?",
+   "expect": {
+    "figures": [
+     "0.000372141"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_sand_cone_hole_volume",
+   "question": "The file qaqc/knowledge_base/earthworks.sand_cone_hole_volume.md gives the method \"Sand-replacement test: volume of the test hole\". With sand_density 0.125 gram/centimeter**3, sand_in_cone 1.21 gram, sand_before 0.317 gram, sand_after 629 gram: what is the result?",
+   "expect": {
+    "figures": [
+     "-5039.14"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_swelling_factor",
+   "question": "The file quantities/knowledge_base/earthworks.swelling_factor.md gives the method \"Earthworks swelling factor from Proctor density and compaction\". With A 0.36 ton/meter**3, C 42.7 percent, B 0.15 ton/meter**3: what is the result?",
+   "expect": {
+    "figures": [
+     "1.0248"
+    ]
+   }
+  },
+  {
+   "id": "file-earthworks_wet_density",
+   "question": "The file qaqc/knowledge_base/earthworks.wet_density.md gives the method \"Wet (bulk) density from a weighed sample of known volume\". With volume 0.131 centimeter**3, gross_mass 1.66 gram, container_mass 844 gram: what is the result?",
+   "expect": {
+    "figures": [
+     "-6430.08"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_cycle_production",
+   "question": "The file planning/knowledge_base/equipment.cycle_production.md gives the method \"Hourly production of one machine from its cycle time\". With unit_capacity 0.17 meter**3, cycle_time 754 minute: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0135279"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_fleet_study_hourly_rate",
+   "question": "The file planning/knowledge_base/equipment.fleet_study_hourly_rate.md gives the method \"Fleet study: hourly rate per hauling machine from its outputs at three haul distances\". With unit_capacity 0.144 meter**3, cycle_time_long 32.9 minute, cycle_time_short 39.3 minute, cycle_time_middle 45.6 minute: what is the result?",
+   "expect": {
+    "figures": [
+     "0.671935"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_fleet_study_machines",
+   "question": "The file planning/knowledge_base/equipment.fleet_study_machines.md gives the method \"Fleet study: number of hauling machines by the course's route\". With required_rate 95.7 meter**3/hour, unit_capacity 2.13 meter**3, cycle_time_long 14.1 minute, cycle_time_short 0.735 minute, cycle_time_middle 426 minute: what is the result?",
+   "expect": {
+    "figures": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_machines_required",
+   "question": "The file planning/knowledge_base/equipment.machines_required.md gives the method \"Number of machines for a required hourly rate\". With required_rate 1.85 meter**3/hour, production_per_machine 428 meter**3/hour: what is the result?",
+   "expect": {
+    "figures": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_required_daily_rate",
+   "question": "The file planning/knowledge_base/equipment.required_daily_rate.md gives the method \"Required daily output from quantity and working days\". With total_quantity 0.115 meter**3, working_days 966 day: what is the result?",
+   "expect": {
+    "figures": [
+     "0.000119048"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_required_hourly_rate",
+   "question": "The file planning/knowledge_base/equipment.required_hourly_rate.md gives the method \"Required hourly output from quantity, days and hours per day\". With total_quantity 0.206 meter**3, working_days 452 day, hours_per_day 346 hour: what is the result?",
+   "expect": {
+    "figures": [
+     "1.3172e-06"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_shift_quantity",
+   "question": "The file planning/knowledge_base/equipment.shift_quantity.md gives the method \"Share of the daily output for one shift\". With hours_per_day 18.7 hour, daily_quantity 0.217 meter**3/day, shift_hours 0.474 hour: what is the result?",
+   "expect": {
+    "figures": [
+     "0.00550043"
+    ]
+   }
+  },
+  {
+   "id": "file-equipment_truck_cycle_time",
+   "question": "The file planning/knowledge_base/equipment.truck_cycle_time.md gives the method \"Haul truck cycle time\". With fixed_time 0.436 minute, empty_speed 905 kilometer/hour, loaded_speed 21.1 kilometer/hour, return_distance 4.8 kilometer, haul_distance 0.181 kilometer: what is the result?",
+   "expect": {
+    "figures": [
+     "1.26892"
+    ]
+   }
+  },
+  {
+   "id": "file-foundation_dewatering_stop_floors",
+   "question": "The file design/knowledge_base/foundation.dewatering_stop_floors.md gives the method \"Dewatering can stop once enough floors are built to counter uplift\". With floor_weight 0.218 ton/meter**2, raft_weight 66.8 ton/meter**2, min_fos 1.27 dimensionless, uplift 29.6 ton/meter**2: what is the result?",
+   "expect": {
+    "figures": [
+     "0"
+    ]
+   }
+  },
+  {
+   "id": "file-foundation_floor_counterweight",
+   "question": "The file design/knowledge_base/foundation.floor_counterweight.md gives the method \"Counterweight per unit area from the raft and the floor slabs above it\". With concrete_unit_weight 0.252 tonne/meter**3, raft_thickness 0.327 meter, slab_count 0.655 dimensionless, slab_thickness 0.103 meter: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0994052"
+    ]
+   }
+  },
+  {
+   "id": "file-foundation_uplift_fos",
+   "question": "The file design/knowledge_base/foundation.uplift_fos.md gives the method \"Foundation uplift factor of safety (counterweight vs uplift)\". With counterweight 0.127 kN, uplift 469 kN: what is the result?",
+   "expect": {
+    "figures": [
+     "0.000270789"
+    ]
+   }
+  },
+  {
+   "id": "file-foundation_uplift_pressure",
+   "question": "The file design/knowledge_base/foundation.uplift_pressure.md gives the method \"Hydrostatic uplift pressure under a basement raft\". With water_unit_weight 0.131 tonne/meter**3, water_head 0.106 meter: what is the result?",
+   "expect": {
+    "figures": [
+     "0.013886"
+    ]
+   }
+  },
+  {
+   "id": "file-ground_improvement_dynamic_compaction",
+   "question": "The file design/knowledge_base/ground_improvement.dynamic_compaction.md gives the method \"Dynamic compaction improvement depth\". With M 0.145 tonne, H 0.119 meter: what is the result?",
+   "expect": {
+    "figures": [
+     "0.0656791"
+    ]
+   }
+  },
+  {
+   "id": "file-ground_improvement_dynamic_compaction_vibration_radius",
+   "question": "The file safety/knowledge_base/ground_improvement.dynamic_compaction_vibration_radius.md gives the method \"Dynamic compaction: radius beyond which vibration is not harmful\". With M 0.153 tonne, H 0.172 meter: what is the result?",
+   "expect": {
+    "figures": [
+     "21.0889"
+    ]
+   }
+  },
+  {
+   "id": "file-roads_heavy_lift_feasibility",
+   "question": "The file procurement/knowledge_base/roads.heavy_lift_feasibility.md gives the method \"Heavy-lift required capacity per crane\". With n_cranes 320 dimensionless, beam_wt 0.113 ton, rigging_factor 0.124 dimensionless: what is the result?",
+   "expect": {
+    "figures": [
+     "4.37875e-05"
+    ]
+   }
+  },
+  {
+   "id": "file-structure_axial_shortening",
+   "question": "The file design/knowledge_base/structure.axial_shortening.md gives the method \"Elastic axial shortening of a member\". With axial_load 0.961 newton, member_length 1.35 millimeter, section_area 412 millimeter**2, elastic_modulus 393 N/mm**2: what is the result?",
+   "expect": {
+    "figures": [
+     "8.01249e-06"
+    ]
+   }
+  },
+  {
+   "id": "file-thermal_equilibrium_time",
+   "question": "The file qaqc/knowledge_base/thermal.equilibrium_time.md gives the method \"Mass concrete pour equilibrium time\". With X 0.103 meter: what is the result?",
+   "expect": {
+    "figures": [
+     "0.792139"
+    ]
+   }
+  }
+ ]
+}

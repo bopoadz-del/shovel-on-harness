@@ -1,0 +1,22 @@
+{
+ "name": "slab_thickness_min",
+ "purpose": "Minimum one-way slab thickness for deflection, from the span and the support. A 4800 mm span gives 240.0, 200.0, 171.4 and 480.0 mm, and 192.0 mm simply supported at fy 280. To Eurocode 4800 mm simply supported gives 265.0 mm, and as a cantilever with 12 mm bars 631.0 mm. The support fixed is computed as simply supported, 240.0 mm, and fixed is echoed back as the support. Only the words ec, eurocode, en and en1992 select the Eurocode: EC2 is refused in words, not computed to ACI. Two-way slabs are not in it.",
+ "when_to_use": "Minimum one-way slab thickness for deflection, from the span and the support.",
+ "steps": [
+  "Call enterprise.min_thickness_mm (span_mm in mm, fy_mpa in MPa) gives min_thickness_mm in mm",
+  "Not for this: When the slab is two-way: it is not in it.",
+  "Not for this: It gives a minimum thickness for deflection only, not a design of the slab."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.min_thickness_mm",
+   "inputs": {
+    "span_mm": 100.0,
+    "fy_mpa": 100.0
+   },
+   "expected": 2.7,
+   "tolerance": 2.7e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:slab_thickness_min (Minimum slab thickness)"
+}

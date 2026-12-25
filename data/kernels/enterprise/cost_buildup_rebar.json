@@ -1,0 +1,86 @@
+{
+ "name": "cost_buildup_rebar",
+ "purpose": "Selling price per tonne of reinforcement and the value of a given mass in kg: material at its price with a waste percent, the caller's labour hours and crane hours per tonne at their rates, then an indirect percent and a margin percent (margin on selling price; every percent written as a percent, 10 for 10 percent).",
+ "when_to_use": "Selling price per tonne of reinforcement and the value of a given mass in kg: material at its price with a waste percent, the caller's labour hours and crane hours per tonne at their rates, then an indirect percent and a margin percent (margin on selling price; every percent written as a percent, 10 for 10 percent).",
+ "steps": [
+  "Call enterprise.material_per_t (quantity_kg in kg, material_price_per_t in currency/t, waste_percent in %) gives material_per_t in currency/t",
+  "Call enterprise.labour_per_t (quantity_kg in kg, labour_mhr_t in man-hour/t, labour_rate_per_hr in currency/h) gives labour_per_t in currency/t",
+  "Call enterprise.equipment_per_t (quantity_kg in kg, crane_hr_t in h/t, crane_rate_per_hr in currency/h) gives equipment_per_t in currency/t",
+  "Call enterprise.selling_price_per_t (quantity_kg in kg, material_price_per_t in currency/t, labour_mhr_t in man-hour/t, labour_rate_per_hr in currency/h, crane_hr_t in h/t, crane_rate_per_hr in currency/h, waste_percent in %, indirect_percent in %, margin_percent in %) gives selling_price_per_t in currency/t",
+  "Call enterprise.cost_buildup_rebar_total_project_value (quantity_kg in kg, material_price_per_t in currency/t, labour_mhr_t in man-hour/t, labour_rate_per_hr in currency/h, crane_hr_t in h/t, crane_rate_per_hr in currency/h, waste_percent in %, indirect_percent in %, margin_percent in %) gives cost_buildup_rebar_total_project_value in currency",
+  "Not for this: The labour and crane hours per tonne and the three percents are required: none is assumed.",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg <= 0: the formula would still give a figure, and there is none (quantity must be more than 0)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.00161 reads as a fraction, and margin_percent is in percent: write 0.161 for 0.161 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.502 reads as a fraction, and indirect_percent is in percent: write 50.2 for 50.2 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (indirect_percent 0.00255 reads as a fraction, and indirect_percent is in percent: write 0.255 for 0.255 percent. margin_percent 0.00169 reads as a fraction, and margin_percent is in percent: write 0.169 for 0.169 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.0567 reads as a fraction, and indirect_percent is in percent: write 5.67 for 5.67 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (indirect_percent 0.0146 reads as a fraction, and indirect_percent is in percent: write 1.46 for 1.46 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.0252 reads as a fraction, and margin_percent is in percent: write 2.52 for 2.52 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.material_per_t",
+   "inputs": {
+    "quantity_kg": 3180.0,
+    "material_price_per_t": 0.0,
+    "waste_percent": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.labour_per_t",
+   "inputs": {
+    "quantity_kg": 241000.0,
+    "labour_mhr_t": 0.0,
+    "labour_rate_per_hr": 2080.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.equipment_per_t",
+   "inputs": {
+    "quantity_kg": 7960.0,
+    "crane_hr_t": 1.99,
+    "crane_rate_per_hr": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.selling_price_per_t",
+   "inputs": {
+    "quantity_kg": 86.5,
+    "material_price_per_t": 0.0,
+    "labour_mhr_t": 2.94,
+    "labour_rate_per_hr": 0.0,
+    "crane_hr_t": 0.425,
+    "crane_rate_per_hr": 0.0,
+    "waste_percent": 2.06,
+    "indirect_percent": 1.31,
+    "margin_percent": 11.6
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.cost_buildup_rebar_total_project_value",
+   "inputs": {
+    "quantity_kg": 86.5,
+    "material_price_per_t": 0.0,
+    "labour_mhr_t": 2.94,
+    "labour_rate_per_hr": 0.0,
+    "crane_hr_t": 0.425,
+    "crane_rate_per_hr": 0.0,
+    "waste_percent": 2.06,
+    "indirect_percent": 1.31,
+    "margin_percent": 11.6
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:cost_buildup_rebar (Reinforcement cost build-up)"
+}

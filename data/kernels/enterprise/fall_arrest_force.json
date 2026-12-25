@@ -1,0 +1,25 @@
+{
+ "name": "fall_arrest_force",
+ "purpose": "Peak arresting force on a worker held by a personal fall arrest system, from an energy balance: worker mass times g times (1 + free-fall distance over deceleration distance), in kN, and whether it is within the 8 kN limit of OSHA 1926.502. An input not given takes a labelled default (100 kg, 1.8 m free fall, 1.0 m deceleration, g 9.81). The free fall is how far the worker drops before the lanyard goes tight: the lanyard length plus the height of the harness ring above the anchor, minus it when the anchor is higher than the ring. Tied at foot level it is therefore longer than the lanyard, never equal to it. The ring's height is measured or asked for. The free fall is checked against its own limit first: over that limit the arrangement is not acceptable, whatever the force.",
+ "when_to_use": "Peak arresting force on a worker held by a personal fall arrest system, from an energy balance: worker mass times g times (1 + free-fall distance over deceleration distance), in kN, and whether it is within the 8 kN limit of OSHA 1926.502.",
+ "steps": [
+  "Call enterprise.max_arrest_force_kn (worker_mass_kg in kg, free_fall_m in m, deceleration_distance_m in m, g in -) gives max_arrest_force_kn in kN",
+  "Not for this: When a measured arrest distance or force is to be judged against a manufacturer's rating: the figures are an energy balance from the inputs, no device is read.",
+  "Not for this: When the mass, free fall or deceleration distance are not known: the defaults are labelled assumptions, not site figures.",
+  "Do not use enterprise.max_arrest_force_kn when worker_mass_kg > 0 and free_fall_m >= 0 and deceleration_distance_m <= 0: the formula would still give a figure, and there is none (deceleration_distance_m must be > 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.max_arrest_force_kn",
+   "inputs": {
+    "worker_mass_kg": 20.0,
+    "free_fall_m": 0.0156,
+    "deceleration_distance_m": 10.0,
+    "g": 9.72
+   },
+   "expected": 0.19,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:fall_arrest_force (Fall arrest force)"
+}

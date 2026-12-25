@@ -1,0 +1,63 @@
+{
+ "name": "mobilization_cost_estimate",
+ "purpose": "Site set-up cost from the personnel count and months: monthly per-person rates for offices, camp, transport, safety and IT, one-off set-up costs, warehouse equipment and demobilisation, at the project's rates, for the items the caller includes (each is included unless switched off). The remote-area factor is the caller's (1 for no uplift): when it is not given it is refused and named, never assumed.",
+ "when_to_use": "Site set-up cost from the personnel count and months: monthly per-person rates for offices, camp, transport, safety and IT, one-off set-up costs, warehouse equipment and demobilisation, at the project's rates, for the items the caller includes (each is included unless switched off).",
+ "steps": [
+  "Call enterprise.breakdown_camp (num_personnel in count, duration_months in month, include_camp in 1 yes, 0 no, remote_area_factor in factor, camp_rate_per_person_month in currency/month, camp_setup_cost in currency) gives breakdown_camp in -",
+  "Call enterprise.breakdown_safety_medical (num_personnel in count, duration_months in month, include_safety_medical in 1 yes, 0 no, remote_area_factor in factor, safety_medical_rate_per_person_month in currency/month, safety_setup_cost in currency) gives breakdown_safety_medical in -",
+  "Call enterprise.breakdown_warehouse_equipment (include_offices in 1 yes, 0 no, include_camp in 1 yes, 0 no, include_transport in 1 yes, 0 no, include_safety_medical in 1 yes, 0 no, include_it in 1 yes, 0 no, include_warehouse_equipment in 1 yes, 0 no, remote_area_factor in factor, warehouse_equipment_cost in currency) gives breakdown_warehouse_equipment in -",
+  "Not for this: When the personnel count, the months, the remote-area factor or a rate of an included item is not given: it refuses and names it, and no count, month or rate is assumed.",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when always: the formula would still give a figure, and there is none (remote_area_factor not given: give 1 for no remote-area uplift)",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0: the formula would still give a figure, and there is none (project rates not given)",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0: the formula would still give a figure, and there is none (project rates not given)",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0: the formula would still give a figure, and there is none (project rates not given)",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0: the formula would still give a figure, and there is none (project rates not given)",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0: the formula would still give a figure, and there is none (project rates not given)",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0: the formula would still give a figure, and there is none (project rates not given)",
+  "Do not use enterprise.breakdown_camp / enterprise.breakdown_safety_medical / enterprise.breakdown_warehouse_equipment when include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0: the formula would still give a figure, and there is none (project rates not given)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.breakdown_camp",
+   "inputs": {
+    "num_personnel": 3240.0,
+    "duration_months": 14.0,
+    "include_camp": 0.0,
+    "remote_area_factor": 1.46,
+    "camp_rate_per_person_month": 10.5,
+    "camp_setup_cost": 853.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.breakdown_safety_medical",
+   "inputs": {
+    "num_personnel": 3240.0,
+    "duration_months": 14.0,
+    "include_safety_medical": 0.0,
+    "remote_area_factor": 1.46,
+    "safety_medical_rate_per_person_month": 10.5,
+    "safety_setup_cost": 361.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.breakdown_warehouse_equipment",
+   "inputs": {
+    "include_offices": 1.0,
+    "include_camp": 1.0,
+    "include_transport": 0.0,
+    "include_safety_medical": 1.0,
+    "include_it": 0.0,
+    "include_warehouse_equipment": 0.0,
+    "remote_area_factor": 1.03,
+    "warehouse_equipment_cost": 342000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:mobilization_cost_estimate (Mobilisation cost)"
+}

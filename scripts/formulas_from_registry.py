@@ -211,8 +211,10 @@ def derive(spec: Any, params: dict[str, Any], prefix: str, commit: str) -> tuple
             if out_name in results:
                 continue
             node = sym.assemble(tree, lambda leaf, o=out_name: leaf.get(o) if "error" not in leaf else None)
-            if node is None or not sym.inputs_of(node):
-                continue  # a fixed value or a figure the runs lost track of: no formula
+            if node is None or node[0] == "in" or not sym.inputs_of(node):
+                continue  # a fixed value, an input handed back, or a figure the runs lost track of: no formula
+            if any(node == other for other, _, _ in results.values()):
+                continue  # the same figure under a second name
             cases = [(v, got[out_name]) for v, got in ok if out_name in got and abs(got[out_name]) <= 1e15]
             results[out_name] = (node, given, cases)
     if not results:
@@ -454,6 +456,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--shovel", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--cases", type=Path, help="corrected answers (data/corrected_cases.json)")
     args = ap.parse_args()
     shovel = args.shovel.resolve()
     sys.path.insert(0, str(shovel))
@@ -485,6 +488,25 @@ def main() -> int:
 
     name_all(found)
     kept, refused = admit(found)
+    if args.cases:  # answers the owner corrected: a formula that gives the old answer is not carried
+        defaults = {s.name: {n: p.default for n, p in fr.parameters(s).items()} for s in specs}
+        check = FormulaRegistry()
+        check.load([{**d, "author": "the-shovel"} for d in kept], seed=True)
+        for case in json.loads(args.cases.read_text())["cases"]:
+            f = next((f for f in found if f["calculator"] == case["calculator"] and f["output"] == case["result"]), None)
+            d = next((d for d in kept if f and d["name"] == f["name"]), None)
+            if d is None:
+                continue
+            inputs = {i["name"]: case.get("inputs", {}).get(i["name"], defaults[case["calculator"]].get(i["name"])) for i in d["inputs"]}
+            got = check.evaluate(check.get("enterprise." + d["name"]), inputs)
+            if not math.isclose(got, case["right_answer"], rel_tol=1e-9, abs_tol=1e-9):
+                why = (f"the Shovel at {commit} gives {got:g} for the corrected case \"{case['case']}\"; the right answer is "
+                       f"{case['right_answer']:g}. Carried once the Shovel's calculator is corrected")
+                dependants = {x["name"] for x in kept if f"enterprise.{d['name']}(" in x["expression"]} | {d["name"]}
+                for g in found:
+                    if g.get("name") in dependants and not any(g is r for r, _ in refused):
+                        refused.append((g, why if g is f else f"calls enterprise.{d['name']}, which is not carried: " + why))
+                kept = [x for x in kept if x["name"] not in dependants]
     gone = {id(f) for f, _ in refused}
     kept_found = [f for f in found if id(f) not in gone]
     kept_names = {d["name"] for d in kept}
@@ -512,6 +534,7 @@ def main() -> int:
         "calculators": len(specs),
         "knowledge_base_formulas": len(kb_entries),
         "carried": {c: names for c, names in sorted(by_calc.items())},
+        "results": {c: {f["output"]: f["name"] for f in kept_found if f["calculator"] == c} for c in sorted(by_calc)},
         "not_carried": sorted(not_carried, key=lambda n: n["id"]),
         "refusals": sorted((r for r in refusals if r["calculator"] in by_calc), key=lambda r: (r["calculator"], r["when"])),
         "last_place_ties": {d["name"]: f["ties"] for f, d in zip(kept_found, kept) if f.get("ties")},

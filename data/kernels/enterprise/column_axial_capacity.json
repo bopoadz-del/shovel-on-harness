@@ -1,0 +1,64 @@
+{
+ "name": "column_axial_capacity",
+ "purpose": "Axial capacity of a reinforced concrete column. ACI 318-19 by default: 0.85 x fc x (Ag - Ast) + fy x Ast, times 0.80 and 0.65 when tied (the default) or 0.85 and 0.75 when spiral; to Eurocode: fc / 1.5 x (Ag - As) + fy / 1.15 x As. 160000 mm2 with 3200 mm2 of 420 MPa bar at 30 MPa gives 2778.0 kN tied, 3405.8 kN spiral and 4304.7 kN to Eurocode; 250000 mm2 with 5000 mm2 of 500 MPa bar at 40 MPa gives 5631.6 kN; with no steel the first gives 2121.6 kN. Steel equal to the gross area is refused. Slenderness is assessed only when the unsupported length and the radius of gyration are both passed, and it does not lower the capacity: k x lu / r against a limit of 22 when none is passed, 3000 mm on 120 mm giving 25.0 and slender, with an Euler load of 26017.1 kN from EI = 0.4 x 4700 x sqrt(fc) x Ag x r^2; 2640 mm gives 22.0, not slender, and 2650 mm 22.08, slender. With an applied load of 1500 kN the magnifier Cm / (1 - Pu / (0.75 x Pc)) is 1.083; at 100000 kN, past 0.75 x Pc, it is inf, not a refusal. To Eurocode with 1500 kN the limit is 20 x 0.7 x 1.1 x 0.7 / sqrt(n), 15.59, and no Euler load or magnifier is given. Only the words ec, eurocode, en and en1992 select the Eurocode: EC2 is refused in words, not computed to ACI. Moments are not in it.",
+ "when_to_use": "Axial capacity of a reinforced concrete column.",
+ "steps": [
+  "Call enterprise.axial_capacity_kn (gross_area_mm2 in mm2, steel_area_mm2 in mm2, fc_mpa in MPa, fy_mpa in MPa) gives axial_capacity_kn in kN",
+  "Call enterprise.slenderness_ratio (unsupported_length_mm in mm, radius_gyration_mm in mm, k_factor in ratio) gives slenderness_ratio in -",
+  "Call enterprise.euler_critical_load_kn (gross_area_mm2 in mm2, fc_mpa in MPa, unsupported_length_mm in mm, radius_gyration_mm in mm, k_factor in ratio) gives euler_critical_load_kn in kN",
+  "Call enterprise.moment_magnifier_delta_ns (gross_area_mm2 in mm2, fc_mpa in MPa, unsupported_length_mm in mm, radius_gyration_mm in mm, k_factor in ratio, applied_load_kn in kN, cm in ratio) gives moment_magnifier_delta_ns in -",
+  "Not for this: When moments are to be combined with the axial load: they are not in it.",
+  "Not for this: The slenderness result is reported but does not lower the capacity.",
+  "Do not use enterprise.axial_capacity_kn / enterprise.slenderness_ratio / enterprise.euler_critical_load_kn when gross_area_mm2 > 0 and steel_area_mm2 >= 0 and steel_area_mm2 >= gross_area_mm2: the formula would still give a figure, and there is none (gross_area_mm2 must be > steel_area_mm2 >= 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.axial_capacity_kn",
+   "inputs": {
+    "gross_area_mm2": 1.0,
+    "steel_area_mm2": 0.0,
+    "fc_mpa": 5.0,
+    "fy_mpa": 1050.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.slenderness_ratio",
+   "inputs": {
+    "unsupported_length_mm": 100.0,
+    "radius_gyration_mm": 10000.0,
+    "k_factor": 0.541
+   },
+   "expected": 0.01,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.euler_critical_load_kn",
+   "inputs": {
+    "gross_area_mm2": 326.0,
+    "fc_mpa": 5.0,
+    "unsupported_length_mm": 12400.0,
+    "radius_gyration_mm": 12.2,
+    "k_factor": 1.09
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.moment_magnifier_delta_ns",
+   "inputs": {
+    "gross_area_mm2": 742.0,
+    "fc_mpa": 94.6,
+    "unsupported_length_mm": 526.0,
+    "radius_gyration_mm": 2010.0,
+    "k_factor": 1.36,
+    "applied_load_kn": 46.6,
+    "cm": 0.701
+   },
+   "expected": 1.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:column_axial_capacity (Concrete column axial capacity)"
+}

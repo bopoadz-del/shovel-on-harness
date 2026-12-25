@@ -1,0 +1,23 @@
+{
+ "name": "rc_beam_shear_capacity",
+ "purpose": "Shear capacity of a concrete section without shear reinforcement. To Eurocode 300 by 450 mm at 30 MPa gives 83.9 kN; rho 0.03 is held at 0.02, 105.7 kN; rho 0 gives the minimum, 55.68 kN. To ACI rho 0 gives 0 kN. Only the words ec, eurocode, en and en1992 select the Eurocode: EC2 is refused in words, not computed to ACI. Shear links and axial force are not in it.",
+ "when_to_use": "Shear capacity of a concrete section without shear reinforcement.",
+ "steps": [
+  "Call enterprise.shear_capacity_kn (width_mm in mm, eff_depth_mm in mm, fc_mpa in MPa, rho_l in fraction) gives shear_capacity_kn in kN",
+  "Not for this: When shear links or axial force are to count: they are not in it."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.shear_capacity_kn",
+   "inputs": {
+    "width_mm": 868.0,
+    "eff_depth_mm": 44.2,
+    "fc_mpa": 123.0,
+    "rho_l": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:rc_beam_shear_capacity (Concrete section shear capacity)"
+}

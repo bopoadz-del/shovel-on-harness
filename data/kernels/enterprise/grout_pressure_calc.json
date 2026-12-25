@@ -1,0 +1,30 @@
+{
+ "name": "grout_pressure_calc",
+ "purpose": "Post-tensioning duct grout figures: the duct area (pi times the diameter squared over 4, mm2), the grout volume per metre (L/m) and the grout pressure (0.5 N/mm2 as a labelled default) restated in kgf/cm2 and psi through the platform's unit table. The 28-day and 7-day strengths and the mixing time are returned as given or as their labelled defaults (35 N/mm2, 20 N/mm2, 2 min); nothing is checked against them.",
+ "when_to_use": "Post-tensioning duct grout figures: the duct area (pi times the diameter squared over 4, mm2), the grout volume per metre (L/m) and the grout pressure (0.5 N/mm2 as a labelled default) restated in kgf/cm2 and psi through the platform's unit table.",
+ "steps": [
+  "Call enterprise.duct_area_mm2 (tendon_duct_diameter_mm in mm) gives duct_area_mm2 in mm2",
+  "Call enterprise.grout_volume_l_m (tendon_duct_diameter_mm in mm) gives grout_volume_l_m in L/m",
+  "Not for this: When the grout is to be checked against its strengths or mixing time: nothing is checked, they are returned as given or as labelled defaults.",
+  "Not for this: When the pressure is to be approved: it restates units only."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.duct_area_mm2",
+   "inputs": {
+    "tendon_duct_diameter_mm": 20.0
+   },
+   "expected": 314.16,
+   "tolerance": 3.1416000000000005e-07
+  },
+  {
+   "formula": "enterprise.grout_volume_l_m",
+   "inputs": {
+    "tendon_duct_diameter_mm": 20.0
+   },
+   "expected": 0.314,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:grout_pressure_calc (Post-tensioning grout checks)"
+}

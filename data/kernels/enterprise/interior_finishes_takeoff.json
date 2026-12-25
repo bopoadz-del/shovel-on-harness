@@ -1,0 +1,83 @@
+{
+ "name": "interior_finishes_takeoff",
+ "purpose": "Floor, ceiling, skirting and wall-finish quantities of a set of rooms from floor area, perimeter, room count and floor-to-ceiling height, less the caller's door openings (doors per room, with their width and height) and window deduction. The share of wall that is shared between rooms (0.5 when each partition serves two rooms) is the caller's.",
+ "when_to_use": "Floor, ceiling, skirting and wall-finish quantities of a set of rooms from floor area, perimeter, room count and floor-to-ceiling height, less the caller's door openings (doors per room, with their width and height) and window deduction.",
+ "steps": [
+  "Call enterprise.floor_screed_m2 (floor_area_m2 in m2) gives floor_screed_m2 in m2",
+  "Call enterprise.skirting_m (perimeter_m in m, room_count in count, doors_per_room in count) gives skirting_m in m",
+  "Call enterprise.wall_paint_m2 (perimeter_m in m, room_count in count, floor_to_ceiling_m in m, doors_per_room in count, window_deduction_m2 in m2) gives wall_paint_m2 in m2",
+  "Call enterprise.blockwork_m2 (perimeter_m in m, room_count in count, floor_to_ceiling_m in m, doors_per_room in count, shared_wall_fraction in fraction, window_deduction_m2 in m2) gives blockwork_m2 in m2",
+  "Call enterprise.gross_wall_face_m2 (perimeter_m in m, floor_to_ceiling_m in m) gives gross_wall_face_m2 in m2",
+  "Call enterprise.door_deduction_m2 (room_count in count, doors_per_room in count) gives door_deduction_m2 in m2",
+  "Not for this: When the floor-to-ceiling height, doors per room, shared-wall share or window deduction is not given: it refuses and names it, and assumes none; with doors, their width and height are asked for.",
+  "Not for this: When the cost of the quantities is wanted: it gives areas and lengths only.",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when door_height_m <= 0: the formula would still give a figure, and there is none (door height must be more than 0)",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when door_width_m <= 0: the formula would still give a figure, and there is none (door width must be more than 0)",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when floor_to_ceiling_m <= 0: the formula would still give a figure, and there is none (floor_to_ceiling_m is required (> 0): the height varies per project and per floor and is never assumed here. Take it from the section drawing or project facts.)",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when floor_to_ceiling_m > 0 and doors_per_room > 0: the formula would still give a figure, and there is none (doors per room were given without their size)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.floor_screed_m2",
+   "inputs": {
+    "floor_area_m2": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.skirting_m",
+   "inputs": {
+    "perimeter_m": 0.0,
+    "room_count": 357.0,
+    "doors_per_room": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.wall_paint_m2",
+   "inputs": {
+    "perimeter_m": 794.0,
+    "room_count": 783.0,
+    "floor_to_ceiling_m": 0.0458,
+    "doors_per_room": 0.0,
+    "window_deduction_m2": 688.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.blockwork_m2",
+   "inputs": {
+    "perimeter_m": 2800.0,
+    "room_count": 799.0,
+    "floor_to_ceiling_m": 20.0,
+    "doors_per_room": 0.0,
+    "shared_wall_fraction": 0.0,
+    "window_deduction_m2": 36.2
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.gross_wall_face_m2",
+   "inputs": {
+    "perimeter_m": 0.0,
+    "floor_to_ceiling_m": 15.1
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.door_deduction_m2",
+   "inputs": {
+    "room_count": 799.0,
+    "doors_per_room": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:interior_finishes_takeoff (Interior finishes take-off)"
+}

@@ -1,0 +1,66 @@
+{
+ "name": "dewatering_uplift_check",
+ "purpose": "Whether dewatering can stop, per square metre in t/m2: the uplift, water depth times 1.0 t/m3, against the counterweight, the raft thickness plus the floor count times the floor thickness (0.3 m when none is passed), times 2.5 t/m3 of concrete. Dewatering can stop when counterweight / uplift reaches the required factor, 1.2 when none is passed, read from the uplift knowledge entry; otherwise tension piles are needed. It also gives the least number of floors that would let it stop. 8 m of water under a 1.5 m raft and 5 floors gives 8.0 against 7.5, a factor of 0.938: it cannot stop and needs 8 floors; with 12 floors 12.75 and 1.594, it can stop. 6 m of water, a 1.2 m raft and 4 floors at a required 1.1 is 1.0: it cannot stop and needs 5. No water gives an infinite factor. 2.5 floors is asked for again as not a whole number. Pass a floor thickness above 0: at 0 the formula fails on a division by zero instead of asking.",
+ "when_to_use": "Whether dewatering can stop, per square metre in t/m2: the uplift, water depth times 1.0 t/m3, against the counterweight, the raft thickness plus the floor count times the floor thickness (0.3 m when none is passed), times 2.5 t/m3 of concrete.",
+ "steps": [
+  "Call enterprise.uplift_force_t_m2 (water_depth in m, water_unit_weight in t/m3) gives uplift_force_t_m2 in t/m2",
+  "Call enterprise.counter_weight_t_m2 (raft_thickness in m, floor_count in count, floor_thickness in m, concrete_unit_weight in t/m3) gives counter_weight_t_m2 in t/m2",
+  "Call enterprise.fos (water_depth in m, raft_thickness in m, floor_count in count, floor_thickness in m, concrete_unit_weight in t/m3, water_unit_weight in t/m3) gives fos in -",
+  "Call enterprise.min_floors_for_stop (water_depth in m, raft_thickness in m, floor_thickness in m, concrete_unit_weight in t/m3, water_unit_weight in t/m3) gives min_floors_for_stop in -",
+  "Not for this: When the floor thickness is 0 or the floor count is not a whole number: they are refused or asked for.",
+  "Do not use enterprise.uplift_force_t_m2 / enterprise.counter_weight_t_m2 / enterprise.fos when water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and (water_depth * water_unit_weight) <= 0 and (floor_thickness * concrete_unit_weight) == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "Do not use enterprise.uplift_force_t_m2 / enterprise.counter_weight_t_m2 / enterprise.fos when water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) < 1.2 and (floor_thickness * concrete_unit_weight) == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "Do not use enterprise.uplift_force_t_m2 / enterprise.counter_weight_t_m2 / enterprise.fos when water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) >= 1.2 and (floor_thickness * concrete_unit_weight) == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "Do not use enterprise.uplift_force_t_m2 / enterprise.counter_weight_t_m2 / enterprise.fos when water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and required_fos > 0 and (water_depth * water_unit_weight) <= 0 and (floor_thickness * concrete_unit_weight) == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "Do not use enterprise.uplift_force_t_m2 / enterprise.counter_weight_t_m2 / enterprise.fos when water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and required_fos > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) < required_fos and (floor_thickness * concrete_unit_weight) == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "Do not use enterprise.uplift_force_t_m2 / enterprise.counter_weight_t_m2 / enterprise.fos when water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and required_fos > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) >= required_fos and (floor_thickness * concrete_unit_weight) == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.uplift_force_t_m2",
+   "inputs": {
+    "water_depth": 0.0,
+    "water_unit_weight": 0.984
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.counter_weight_t_m2",
+   "inputs": {
+    "raft_thickness": 0.0,
+    "floor_count": 0.0,
+    "floor_thickness": 5.0,
+    "concrete_unit_weight": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.fos",
+   "inputs": {
+    "water_depth": 200.0,
+    "raft_thickness": 0.0,
+    "floor_count": 0.0,
+    "floor_thickness": 5.0,
+    "concrete_unit_weight": 1.0,
+    "water_unit_weight": 1.01
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.min_floors_for_stop",
+   "inputs": {
+    "water_depth": 0.23,
+    "raft_thickness": 16.7,
+    "floor_thickness": 0.00363,
+    "concrete_unit_weight": 2.76,
+    "water_unit_weight": 1.06
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:dewatering_uplift_check (Uplift check for stopping dewatering)"
+}

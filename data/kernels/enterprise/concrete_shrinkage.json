@@ -1,0 +1,43 @@
+{
+ "name": "concrete_shrinkage",
+ "purpose": "Drying shrinkage strain at an age by the ACI 209 hyperbolic curve: age over (time constant + age) times the ultimate shrinkage, in microstrain and as a strain, with the fraction of the ultimate. Ultimate 780 microstrain and time constant 35 days are labelled defaults; no correction for humidity or member size is applied.",
+ "when_to_use": "Drying shrinkage strain at an age by the ACI 209 hyperbolic curve: age over (time constant + age) times the ultimate shrinkage, in microstrain and as a strain, with the fraction of the ultimate.",
+ "steps": [
+  "Call enterprise.shrinkage_microstrain (time_days in days, ultimate_shrinkage_microstrain in ratio, time_constant_days in days) gives shrinkage_microstrain in -",
+  "Call enterprise.shrinkage_strain (time_days in days, ultimate_shrinkage_microstrain in ratio, time_constant_days in days) gives shrinkage_strain in -",
+  "Call enterprise.fraction_of_ultimate (time_days in days, time_constant_days in days) gives fraction_of_ultimate in -",
+  "Not for this: When humidity or member size matters: no correction for either is applied."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.shrinkage_microstrain",
+   "inputs": {
+    "time_days": 4.94,
+    "ultimate_shrinkage_microstrain": 0.0,
+    "time_constant_days": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.shrinkage_strain",
+   "inputs": {
+    "time_days": 4.94,
+    "ultimate_shrinkage_microstrain": 0.0,
+    "time_constant_days": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.fraction_of_ultimate",
+   "inputs": {
+    "time_days": 0.0,
+    "time_constant_days": 269.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:concrete_shrinkage (Concrete drying shrinkage)"
+}

@@ -1,0 +1,53 @@
+{
+ "name": "planning.craft.order_of_work_a_monthly_progress_report",
+ "purpose": "Order of work: a monthly progress report.",
+ "when_to_use": "Order of work: a monthly progress report.",
+ "steps": [
+  "Order of work: a monthly progress report.",
+  "Then quality: inspections made, passed and failed, and whether defects are rising.",
+  "Each figure comes from the project's records for that month; a section with no record says so.",
+  "Do not use enterprise.planned_percent / enterprise.actual_percent / enterprise.remaining_qty when total_qty <= 0: the formula would still give a figure, and there is none (progress_quantity requires total_qty > 0 \u2014 refuse empty total.)",
+  "Do not use enterprise.planned_percent / enterprise.actual_percent / enterprise.remaining_qty when total_qty > 0: the formula would still give a figure, and there is none (progress_quantity needs planned_qty and/or actual_qty in addition to total_qty \u2014 no invented quantities.)",
+  "Do not use enterprise.planned_pct / enterprise.actual_pct / enterprise.variance_pct when planned_cum <= 0 and planned_total <= 0: the formula would still give a figure, and there is none (planned_total must be > 0.)",
+  "Do not use enterprise.planned_pct / enterprise.actual_pct / enterprise.variance_pct when planned_cum > 0 and planned_cum != 0 and planned_total <= 0: the formula would still give a figure, and there is none (planned_total must be > 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.planned_percent",
+   "inputs": {
+    "total_qty": 1500.0,
+    "planned_qty": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.actual_percent",
+   "inputs": {
+    "total_qty": 1500.0,
+    "actual_qty": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.planned_pct",
+   "inputs": {
+    "planned_cum": 0.0,
+    "planned_total": 49400.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.actual_pct",
+   "inputs": {
+    "actual_cum": 0.0,
+    "planned_total": 2500.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack craft note planning.craft.order_of_work_a_monthly_progress_report; the platform's own cross-subject rules and job sequences, approved by the platform owner"
+}

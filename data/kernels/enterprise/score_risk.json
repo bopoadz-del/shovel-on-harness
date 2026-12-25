@@ -1,0 +1,20 @@
+{
+ "name": "score_risk",
+ "purpose": "Risk score as probability times impact, each a whole-number rating from 1 to 5, out of 25, with its band: GREEN up to 4, AMBER 5 to 9, RED 10 and above; a rating, not money or time, and a rating off the 1 to 5 scale is refused.",
+ "when_to_use": "Risk score as probability times impact, each a whole-number rating from 1 to 5, out of 25, with its band: GREEN up to 4, AMBER 5 to 9, RED 10 and above; a rating, not money or time, and a rating off the 1 to 5 scale is refused.",
+ "steps": [
+  "Call enterprise.score (probability in count, impact in count) gives score in -"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.score",
+   "inputs": {
+    "probability": 1.0,
+    "impact": 1.0
+   },
+   "expected": 1.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:score_risk (Risk score)"
+}

@@ -1,0 +1,30 @@
+{
+ "name": "planning.craft.method_document_gives_no_rate",
+ "purpose": "What values should I use for the output in a working day (units a day), crew size and working hours per day?\"}.",
+ "when_to_use": "What values should I use for the output in a working day (units a day), crew size and working hours per day?\"}.",
+ "steps": [
+  "What values should I use for the output in a working day (units a day), crew size and working hours per day?\"}.",
+  "Do not use enterprise.manhours_per_unit when crew_size <= 0 and crew_size <= 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0))",
+  "Do not use enterprise.manhours_per_unit when crew_size > 0 and crew_size > 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the output in a working day, the hours of the working day not given (or not above 0))",
+  "Do not use enterprise.manhours_per_unit when hours_per_day <= 0 and hours_per_day <= 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0))",
+  "Do not use enterprise.manhours_per_unit when hours_per_day > 0 and hours_per_day > 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the output in a working day, the crew size not given (or not above 0))",
+  "Do not use enterprise.manhours_per_unit when output_per_day <= 0 and output_per_day <= 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0))",
+  "Do not use enterprise.manhours_per_unit when output_per_day > 0 and output_per_day > 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the crew size, the hours of the working day not given (or not above 0))",
+  "Do not use enterprise.manhours_per_unit when stated_manhours_per_unit <= 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0))",
+  "Do not use enterprise.manhours_per_unit when stated_manhours_per_unit <= 0 and output_per_day <= 0 and crew_size <= 0 and hours_per_day > 0 and output_per_day <= 0 and crew_size <= 0 and hours_per_day > 0: the formula would still give a figure, and there is none (not worked: no man-hours for one unit stated, and the output in a working day, the crew size not given (or not above 0))"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.manhours_per_unit",
+   "inputs": {
+    "stated_manhours_per_unit": 0.0,
+    "output_per_day": 530000.0,
+    "crew_size": 13.9,
+    "hours_per_day": 0.228
+   },
+   "expected": 5.979622641509434e-06,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack craft example planning.craft.method_document_gives_no_rate; owner's rate guidance worked examples, re-made with invented figures (calculator run)"
+}

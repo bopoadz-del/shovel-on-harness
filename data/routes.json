@@ -1,0 +1,927 @@
+{
+ "chain-crew_plan_to_productivity": [
+  {
+   "formula": "enterprise.man_hours",
+   "inputs": {
+    "quantity": 1350.0,
+    "rate_per_crew_day": 16.0,
+    "hours_per_day": 9.0,
+    "crew_size": 4.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.productivity",
+   "inputs": {
+    "quantity_executed": 1350.0,
+    "man_hours": 3037.5
+   },
+   "fed_by": {
+    "man_hours": "enterprise.man_hours"
+   }
+  }
+ ],
+ "chain-measured_quantity_to_productivity_line": [
+  {
+   "formula": "enterprise.bank_volume_m3",
+   "inputs": {
+    "length_m": 40.0,
+    "width_m": 3.0,
+    "depth_m": 1.5
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.productivity_factor_to_date",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "hours_this_period": 50.0,
+    "hours_to_date_previous": 70.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "fed_by": {
+    "quantity_to_date": "enterprise.bank_volume_m3"
+   }
+  }
+ ],
+ "chain-measured_work_to_certificate": [
+  {
+   "formula": "enterprise.unit_cost_total_total_cost",
+   "inputs": {
+    "quantity": 1850.0,
+    "unit_rate": 42.5
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.amount_due",
+   "inputs": {
+    "work_value_to_date": 78625.0,
+    "retention_percent": 10.0,
+    "previously_certified": 50000.0,
+    "materials_on_site": 6000.0
+   },
+   "fed_by": {
+    "work_value_to_date": "enterprise.unit_cost_total_total_cost"
+   }
+  }
+ ],
+ "chain-measured_work_to_payment_due": [
+  {
+   "formula": "enterprise.unit_cost_total_total_cost",
+   "inputs": {
+    "quantity": 1240.0,
+    "unit_rate": 38.5
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.disputed_amount",
+   "inputs": {
+    "claimed_amount": 47740.0,
+    "certified_amount": 45200.0
+   },
+   "fed_by": {
+    "claimed_amount": "enterprise.unit_cost_total_total_cost"
+   }
+  }
+ ],
+ "chain-net_chart_capacity_to_cranes_needed": [
+  {
+   "formula": "enterprise.net_capacity_t",
+   "inputs": {
+    "chart_capacity_t": 12.0,
+    "deductions_t": 0.5
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.cranes_required",
+   "inputs": {
+    "total_lift_demand_tons": 15000.0,
+    "crane_capacity_tons": 11.5,
+    "utilization_pct": 65.0,
+    "shifts_per_day": 2.0,
+    "hours_per_shift": 9.5,
+    "cycle_time_minutes": 20.0,
+    "working_days": 26.0
+   },
+   "fed_by": {
+    "crane_capacity_tons": "enterprise.net_capacity_t"
+   }
+  }
+ ],
+ "chain-pit_dig_place_backfill": [
+  {
+   "formula": "enterprise.bank_volume_m3",
+   "inputs": {
+    "length_m": 6.0,
+    "width_m": 4.0,
+    "depth_m": 1.5
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.net_volume_m3",
+   "inputs": {
+    "length_m": 5.0,
+    "width_m": 3.0,
+    "thickness_m": 0.6,
+    "quantity": 1.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.loose_backfill_needed_m3",
+   "inputs": {
+    "excavation_bank_m3": 36.0,
+    "structure_volume_m3": 9.0,
+    "swell_factor": 1.15
+   },
+   "fed_by": {
+    "excavation_bank_m3": "enterprise.bank_volume_m3",
+    "structure_volume_m3": "enterprise.net_volume_m3"
+   }
+  }
+ ],
+ "chain-programme_to_crew_productivity": [
+  {
+   "formula": "enterprise.man_hours",
+   "inputs": {
+    "quantity": 34000.0,
+    "rate_per_crew_day": 55.0,
+    "hours_per_day": 8.0,
+    "crew_size": 6.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.productivity",
+   "inputs": {
+    "quantity_executed": 34000.0,
+    "man_hours": 29672.7
+   },
+   "fed_by": {
+    "man_hours": "enterprise.man_hours"
+   }
+  }
+ ],
+ "chain-rebar_mass_to_cranes_and_hire": [
+  {
+   "formula": "enterprise.total_mass_t",
+   "inputs": {
+    "bar_diameter_mm": 16.0,
+    "total_length_m": 2500000.0,
+    "density_kg_m3": 7850.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.total_monthly_cost",
+   "inputs": {
+    "total_lift_demand_tons": 3945.8404,
+    "crane_capacity_tons": 3.0,
+    "utilization_pct": 65.0,
+    "shifts_per_day": 2.0,
+    "hours_per_shift": 9.5,
+    "cycle_time_minutes": 20.0,
+    "working_days": 26.0,
+    "dry_hire_rate_per_month": 45000.0
+   },
+   "fed_by": {
+    "total_lift_demand_tons": "enterprise.total_mass_t"
+   }
+  }
+ ],
+ "chain-slab_concrete_to_certificate_due": [
+  {
+   "formula": "enterprise.cost_buildup_concrete_total_project_value",
+   "inputs": {
+    "quantity_m3": 48.0,
+    "cement_kg_m3": 380.0,
+    "cement_price_per_t": 310.0,
+    "aggregate_price_per_t": 42.0,
+    "water_price_per_m3": 6.0,
+    "microsilica_kg_m3": 10.0,
+    "microsilica_price_per_kg": 2.2,
+    "plasticizer_lit_m3": 4.0,
+    "plasticizer_price_per_lit": 3.5,
+    "plant_cost_per_m3": 22.0,
+    "labour_cost_per_m3": 38.0,
+    "erection_per_m3": 12.0,
+    "power_per_m3": 5.0,
+    "indirect_per_m3": 9.0,
+    "indirect_percent": 18.0,
+    "margin_percent": 15.0,
+    "waste_percent": 3.0,
+    "aggregate_kg_m3": 1839.0,
+    "water_l_m3": 160.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.amount_due",
+   "inputs": {
+    "work_value_to_date": 21654.0,
+    "retention_percent": 10.0,
+    "previously_certified": 15000.0,
+    "materials_on_site": 4000.0
+   },
+   "fed_by": {
+    "work_value_to_date": "enterprise.cost_buildup_concrete_total_project_value"
+   }
+  }
+ ],
+ "chain-slab_rebar_to_price": [
+  {
+   "formula": "enterprise.rebar_weight_total_mass_kg",
+   "inputs": {
+    "bar_diameter_mm": 12.0,
+    "total_length_m": 1200.0,
+    "density_kg_m3": 7850.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.cost_buildup_rebar_total_project_value",
+   "inputs": {
+    "quantity_kg": 1065.38,
+    "material_price_per_t": 2600.0,
+    "labour_mhr_t": 90.0,
+    "labour_rate_per_hr": 15.0,
+    "crane_hr_t": 2.0,
+    "crane_rate_per_hr": 90.0,
+    "waste_percent": 10.0,
+    "indirect_percent": 18.0,
+    "margin_percent": 15.0
+   },
+   "fed_by": {
+    "quantity_kg": "enterprise.rebar_weight_total_mass_kg"
+   }
+  }
+ ],
+ "chain-support_reaction_to_pad_bearing": [
+  {
+   "formula": "enterprise.max_shear_kn",
+   "inputs": {
+    "udl_w_kn_m": 12.0,
+    "span_m": 7.0,
+    "central_point_load_kn": 25.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.fos_against_bearing",
+   "inputs": {
+    "foundation_width_m": 2.0,
+    "foundation_length_m": 2.0,
+    "column_load_kn": 54.5,
+    "soil_bearing_capacity_kn_m2": 200.0,
+    "foundation_depth_m": 0.5
+   },
+   "fed_by": {
+    "column_load_kn": "enterprise.max_shear_kn"
+   }
+  }
+ ],
+ "chain-support_shear_to_section_shear_stress": [
+  {
+   "formula": "enterprise.max_shear_kn",
+   "inputs": {
+    "udl_w_kn_m": 20.0,
+    "span_m": 6.0,
+    "central_point_load_kn": 40.0
+   },
+   "fed_by": {}
+  },
+  {
+   "formula": "enterprise.shear_stress_n_mm2",
+   "inputs": {
+    "v_kn": 80.0,
+    "b_mm": 300.0,
+    "d_mm": 500.0
+   },
+   "fed_by": {
+    "v_kn": "enterprise.max_shear_kn"
+   }
+  }
+ ],
+ "file-asphalt_bitumen_budget": [
+  {
+   "file": "quantities/knowledge_base/asphalt.bitumen_budget.md",
+   "find": "Budgeted bitumen for laid asphalt"
+  },
+  {
+   "formula": "enterprise.asphalt_bitumen_budget",
+   "inputs": {
+    "tonnage_laid": 0.114,
+    "budget_allowance": 1.15
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-asphalt_haul_ton_km": [
+  {
+   "file": "quantities/knowledge_base/asphalt.haul_ton_km.md",
+   "find": "Ton-kilometres of asphalt haulage"
+  },
+  {
+   "formula": "enterprise.asphalt_haul_ton_km",
+   "inputs": {
+    "quantity_laid": 0.205,
+    "average_haul_distance": 0.102
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-asphalt_marshall_stiffness": [
+  {
+   "file": "quantities/knowledge_base/asphalt.marshall_stiffness.md",
+   "find": "Marshall stiffness of an asphalt mix"
+  },
+  {
+   "formula": "enterprise.asphalt_marshall_stiffness",
+   "inputs": {
+    "marshall_stability": 0.153,
+    "marshall_flow": 7.12
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-asphalt_material_overconsumption": [
+  {
+   "file": "quantities/knowledge_base/asphalt.material_overconsumption.md",
+   "find": "Material consumed beyond the theoretical quantity"
+  },
+  {
+   "formula": "enterprise.asphalt_material_overconsumption",
+   "inputs": {
+    "actual_consumption": 10.9,
+    "theoretical_consumption": 925.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-asphalt_material_stock": [
+  {
+   "file": "quantities/knowledge_base/asphalt.material_stock.md",
+   "find": "Material in stock on the asphalt material sheet"
+  },
+  {
+   "formula": "enterprise.asphalt_material_stock",
+   "inputs": {
+    "cumulative_received": 0.218,
+    "cumulative_consumption": 987.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-asphalt_paving_hours": [
+  {
+   "file": "quantities/knowledge_base/asphalt.paving_hours.md",
+   "find": "Paver hours to lay an asphalt quantity"
+  },
+  {
+   "formula": "enterprise.asphalt_paving_hours",
+   "inputs": {
+    "tonnage_to_lay": 0.11,
+    "paver_rate": 327.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-asphalt_theoretical_bitumen": [
+  {
+   "file": "quantities/knowledge_base/asphalt.theoretical_bitumen.md",
+   "find": "Theoretical bitumen consumption of laid asphalt"
+  },
+  {
+   "formula": "enterprise.asphalt_theoretical_bitumen",
+   "inputs": {
+    "tonnage_laid": 0.103,
+    "bitumen_content": 1.09
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-compaction_field_density": [
+  {
+   "file": "qaqc/knowledge_base/compaction.field_density.md",
+   "find": "Field compaction percentage (sand-cone field density)"
+  },
+  {
+   "formula": "enterprise.compaction_field_density",
+   "inputs": {
+    "field_dry_density": 0.411,
+    "lab_mdd": 796.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-concrete_equivalent_temperature_drop": [
+  {
+   "file": "design/knowledge_base/concrete.equivalent_temperature_drop.md",
+   "find": "Temperature drop equivalent to a strain"
+  },
+  {
+   "formula": "enterprise.concrete_equivalent_temperature_drop",
+   "inputs": {
+    "strain": 0.222,
+    "thermal_coefficient": 665.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-concrete_modulus_of_rupture_beam": [
+  {
+   "file": "qaqc/knowledge_base/concrete.modulus_of_rupture_beam.md",
+   "find": "Modulus of rupture from a centre-point beam test"
+  },
+  {
+   "formula": "enterprise.concrete_modulus_of_rupture_beam",
+   "inputs": {
+    "failure_load": 0.141,
+    "span": 0.944,
+    "beam_width": 113.0,
+    "beam_depth": 769.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-concrete_split_cylinder_tensile": [
+  {
+   "file": "qaqc/knowledge_base/concrete.split_cylinder_tensile.md",
+   "find": "Splitting tensile strength of a cylinder"
+  },
+  {
+   "formula": "enterprise.concrete_split_cylinder_tensile",
+   "inputs": {
+    "failure_load": 0.774,
+    "cylinder_length": 979.0,
+    "cylinder_diameter": 343.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-concrete_target_mean_strength": [
+  {
+   "file": "qaqc/knowledge_base/concrete.target_mean_strength.md",
+   "find": "Target mean strength of a concrete mix"
+  },
+  {
+   "formula": "enterprise.concrete_target_mean_strength",
+   "inputs": {
+    "characteristic_strength": 0.18,
+    "standard_deviation": 0.147
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-concrete_workability_water": [
+  {
+   "file": "qaqc/knowledge_base/concrete.workability_water.md",
+   "find": "Mix water beyond what hydration needs"
+  },
+  {
+   "formula": "enterprise.concrete_workability_water",
+   "inputs": {
+    "water_cement_ratio": 0.197,
+    "cement_content": 430.0,
+    "hydration_fraction": 706.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_compacted_material": [
+  {
+   "file": "quantities/knowledge_base/earthworks.compacted_material.md",
+   "find": "Compacted volume from loose volume and swelling factor"
+  },
+  {
+   "formula": "enterprise.earthworks_compacted_material",
+   "inputs": {
+    "E_loose": 0.11,
+    "D": 1.78
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_compaction_water": [
+  {
+   "file": "quantities/knowledge_base/earthworks.compaction_water.md",
+   "find": "Water to add for compaction per day"
+  },
+  {
+   "formula": "enterprise.earthworks_compaction_water",
+   "inputs": {
+    "daily_quantity": 788.0,
+    "density": 1.45,
+    "optimum_moisture": 46.2,
+    "natural_moisture": 747.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_dry_density": [
+  {
+   "file": "qaqc/knowledge_base/earthworks.dry_density.md",
+   "find": "Dry density from wet density and moisture content"
+  },
+  {
+   "formula": "enterprise.earthworks_dry_density",
+   "inputs": {
+    "wet_density": 0.125,
+    "moisture_percent": 675.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_fill_layers": [
+  {
+   "file": "quantities/knowledge_base/earthworks.fill_layers.md",
+   "find": "Number of compacted fill layers"
+  },
+  {
+   "formula": "enterprise.earthworks_fill_layers",
+   "inputs": {
+    "fill_volume": 4.07,
+    "area": 930.0,
+    "layer_thickness": 0.701
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_grader_volume_rate": [
+  {
+   "file": "planning/knowledge_base/earthworks.grader_volume_rate.md",
+   "find": "Grader output in volume from its area rate and the layer thickness"
+  },
+  {
+   "formula": "enterprise.earthworks_grader_volume_rate",
+   "inputs": {
+    "grader_area_rate": 0.245,
+    "layer_thickness": 0.12
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_grading_area_rate": [
+  {
+   "file": "planning/knowledge_base/earthworks.grading_area_rate.md",
+   "find": "Area to grade and roll per working hour over the whole fill"
+  },
+  {
+   "formula": "enterprise.earthworks_grading_area_rate",
+   "inputs": {
+    "layer_count": 0.659,
+    "fill_area": 0.163,
+    "working_days": 253.0,
+    "hours_per_day": 659.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_loader_buckets_per_truck": [
+  {
+   "file": "planning/knowledge_base/earthworks.loader_buckets_per_truck.md",
+   "find": "Loader buckets needed to fill one truck"
+  },
+  {
+   "formula": "enterprise.earthworks_loader_buckets_per_truck",
+   "inputs": {
+    "truck_capacity": 2.18,
+    "bucket_capacity": 9.66
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_moisture_content": [
+  {
+   "file": "qaqc/knowledge_base/earthworks.moisture_content.md",
+   "find": "Moisture content from container weighings"
+  },
+  {
+   "formula": "enterprise.earthworks_moisture_content",
+   "inputs": {
+    "wet_with_container": 210.0,
+    "dry_with_container": 0.135,
+    "container_mass": 0.173
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_sand_bulk_density": [
+  {
+   "file": "qaqc/knowledge_base/earthworks.sand_bulk_density.md",
+   "find": "Calibrated bulk density of the sand-cone sand"
+  },
+  {
+   "formula": "enterprise.earthworks_sand_bulk_density",
+   "inputs": {
+    "sand_mass": 0.179,
+    "container_volume": 481.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_sand_cone_hole_volume": [
+  {
+   "file": "qaqc/knowledge_base/earthworks.sand_cone_hole_volume.md",
+   "find": "Sand-replacement test: volume of the test hole"
+  },
+  {
+   "formula": "enterprise.earthworks_sand_cone_hole_volume",
+   "inputs": {
+    "sand_density": 0.125,
+    "sand_in_cone": 1.21,
+    "sand_before": 0.317,
+    "sand_after": 629.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_swelling_factor": [
+  {
+   "file": "quantities/knowledge_base/earthworks.swelling_factor.md",
+   "find": "Earthworks swelling factor from Proctor density and compaction"
+  },
+  {
+   "formula": "enterprise.earthworks_swelling_factor",
+   "inputs": {
+    "A": 0.36,
+    "C": 42.7,
+    "B": 0.15
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-earthworks_wet_density": [
+  {
+   "file": "qaqc/knowledge_base/earthworks.wet_density.md",
+   "find": "Wet (bulk) density from a weighed sample of known volume"
+  },
+  {
+   "formula": "enterprise.earthworks_wet_density",
+   "inputs": {
+    "volume": 0.131,
+    "gross_mass": 1.66,
+    "container_mass": 844.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_cycle_production": [
+  {
+   "file": "planning/knowledge_base/equipment.cycle_production.md",
+   "find": "Hourly production of one machine from its cycle time"
+  },
+  {
+   "formula": "enterprise.equipment_cycle_production",
+   "inputs": {
+    "unit_capacity": 0.17,
+    "cycle_time": 754.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_fleet_study_hourly_rate": [
+  {
+   "file": "planning/knowledge_base/equipment.fleet_study_hourly_rate.md",
+   "find": "Fleet study: hourly rate per hauling machine from its outputs at three haul distances"
+  },
+  {
+   "formula": "enterprise.equipment_fleet_study_hourly_rate",
+   "inputs": {
+    "unit_capacity": 0.144,
+    "cycle_time_long": 32.9,
+    "cycle_time_short": 39.3,
+    "cycle_time_middle": 45.6
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_fleet_study_machines": [
+  {
+   "file": "planning/knowledge_base/equipment.fleet_study_machines.md",
+   "find": "Fleet study: number of hauling machines by the course's route"
+  },
+  {
+   "formula": "enterprise.equipment_fleet_study_machines",
+   "inputs": {
+    "required_rate": 95.7,
+    "unit_capacity": 2.13,
+    "cycle_time_long": 14.1,
+    "cycle_time_short": 0.735,
+    "cycle_time_middle": 426.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_machines_required": [
+  {
+   "file": "planning/knowledge_base/equipment.machines_required.md",
+   "find": "Number of machines for a required hourly rate"
+  },
+  {
+   "formula": "enterprise.equipment_machines_required",
+   "inputs": {
+    "required_rate": 1.85,
+    "production_per_machine": 428.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_required_daily_rate": [
+  {
+   "file": "planning/knowledge_base/equipment.required_daily_rate.md",
+   "find": "Required daily output from quantity and working days"
+  },
+  {
+   "formula": "enterprise.equipment_required_daily_rate",
+   "inputs": {
+    "total_quantity": 0.115,
+    "working_days": 966.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_required_hourly_rate": [
+  {
+   "file": "planning/knowledge_base/equipment.required_hourly_rate.md",
+   "find": "Required hourly output from quantity, days and hours per day"
+  },
+  {
+   "formula": "enterprise.equipment_required_hourly_rate",
+   "inputs": {
+    "total_quantity": 0.206,
+    "working_days": 452.0,
+    "hours_per_day": 346.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_shift_quantity": [
+  {
+   "file": "planning/knowledge_base/equipment.shift_quantity.md",
+   "find": "Share of the daily output for one shift"
+  },
+  {
+   "formula": "enterprise.equipment_shift_quantity",
+   "inputs": {
+    "hours_per_day": 18.7,
+    "daily_quantity": 0.217,
+    "shift_hours": 0.474
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-equipment_truck_cycle_time": [
+  {
+   "file": "planning/knowledge_base/equipment.truck_cycle_time.md",
+   "find": "Haul truck cycle time"
+  },
+  {
+   "formula": "enterprise.equipment_truck_cycle_time",
+   "inputs": {
+    "fixed_time": 0.436,
+    "empty_speed": 905.0,
+    "loaded_speed": 21.1,
+    "return_distance": 4.8,
+    "haul_distance": 0.181
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-foundation_dewatering_stop_floors": [
+  {
+   "file": "design/knowledge_base/foundation.dewatering_stop_floors.md",
+   "find": "Dewatering can stop once enough floors are built to counter uplift"
+  },
+  {
+   "formula": "enterprise.foundation_dewatering_stop_floors",
+   "inputs": {
+    "floor_weight": 0.218,
+    "raft_weight": 66.8,
+    "min_fos": 1.27,
+    "uplift": 29.6
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-foundation_floor_counterweight": [
+  {
+   "file": "design/knowledge_base/foundation.floor_counterweight.md",
+   "find": "Counterweight per unit area from the raft and the floor slabs above it"
+  },
+  {
+   "formula": "enterprise.foundation_floor_counterweight",
+   "inputs": {
+    "concrete_unit_weight": 0.252,
+    "raft_thickness": 0.327,
+    "slab_count": 0.655,
+    "slab_thickness": 0.103
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-foundation_uplift_fos": [
+  {
+   "file": "design/knowledge_base/foundation.uplift_fos.md",
+   "find": "Foundation uplift factor of safety (counterweight vs uplift)"
+  },
+  {
+   "formula": "enterprise.foundation_uplift_fos",
+   "inputs": {
+    "counterweight": 0.127,
+    "uplift": 469.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-foundation_uplift_pressure": [
+  {
+   "file": "design/knowledge_base/foundation.uplift_pressure.md",
+   "find": "Hydrostatic uplift pressure under a basement raft"
+  },
+  {
+   "formula": "enterprise.foundation_uplift_pressure",
+   "inputs": {
+    "water_unit_weight": 0.131,
+    "water_head": 0.106
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-ground_improvement_dynamic_compaction": [
+  {
+   "file": "design/knowledge_base/ground_improvement.dynamic_compaction.md",
+   "find": "Dynamic compaction improvement depth"
+  },
+  {
+   "formula": "enterprise.ground_improvement_dynamic_compaction",
+   "inputs": {
+    "M": 0.145,
+    "H": 0.119
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-ground_improvement_dynamic_compaction_vibration_radius": [
+  {
+   "file": "safety/knowledge_base/ground_improvement.dynamic_compaction_vibration_radius.md",
+   "find": "Dynamic compaction: radius beyond which vibration is not harmful"
+  },
+  {
+   "formula": "enterprise.ground_improvement_dynamic_compaction_vibration_radius",
+   "inputs": {
+    "M": 0.153,
+    "H": 0.172
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-roads_heavy_lift_feasibility": [
+  {
+   "file": "procurement/knowledge_base/roads.heavy_lift_feasibility.md",
+   "find": "Heavy-lift required capacity per crane"
+  },
+  {
+   "formula": "enterprise.roads_heavy_lift_feasibility",
+   "inputs": {
+    "n_cranes": 320.0,
+    "beam_wt": 0.113,
+    "rigging_factor": 0.124
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-structure_axial_shortening": [
+  {
+   "file": "design/knowledge_base/structure.axial_shortening.md",
+   "find": "Elastic axial shortening of a member"
+  },
+  {
+   "formula": "enterprise.structure_axial_shortening",
+   "inputs": {
+    "axial_load": 0.961,
+    "member_length": 1.35,
+    "section_area": 412.0,
+    "elastic_modulus": 393.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "file-thermal_equilibrium_time": [
+  {
+   "file": "qaqc/knowledge_base/thermal.equilibrium_time.md",
+   "find": "Mass concrete pour equilibrium time"
+  },
+  {
+   "formula": "enterprise.thermal_equilibrium_time",
+   "inputs": {
+    "X": 0.103
+   },
+   "fed_by": {}
+  }
+ ]
+}

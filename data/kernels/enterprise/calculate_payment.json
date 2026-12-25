@@ -1,0 +1,70 @@
+{
+ "name": "calculate_payment",
+ "purpose": "Net payment due for one period: this period's certified amount less retention on it, with the disputed part (claimed less certified) and the cumulative certified when earlier certificates are given.",
+ "when_to_use": "Net payment due for one period: this period's certified amount less retention on it, with the disputed part (claimed less certified) and the cumulative certified when earlier certificates are given.",
+ "steps": [
+  "Call enterprise.retention_held (certified_amount in currency, retention_rate in fraction) gives retention_held in currency",
+  "Call enterprise.net_payment_due (certified_amount in currency, retention_rate in fraction) gives net_payment_due in currency",
+  "Call enterprise.cumulative_certified (certified_amount in currency, cumulative_previous_certified in currency) gives cumulative_certified in currency",
+  "Call enterprise.percent_complete (certified_amount in currency, cumulative_previous_certified in currency, contract_value in currency) gives percent_complete in %",
+  "Call enterprise.disputed_amount (claimed_amount in currency, certified_amount in currency) gives disputed_amount in currency",
+  "Call enterprise.retention_rate_pct (retention_rate in fraction) gives retention_rate_pct in %"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.retention_held",
+   "inputs": {
+    "certified_amount": 0.0,
+    "retention_rate": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.net_payment_due",
+   "inputs": {
+    "certified_amount": 0.0,
+    "retention_rate": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.cumulative_certified",
+   "inputs": {
+    "certified_amount": 0.0,
+    "cumulative_previous_certified": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.percent_complete",
+   "inputs": {
+    "certified_amount": 0.0,
+    "cumulative_previous_certified": 0.0,
+    "contract_value": 94100.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.disputed_amount",
+   "inputs": {
+    "claimed_amount": 279.0,
+    "certified_amount": 995000.0
+   },
+   "expected": -994721.0,
+   "tolerance": 0.000994721
+  },
+  {
+   "formula": "enterprise.retention_rate_pct",
+   "inputs": {
+    "retention_rate": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:calculate_payment (Payment due on a claim)"
+}

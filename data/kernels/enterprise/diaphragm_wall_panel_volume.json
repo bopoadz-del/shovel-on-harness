@@ -1,0 +1,48 @@
+{
+ "name": "diaphragm_wall_panel_volume",
+ "purpose": "Concrete volume of diaphragm wall panels: panel length x wall thickness x excavation depth per panel, times the number of panels, and that total with a fixed 1.10 tremie allowance.",
+ "when_to_use": "Concrete volume of diaphragm wall panels: panel length x wall thickness x excavation depth per panel, times the number of panels, and that total with a fixed 1.10 tremie allowance.",
+ "steps": [
+  "Call enterprise.volume_per_panel_m3 (panel_length in m, wall_thickness in m, excavation_depth in m) gives volume_per_panel_m3 in m3",
+  "Call enterprise.total_volume_m3 (panel_length in m, wall_thickness in m, excavation_depth in m, panel_count in nr) gives total_volume_m3 in m3",
+  "Call enterprise.volume_with_waste_m3 (panel_length in m, wall_thickness in m, excavation_depth in m, panel_count in nr) gives volume_with_waste_m3 in m3",
+  "Do not use enterprise.volume_per_panel_m3 / enterprise.total_volume_m3 / enterprise.volume_with_waste_m3 when panel_length <= 0: the formula would still give a figure, and there is none (panel length, wall thickness and excavation depth must be > 0.)",
+  "Do not use enterprise.volume_per_panel_m3 / enterprise.total_volume_m3 / enterprise.volume_with_waste_m3 when panel_length > 0 and wall_thickness <= 0: the formula would still give a figure, and there is none (panel length, wall thickness and excavation depth must be > 0.)",
+  "Do not use enterprise.volume_per_panel_m3 / enterprise.total_volume_m3 / enterprise.volume_with_waste_m3 when panel_length > 0 and wall_thickness > 0 and excavation_depth <= 0: the formula would still give a figure, and there is none (panel length, wall thickness and excavation depth must be > 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.volume_per_panel_m3",
+   "inputs": {
+    "panel_length": 1.07,
+    "wall_thickness": 0.0164,
+    "excavation_depth": 0.0164
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_volume_m3",
+   "inputs": {
+    "panel_length": 0.00517,
+    "wall_thickness": 0.464,
+    "excavation_depth": 0.00218,
+    "panel_count": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.volume_with_waste_m3",
+   "inputs": {
+    "panel_length": 0.00517,
+    "wall_thickness": 0.464,
+    "excavation_depth": 0.00218,
+    "panel_count": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:diaphragm_wall_panel_volume (Diaphragm wall panel volume)"
+}

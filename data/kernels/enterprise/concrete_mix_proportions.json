@@ -1,0 +1,70 @@
+{
+ "name": "concrete_mix_proportions",
+ "purpose": "Cement, sand and aggregate volumes for a wet concrete volume, from the caller's own mix parts and a waste percent (5 for 5 percent, 0 for none). The wet volume becomes dry volume through the dry-volume factor 1.54, a physical constant (the voids a dry mix fills) used when no other factor is given and listed under the defaults used.",
+ "when_to_use": "Cement, sand and aggregate volumes for a wet concrete volume, from the caller's own mix parts and a waste percent (5 for 5 percent, 0 for none).",
+ "steps": [
+  "Call enterprise.dry_volume (wet_volume in m3, dry_volume_factor in factor, waste_percent in %) gives dry_volume in -",
+  "Call enterprise.cement_volume (wet_volume in m3, cement_parts in ratio, sand_parts in ratio, aggregate_parts in ratio, dry_volume_factor in factor, waste_percent in %) gives cement_volume in -",
+  "Call enterprise.sand_volume (wet_volume in m3, cement_parts in ratio, sand_parts in ratio, aggregate_parts in ratio, dry_volume_factor in factor, waste_percent in %) gives sand_volume in -",
+  "Call enterprise.aggregate_volume (wet_volume in m3, cement_parts in ratio, sand_parts in ratio, aggregate_parts in ratio, dry_volume_factor in factor, waste_percent in %) gives aggregate_volume in -",
+  "Not for this: When the price of the concrete is wanted: this gives volumes, not money.",
+  "Not for this: When the mix parts or the waste percent are not given: it refuses and names them, and assumes no mix.",
+  "Not for this: A waste written as a factor (waste_factor) or as a fraction (0.05 under waste_percent) is refused with the percent form named.",
+  "Do not use enterprise.dry_volume / enterprise.cement_volume / enterprise.sand_volume when always: the formula would still give a figure, and there is none (concrete_mix_proportions requires wet_volume and cement_parts:sand_parts:aggregate_parts \u2014 refuse invented mixes.)",
+  "Do not use enterprise.dry_volume / enterprise.cement_volume / enterprise.sand_volume when cement_parts <= 0: the formula would still give a figure, and there is none (cement parts must be more than 0)",
+  "Do not use enterprise.dry_volume / enterprise.cement_volume / enterprise.sand_volume when wet_volume <= 0: the formula would still give a figure, and there is none (wet concrete volume must be more than 0)",
+  "Do not use enterprise.dry_volume / enterprise.cement_volume / enterprise.sand_volume when wet_volume > 0 and cement_parts > 0 and sand_parts >= 0 and aggregate_parts >= 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent: the formula would still give a figure, and there is none (waste_percent 0.00134 reads as a fraction, and waste_percent is in percent: write 0.134 for 0.134 percent.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.dry_volume",
+   "inputs": {
+    "wet_volume": 10.3,
+    "dry_volume_factor": 1.0,
+    "waste_percent": 0.0
+   },
+   "expected": 10.3,
+   "tolerance": 1.0300000000000001e-08
+  },
+  {
+   "formula": "enterprise.cement_volume",
+   "inputs": {
+    "wet_volume": 29.9,
+    "cement_parts": 0.00285,
+    "sand_parts": 0.0438,
+    "aggregate_parts": 8.36,
+    "dry_volume_factor": 1.02,
+    "waste_percent": 75.7
+   },
+   "expected": 0.018166,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.sand_volume",
+   "inputs": {
+    "wet_volume": 15.9,
+    "cement_parts": 20.0,
+    "sand_parts": 0.0,
+    "aggregate_parts": 2.82,
+    "dry_volume_factor": 1.53,
+    "waste_percent": 13.8
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.aggregate_volume",
+   "inputs": {
+    "wet_volume": 234000.0,
+    "cement_parts": 0.105,
+    "sand_parts": 6.24,
+    "aggregate_parts": 0.0,
+    "dry_volume_factor": 2.0,
+    "waste_percent": 7.95
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:concrete_mix_proportions (Concrete mix material quantities)"
+}

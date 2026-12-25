@@ -1,0 +1,83 @@
+{
+ "name": "calculate_evm",
+ "purpose": "Earned value measures from planned value, earned value and actual cost: cost and schedule variance, CPI and SPI; with a budget at completion also the estimate at completion (budget over CPI), the estimate to complete and the variance at completion.",
+ "when_to_use": "Earned value measures from planned value, earned value and actual cost: cost and schedule variance, CPI and SPI; with a budget at completion also the estimate at completion (budget over CPI), the estimate to complete and the variance at completion.",
+ "steps": [
+  "Call enterprise.CPI (ev in currency, ac in currency) gives CPI in -",
+  "Call enterprise.SPI (pv in currency, ev in currency) gives SPI in -",
+  "Call enterprise.CV (ev in currency, ac in currency) gives CV in currency",
+  "Call enterprise.SV (pv in currency, ev in currency) gives SV in currency",
+  "Call enterprise.EAC (bac in currency, ev in currency, ac in currency) gives EAC in currency",
+  "Call enterprise.ETC (bac in currency, ev in currency, ac in currency) gives ETC in currency",
+  "Call enterprise.VAC (bac in currency, ev in currency, ac in currency) gives VAC in currency"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.CPI",
+   "inputs": {
+    "ev": 0.0,
+    "ac": 107000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.SPI",
+   "inputs": {
+    "pv": 39400.0,
+    "ev": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.CV",
+   "inputs": {
+    "ev": 9910.0,
+    "ac": 989000.0
+   },
+   "expected": -979090.0,
+   "tolerance": 0.0009790900000000002
+  },
+  {
+   "formula": "enterprise.SV",
+   "inputs": {
+    "pv": 949000.0,
+    "ev": 10.9
+   },
+   "expected": -948989.1,
+   "tolerance": 0.0009489891
+  },
+  {
+   "formula": "enterprise.EAC",
+   "inputs": {
+    "bac": 0.0,
+    "ev": 19.3,
+    "ac": 59000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.ETC",
+   "inputs": {
+    "bac": 0.0,
+    "ev": 49.1,
+    "ac": 890000.0
+   },
+   "expected": -890000.0,
+   "tolerance": 0.0008900000000000001
+  },
+  {
+   "formula": "enterprise.VAC",
+   "inputs": {
+    "bac": 246000.0,
+    "ev": 31.5,
+    "ac": 273000.0
+   },
+   "expected": -2131754000.0,
+   "tolerance": 2.131754
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:calculate_evm (Earned value measures)"
+}

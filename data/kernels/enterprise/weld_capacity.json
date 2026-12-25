@@ -1,0 +1,40 @@
+{
+ "name": "weld_capacity",
+ "purpose": "Design strength of an equal-leg fillet weld over its length, the throat being 0.707 x leg. An 8 mm leg 200 mm long gives a 5.656 mm throat, 1.2471 kN per mm and 249.43 kN; a 6 mm leg 100 mm long gives 93.54 kN; a 482 MPa electrode on the 8 by 200 weld gives 245.36 kN. To EC3 the 8 by 200 weld gives 284.46 kN; with S275 steel the 430 MPa and 0.85 come from the grade, 264.31 kN, and S460 gives 282.14 kN. To AISC the steel grade is not read: S275 still gives 249.43 kN. The load direction, the base metal and the leg-size limits are not in it.",
+ "when_to_use": "Design strength of an equal-leg fillet weld over its length, the throat being 0.707 x leg.",
+ "steps": [
+  "Call enterprise.weld_capacity_capacity_kn (leg_size_mm in mm, length_mm in mm) gives weld_capacity_capacity_kn in kN",
+  "Call enterprise.capacity_per_mm_kn (leg_size_mm in mm) gives capacity_per_mm_kn in kN",
+  "Call enterprise.effective_throat_mm (leg_size_mm in mm) gives effective_throat_mm in mm",
+  "Not for this: When the load direction, the base metal or the leg-size limits are to be checked: none is in it.",
+  "Not for this: It is for an equal-leg fillet weld only."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.weld_capacity_capacity_kn",
+   "inputs": {
+    "leg_size_mm": 2.0,
+    "length_mm": 1.0
+   },
+   "expected": 0.31,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.capacity_per_mm_kn",
+   "inputs": {
+    "leg_size_mm": 2.0
+   },
+   "expected": 0.3118,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.effective_throat_mm",
+   "inputs": {
+    "leg_size_mm": 2.0
+   },
+   "expected": 1.414,
+   "tolerance": 1.414e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:weld_capacity (Fillet weld capacity)"
+}

@@ -1,0 +1,31 @@
+{
+ "name": "beam_moment_fixed_udl",
+ "purpose": "Bending moments of a beam fixed at both ends under a uniformly distributed load: w x L^2 / 12 hogging at each support and w x L^2 / 24 sagging at midspan, the support one being the largest. 20 kN/m on 6 m gives 60.0 and 30.0 kN.m, and 15 kN/m on 8 m gives 80.0 and 40.0 kN.m. Pass the load in kN/m and the span in m.",
+ "when_to_use": "Bending moments of a beam fixed at both ends under a uniformly distributed load: w x L^2 / 12 hogging at each support and w x L^2 / 24 sagging at midspan, the support one being the largest. 20 kN/m on 6 m gives 60.0 and 30.0 kN.m, and 15 kN/m on 8 m gives 80.0 and 40.0 kN.m.",
+ "steps": [
+  "Call enterprise.support_moment_kn_m (udl_w_kn_m in kN/m, span_m in m) gives support_moment_kn_m in kN.m",
+  "Call enterprise.midspan_moment_kn_m (udl_w_kn_m in kN/m, span_m in m) gives midspan_moment_kn_m in kN.m",
+  "Do not use enterprise.support_moment_kn_m / enterprise.midspan_moment_kn_m when span_m <= 0: the formula would still give a figure, and there is none (span_m must be > 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.support_moment_kn_m",
+   "inputs": {
+    "udl_w_kn_m": 0.0,
+    "span_m": 0.153
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.midspan_moment_kn_m",
+   "inputs": {
+    "udl_w_kn_m": 0.0,
+    "span_m": 0.153
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:beam_moment_fixed_udl (Fixed-end beam moments under a uniform load)"
+}

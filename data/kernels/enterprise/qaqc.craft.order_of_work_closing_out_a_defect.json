@@ -1,0 +1,32 @@
+{
+ "name": "qaqc.craft.order_of_work_closing_out_a_defect",
+ "purpose": "Order of work: closing out a defect.",
+ "when_to_use": "Order of work: closing out a defect.",
+ "steps": [
+  "Order of work: closing out a defect.",
+  "Record the defect: where it is, what the specification requires and what was found.",
+  "Hold the work that would cover it up.",
+  "Work the cost of the repair from the project's own rates."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.deviation",
+   "inputs": {
+    "measured": -1000000000.0,
+    "specified": 938000.0
+   },
+   "expected": -1000938000.0,
+   "tolerance": 1.000938
+  },
+  {
+   "formula": "enterprise.lower_limit",
+   "inputs": {
+    "specified": -1000000000.0,
+    "tolerance_plus": 757000.0
+   },
+   "expected": -1000757000.0,
+   "tolerance": 1.0007570000000001
+  }
+ ],
+ "source": "the-shovel teaching pack craft note qaqc.craft.order_of_work_closing_out_a_defect; the platform's own cross-subject rules and job sequences, approved by the platform owner"
+}

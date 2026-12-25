@@ -1,0 +1,37 @@
+{
+ "name": "planning.craft.what_a_delay_or_a_milestone_touches_in_other_subj",
+ "purpose": "What a delay or a milestone touches in other subjects.",
+ "when_to_use": "What a delay or a milestone touches in other subjects.",
+ "steps": [
+  "What a delay or a milestone touches in other subjects.",
+  "A risk that happens is treated the same way: the programme and the cost are both checked.",
+  "A design or a submittal approved releases the activity that waited for it.",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent != 0 and contract_amount == 0 and rate_percent >= 0 and amount_per_day == 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent != 0 and contract_amount == 0 and rate_percent >= 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent == 0 and contract_amount == 0 and amount_per_day == 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)",
+  "Do not use enterprise.total_amount / enterprise.daily_amount / enterprise.rate_percent when rate_percent == 0 and contract_amount == 0 and days >= 0: the formula would still give a figure, and there is none (delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates).)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.total_amount",
+   "inputs": {
+    "rate_percent": 0.0,
+    "contract_amount": 22.3,
+    "days": 558000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.daily_amount",
+   "inputs": {
+    "rate_percent": 0.0,
+    "contract_amount": 22.3
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack craft note planning.craft.what_a_delay_or_a_milestone_touches_in_other_subjects; the platform's own cross-subject rules and job sequences, approved by the platform owner"
+}

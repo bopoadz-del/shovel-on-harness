@@ -1,0 +1,63 @@
+{
+ "name": "wind_load_on_formwork",
+ "purpose": "Wind on a climbing formwork panel: pressure 0.613 times the wind speed squared (kPa), force = pressure times area times the shape factor (kN; shape factor 1 by default), overturning moment = force times half the height (kN.m) and the bending stress over a section of width times height squared over 6 (N/m2). When the area is not given, it is width times height and both are then needed; with neither the area nor both of them, the call is refused. With the area given, a missing height gives a moment of 0 and a missing width a bending stress of 0, and neither is refused.",
+ "when_to_use": "Wind on a climbing formwork panel: pressure 0.613 times the wind speed squared (kPa), force = pressure times area times the shape factor (kN; shape factor 1 by default), overturning moment = force times half the height (kN.m) and the bending stress over a section of width times height squared over 6 (N/m2).",
+ "steps": [
+  "Call enterprise.wind_pressure_kpa (wind_velocity_m_s in m/s) gives wind_pressure_kpa in kPa",
+  "Call enterprise.wind_force_kn (wind_velocity_m_s in m/s, formwork_area_m2 in m2, shape_factor in ratio) gives wind_force_kn in kN",
+  "Call enterprise.overturning_moment_kn_m (wind_velocity_m_s in m/s, formwork_area_m2 in m2, shape_factor in ratio) gives overturning_moment_kn_m in kN.m",
+  "Call enterprise.bending_stress_n_m2 (wind_velocity_m_s in m/s, formwork_area_m2 in m2, formwork_height_m in m, formwork_width_m in m, shape_factor in ratio) gives bending_stress_n_m2 in N/m2",
+  "Not for this: When the formwork shape factor or the exposure is not the plain 0.613 basis: this takes 0.613 times speed squared with a shape factor only.",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when always: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when formwork_area_m2 <= 0: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when formwork_height_m != 0: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when formwork_height_m == 0: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when formwork_width_m != 0 and formwork_height_m == 0 and formwork_area_m2 <= 0 and formwork_width_m > 0: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when formwork_width_m != 0 and formwork_width_m > 0: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when formwork_width_m == 0: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)",
+  "Do not use enterprise.wind_pressure_kpa / enterprise.wind_force_kn / enterprise.overturning_moment_kn_m when formwork_width_m == 0 and formwork_height_m != 0 and formwork_area_m2 <= 0: the formula would still give a figure, and there is none (The wind load check needs the formwork area, or both the width and the height.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.wind_pressure_kpa",
+   "inputs": {
+    "wind_velocity_m_s": 0.203
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.wind_force_kn",
+   "inputs": {
+    "wind_velocity_m_s": 0.0232,
+    "formwork_area_m2": 252.0,
+    "shape_factor": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.overturning_moment_kn_m",
+   "inputs": {
+    "wind_velocity_m_s": 1.88,
+    "formwork_area_m2": 2460.0,
+    "shape_factor": 0.00156
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.bending_stress_n_m2",
+   "inputs": {
+    "wind_velocity_m_s": 0.0186,
+    "formwork_area_m2": 985000.0,
+    "formwork_height_m": 11.9,
+    "formwork_width_m": 1000.0,
+    "shape_factor": 0.00324
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:wind_load_on_formwork (Wind load on formwork)"
+}

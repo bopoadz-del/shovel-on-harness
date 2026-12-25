@@ -1,0 +1,31 @@
+{
+ "name": "scaffold_load_capacity",
+ "purpose": "Intended load on a scaffold platform (the duty's rated load, light 1.2, medium 2.4 or heavy 3.6 kPa, times the platform area, in kN) and the capacity the scaffold must be built to support (the intended load times the safety factor, 4 by default after OSHA 1926.451). Medium is the default duty, labelled as assumed; any duty other than light, medium or heavy is refused with a question. The scaffold's own weight is not in either figure.",
+ "when_to_use": "Intended load on a scaffold platform (the duty's rated load, light 1.2, medium 2.4 or heavy 3.6 kPa, times the platform area, in kN) and the capacity the scaffold must be built to support (the intended load times the safety factor, 4 by default after OSHA 1926.451).",
+ "steps": [
+  "Call enterprise.intended_load_kn (platform_area_m2 in m2) gives intended_load_kn in kN",
+  "Call enterprise.required_capacity_kn (platform_area_m2 in m2, safety_factor in ratio) gives required_capacity_kn in kN",
+  "Not for this: When the scaffold's own weight is to be included: it is in neither figure.",
+  "Not for this: When the duty is not light, medium or heavy: the call is refused with a question, no load is guessed."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.intended_load_kn",
+   "inputs": {
+    "platform_area_m2": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.required_capacity_kn",
+   "inputs": {
+    "platform_area_m2": 0.0,
+    "safety_factor": 1.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:scaffold_load_capacity (Scaffold load capacity)"
+}

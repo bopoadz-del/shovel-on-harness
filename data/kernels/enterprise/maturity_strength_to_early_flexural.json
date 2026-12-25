@@ -1,0 +1,37 @@
+{
+ "name": "maturity_strength_to_early_flexural",
+ "purpose": "Early-age flexural tensile strength of a pour: the strength reached from the temperatures recorded since the pour by the maturity method, then that strength taken as f'c for the modulus of rupture by ACI 318-19.",
+ "when_to_use": "Early-age flexural tensile strength of a pour: the strength reached from the temperatures recorded since the pour by the maturity method, then that strength taken as f'c for the modulus of rupture by ACI 318-19.",
+ "steps": [
+  "Step 1: Concrete strength by maturity. There is no formula for it here: work it out with your own arithmetic and say so.",
+  "Step 2: Concrete modulus of rupture: enterprise.modulus_of_rupture_value, enterprise.split_cylinder_aci_n_mm2, enterprise.tensile_pct_of_compressive. Takes fck_n_mm2 from step 1 (predicted_strength_n_mm2).",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.modulus_of_rupture_value",
+   "inputs": {
+    "fck_n_mm2": 18.3
+   },
+   "expected": 3.247,
+   "tolerance": 3.247e-09
+  },
+  {
+   "formula": "enterprise.split_cylinder_aci_n_mm2",
+   "inputs": {
+    "fck_n_mm2": 18.3
+   },
+   "expected": 2.408,
+   "tolerance": 2.408e-09
+  },
+  {
+   "formula": "enterprise.tensile_pct_of_compressive",
+   "inputs": {
+    "fck_n_mm2": 18.3
+   },
+   "expected": 13.2,
+   "tolerance": 1.32e-08
+  }
+ ],
+ "source": "the-shovel teaching pack chain maturity_strength_to_early_flexural"
+}

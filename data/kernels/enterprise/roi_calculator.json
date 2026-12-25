@@ -1,0 +1,31 @@
+{
+ "name": "roi_calculator",
+ "purpose": "Return on investment as a percentage of cost, (gain less cost) over cost, with the net profit; the gain is the whole amount returned, not the profit. A zero cost is refused.",
+ "when_to_use": "Return on investment as a percentage of cost, (gain less cost) over cost, with the net profit; the gain is the whole amount returned, not the profit.",
+ "steps": [
+  "Call enterprise.net_profit (gain in currency, cost in currency) gives net_profit in -",
+  "Call enterprise.roi_percent (gain in currency, cost in currency) gives roi_percent in %",
+  "Do not use enterprise.net_profit / enterprise.roi_percent when cost == 0: the formula would still give a figure, and there is none (cost must be non-zero to compute ROI)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.net_profit",
+   "inputs": {
+    "gain": -10000000000000.0,
+    "cost": 880000.0
+   },
+   "expected": -10000000880000.0,
+   "tolerance": 10000.000880000001
+  },
+  {
+   "formula": "enterprise.roi_percent",
+   "inputs": {
+    "gain": -10000000000000.0,
+    "cost": 14.4
+   },
+   "expected": -69444444444544.45,
+   "tolerance": 69444.44444454445
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:roi_calculator (Return on investment)"
+}

@@ -1,0 +1,25 @@
+{
+ "name": "rc_beam_moment_capacity",
+ "purpose": "Design bending capacity of a singly reinforced rectangular concrete beam. ACI 318-19 by default: a = As x fy / (0.85 x fc x b), capacity 0.9 x As x fy x (d - a/2); to Eurocode: fcd = fc / 1.5, fyd = fy / 1.15, x = As x fyd / (0.8 x b x fcd), capacity As x fyd x (d - 0.4 x). 1500 mm2 of 420 MPa bar, 300 mm wide, 450 mm effective depth, at 30 MPa gives 231.8 kN.m; 2000 mm2 of 500 MPa bar, 350 by 550 mm, at 40 MPa gives 457.18 kN.m. To Eurocode the first gives 221.51 kN.m. Only the words ec, eurocode, en and en1992 select the Eurocode: EC2, Eurocode 2 and EN 1992-1-1 are refused in words, not computed to ACI. 0 mm2 gives 0 kN.m. The ductility and maximum-steel checks are not in it: 20000 mm2 in the 300 by 450 mm section gives -748.59 kN.m (to Eurocode -1159.17), a negative figure and not a refusal.",
+ "when_to_use": "Design bending capacity of a singly reinforced rectangular concrete beam.",
+ "steps": [
+  "Call enterprise.moment_capacity_kn_m (steel_area_mm2 in mm2, fy_mpa in MPa, width_mm in mm, eff_depth_mm in mm, fc_mpa in MPa) gives moment_capacity_kn_m in kN.m",
+  "Not for this: When the ductility or maximum-steel checks are wanted: they are not in it, so an over-reinforced section gives a negative figure, not a refusal.",
+  "Not for this: It is for a singly reinforced rectangular section only."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.moment_capacity_kn_m",
+   "inputs": {
+    "steel_area_mm2": 899000.0,
+    "fy_mpa": 1500.0,
+    "width_mm": 287.0,
+    "eff_depth_mm": 5470.0,
+    "fc_mpa": 5.02
+   },
+   "expected": -661566572.58,
+   "tolerance": 0.6615665725800001
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:rc_beam_moment_capacity (Concrete beam bending capacity)"
+}

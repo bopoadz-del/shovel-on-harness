@@ -1,0 +1,139 @@
+{
+ "name": "slab_rebar_to_price",
+ "purpose": "Price the reinforcement of a slab mesh: straight bar length over the area from the spacing (no laps or hooks), the mass of that length, then build up the price of that mass with its waste percent (10 in the example).",
+ "when_to_use": "Price the reinforcement of a slab mesh: straight bar length over the area from the spacing (no laps or hooks), the mass of that length, then build up the price of that mass with its waste percent (10 in the example).",
+ "steps": [
+  "Step 1: Reinforcement mass by area: enterprise.bars_per_m, enterprise.total_bar_length_m, enterprise.rebar_by_area_total_mass_kg.",
+  "Step 2: Reinforcement weight: enterprise.unit_mass_kg_m, enterprise.rebar_weight_total_mass_kg, enterprise.total_mass_t, enterprise.total_length_m, enterprise.metres_run. Takes total_length_m from step 1 (total_bar_length_m).",
+  "Step 3: Reinforcement cost build-up: enterprise.material_per_t, enterprise.labour_per_t, enterprise.equipment_per_t, enterprise.selling_price_per_t, enterprise.cost_buildup_rebar_total_project_value. Takes quantity_kg from step 2 (total_mass_kg).",
+  "Not for this: When the laps, hooks or a schedule's lengths count: the length here is straight bar over the area.",
+  "Not for this: The prices, rates and percents are the caller's; none is assumed.",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (rebar_weight needs bar_diameter_mm (mm) and either total_length_m (m), length_per_bar_m with quantity, or total_weight_kg (kg) with mode=weight_to_length.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (length_per_bar_m needs quantity, the number of bars.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (give one mass, not 3: total_weight_kg, total_mass_kg, total_mass_t were all given.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when length_per_bar_m <= 0: the formula would still give a figure, and there is none (length of one bar must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_length_m <= 0: the formula would still give a figure, and there is none (total length of all the bars must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_mass_kg <= 0: the formula would still give a figure, and there is none (total mass must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_mass_t <= 0: the formula would still give a figure, and there is none (total mass in tonnes must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_weight_kg <= 0: the formula would still give a figure, and there is none (total weight must be more than 0)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg <= 0: the formula would still give a figure, and there is none (quantity must be more than 0)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.00161 reads as a fraction, and margin_percent is in percent: write 0.161 for 0.161 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.502 reads as a fraction, and indirect_percent is in percent: write 50.2 for 50.2 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (indirect_percent 0.00255 reads as a fraction, and indirect_percent is in percent: write 0.255 for 0.255 percent. margin_percent 0.00169 reads as a fraction, and margin_percent is in percent: write 0.169 for 0.169 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.0567 reads as a fraction, and indirect_percent is in percent: write 5.67 for 5.67 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (indirect_percent 0.0146 reads as a fraction, and indirect_percent is in percent: write 1.46 for 1.46 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.0252 reads as a fraction, and margin_percent is in percent: write 2.52 for 2.52 percent.)",
+  "Do not use enterprise.material_per_t / enterprise.labour_per_t / enterprise.equipment_per_t when quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.bars_per_m",
+   "inputs": {
+    "spacing_mm": 200.0
+   },
+   "expected": 5.0,
+   "tolerance": 5e-09
+  },
+  {
+   "formula": "enterprise.unit_mass_kg_m",
+   "inputs": {
+    "bar_diameter_mm": 12.0,
+    "density_kg_m3": 7850.0
+   },
+   "expected": 0.8878,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.rebar_weight_total_mass_kg",
+   "inputs": {
+    "bar_diameter_mm": 12.0,
+    "total_length_m": 1200.0,
+    "density_kg_m3": 7850.0
+   },
+   "expected": 1065.38,
+   "tolerance": 1.06538e-06
+  },
+  {
+   "formula": "enterprise.total_mass_t",
+   "inputs": {
+    "bar_diameter_mm": 12.0,
+    "total_length_m": 1200.0,
+    "density_kg_m3": 7850.0
+   },
+   "expected": 1.0654,
+   "tolerance": 1.0654e-09
+  },
+  {
+   "formula": "enterprise.total_length_m",
+   "inputs": {
+    "total_length_m": 1200.0
+   },
+   "expected": 1200.0,
+   "tolerance": 1.2000000000000002e-06
+  },
+  {
+   "formula": "enterprise.material_per_t",
+   "inputs": {
+    "quantity_kg": 1065.38,
+    "material_price_per_t": 2600.0,
+    "waste_percent": 10.0
+   },
+   "expected": 2860.0,
+   "tolerance": 2.86e-06
+  },
+  {
+   "formula": "enterprise.labour_per_t",
+   "inputs": {
+    "quantity_kg": 1065.38,
+    "labour_mhr_t": 90.0,
+    "labour_rate_per_hr": 15.0
+   },
+   "expected": 1350.0,
+   "tolerance": 1.35e-06
+  },
+  {
+   "formula": "enterprise.equipment_per_t",
+   "inputs": {
+    "quantity_kg": 1065.38,
+    "crane_hr_t": 2.0,
+    "crane_rate_per_hr": 90.0
+   },
+   "expected": 180.0,
+   "tolerance": 1.8000000000000002e-07
+  },
+  {
+   "formula": "enterprise.selling_price_per_t",
+   "inputs": {
+    "quantity_kg": 1065.38,
+    "material_price_per_t": 2600.0,
+    "labour_mhr_t": 90.0,
+    "labour_rate_per_hr": 15.0,
+    "crane_hr_t": 2.0,
+    "crane_rate_per_hr": 90.0,
+    "waste_percent": 10.0,
+    "indirect_percent": 18.0,
+    "margin_percent": 15.0
+   },
+   "expected": 6094.0,
+   "tolerance": 6.0940000000000004e-06
+  },
+  {
+   "formula": "enterprise.cost_buildup_rebar_total_project_value",
+   "inputs": {
+    "quantity_kg": 1065.38,
+    "material_price_per_t": 2600.0,
+    "labour_mhr_t": 90.0,
+    "labour_rate_per_hr": 15.0,
+    "crane_hr_t": 2.0,
+    "crane_rate_per_hr": 90.0,
+    "waste_percent": 10.0,
+    "indirect_percent": 18.0,
+    "margin_percent": 15.0
+   },
+   "expected": 6492.0,
+   "tolerance": 6.492000000000001e-06
+  }
+ ],
+ "source": "the-shovel teaching pack chain slab_rebar_to_price"
+}

@@ -1,0 +1,32 @@
+{
+ "name": "qaqc.craft.comparing_as_built_with_design",
+ "purpose": "Comparing as-built work with the design.",
+ "when_to_use": "Comparing as-built work with the design.",
+ "steps": [
+  "Comparing as-built work with the design.",
+  "Read both drawings, or the survey and the drawing, and pair only the dimensions of the same element at the same place, naming both sources and putting each pair in one unit.",
+  "Check each pair with enterprise.deviation / enterprise.lower_limit / enterprise.upper_limit at the tolerance the specification or the drawing gives; if none is given, say so and ask.",
+  "List what could not be paired as not compared, and never state conformity or acceptance over work that was not compared."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.deviation",
+   "inputs": {
+    "measured": -1000000000.0,
+    "specified": 938000.0
+   },
+   "expected": -1000938000.0,
+   "tolerance": 1.000938
+  },
+  {
+   "formula": "enterprise.lower_limit",
+   "inputs": {
+    "specified": -1000000000.0,
+    "tolerance_plus": 757000.0
+   },
+   "expected": -1000757000.0,
+   "tolerance": 1.0007570000000001
+  }
+ ],
+ "source": "the-shovel teaching pack craft note qaqc.craft.comparing_as_built_with_design; what the platform offers through its own as-built deviation workflow, put in words as general practice"
+}

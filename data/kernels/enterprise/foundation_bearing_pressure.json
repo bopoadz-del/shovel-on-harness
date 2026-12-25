@@ -1,0 +1,50 @@
+{
+ "name": "foundation_bearing_pressure",
+ "purpose": "Bearing pressure under a pad: the column load over width times length, the net pressure after taking off the foundation depth times 18 kN/m3 of soil, and the factor of safety, the allowable soil pressure over the net pressure. The factor is shown to 2 decimals and the test is on the unrounded one: 1004 kN on 2 m by 2 m shows 1.0 and is not ok. A width or length of 0 is refused. A net pressure of 0 or below gives an infinite factor.",
+ "when_to_use": "Bearing pressure under a pad: the column load over width times length, the net pressure after taking off the foundation depth times 18 kN/m3 of soil, and the factor of safety, the allowable soil pressure over the net pressure.",
+ "steps": [
+  "Call enterprise.bearing_pressure_kn_m2 (foundation_width_m in m, foundation_length_m in m, column_load_kn in kN) gives bearing_pressure_kn_m2 in kN/m2",
+  "Call enterprise.net_pressure_kn_m2 (foundation_width_m in m, foundation_length_m in m, column_load_kn in kN, foundation_depth_m in m) gives net_pressure_kn_m2 in kN/m2",
+  "Call enterprise.fos_against_bearing (foundation_width_m in m, foundation_length_m in m, column_load_kn in kN, soil_bearing_capacity_kn_m2 in kN/m2, foundation_depth_m in m) gives fos_against_bearing in -",
+  "Not for this: When settlement or the structural design of the footing is wanted: it checks bearing pressure only.",
+  "Not for this: When the soil figure is an ultimate capacity rather than an allowable pressure: it is read as already holding its own factor of safety.",
+  "Do not use enterprise.bearing_pressure_kn_m2 / enterprise.net_pressure_kn_m2 / enterprise.fos_against_bearing when foundation_width_m <= 0: the formula would still give a figure, and there is none (foundation_width_m and foundation_length_m must be > 0)",
+  "Do not use enterprise.bearing_pressure_kn_m2 / enterprise.net_pressure_kn_m2 / enterprise.fos_against_bearing when foundation_width_m > 0 and foundation_length_m <= 0: the formula would still give a figure, and there is none (foundation_width_m and foundation_length_m must be > 0)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.bearing_pressure_kn_m2",
+   "inputs": {
+    "foundation_width_m": 23.3,
+    "foundation_length_m": 0.00179,
+    "column_load_kn": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.net_pressure_kn_m2",
+   "inputs": {
+    "foundation_width_m": 0.0023,
+    "foundation_length_m": 1.02,
+    "column_load_kn": 0.0,
+    "foundation_depth_m": 50.0
+   },
+   "expected": -900.0,
+   "tolerance": 9.000000000000001e-07
+  },
+  {
+   "formula": "enterprise.fos_against_bearing",
+   "inputs": {
+    "foundation_width_m": 0.14,
+    "foundation_length_m": 49.2,
+    "column_load_kn": 128.0,
+    "soil_bearing_capacity_kn_m2": 0.0,
+    "foundation_depth_m": 0.0307
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:foundation_bearing_pressure (Foundation bearing pressure)"
+}

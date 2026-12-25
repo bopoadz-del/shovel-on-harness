@@ -1,0 +1,114 @@
+{
+ "name": "cost_buildup_concrete",
+ "purpose": "Selling price per cubic metre of concrete and the value of a given volume, from the caller's cement, microsilica and plasticiser contents and material prices, per-m3 plant, labour, erection, power and indirect lines, a waste percent on the materials only, an indirect percent and a margin percent. The margin is margin on selling price: selling = direct x (1 + indirect/100) / (1 - margin/100). Each percent is written as a percent (15 for 15 percent). Aggregate 1839 kg and water 160 litres per cubic metre are physical constants of the mix, listed under the constants used when not given; the caller can pass aggregate_kg_m3 and water_l_m3 for another mix.",
+ "when_to_use": "Selling price per cubic metre of concrete and the value of a given volume, from the caller's cement, microsilica and plasticiser contents and material prices, per-m3 plant, labour, erection, power and indirect lines, a waste percent on the materials only, an indirect percent and a margin percent.",
+ "steps": [
+  "Call enterprise.material_cost_per_m3 (cement_kg_m3 in kg/m3, cement_price_per_t in currency/t, aggregate_price_per_t in currency/t, water_price_per_m3 in currency/m3, microsilica_kg_m3 in kg/m3, microsilica_price_per_kg in currency/kg, plasticizer_lit_m3 in l/m3, plasticizer_price_per_lit in currency/l, aggregate_kg_m3 in kg/m3, water_l_m3 in L/m3) gives material_cost_per_m3 in currency/m3",
+  "Call enterprise.direct_cost_per_m3 (cement_kg_m3 in kg/m3, cement_price_per_t in currency/t, aggregate_price_per_t in currency/t, water_price_per_m3 in currency/m3, microsilica_kg_m3 in kg/m3, microsilica_price_per_kg in currency/kg, plasticizer_lit_m3 in l/m3, plasticizer_price_per_lit in currency/l, plant_cost_per_m3 in currency/m3, labour_cost_per_m3 in currency/m3, erection_per_m3 in currency/m3, power_per_m3 in currency/m3, indirect_per_m3 in currency/m3, waste_percent in %, aggregate_kg_m3 in kg/m3, water_l_m3 in L/m3) gives direct_cost_per_m3 in currency/m3",
+  "Call enterprise.selling_price_per_m3 (cement_kg_m3 in kg/m3, cement_price_per_t in currency/t, aggregate_price_per_t in currency/t, water_price_per_m3 in currency/m3, microsilica_kg_m3 in kg/m3, microsilica_price_per_kg in currency/kg, plasticizer_lit_m3 in l/m3, plasticizer_price_per_lit in currency/l, plant_cost_per_m3 in currency/m3, labour_cost_per_m3 in currency/m3, erection_per_m3 in currency/m3, power_per_m3 in currency/m3, indirect_per_m3 in currency/m3, indirect_percent in %, margin_percent in %, waste_percent in %, aggregate_kg_m3 in kg/m3, water_l_m3 in L/m3) gives selling_price_per_m3 in currency/m3",
+  "Call enterprise.cost_buildup_concrete_total_project_value (quantity_m3 in m3, cement_kg_m3 in kg/m3, cement_price_per_t in currency/t, aggregate_price_per_t in currency/t, water_price_per_m3 in currency/m3, microsilica_kg_m3 in kg/m3, microsilica_price_per_kg in currency/kg, plasticizer_lit_m3 in l/m3, plasticizer_price_per_lit in currency/l, plant_cost_per_m3 in currency/m3, labour_cost_per_m3 in currency/m3, erection_per_m3 in currency/m3, power_per_m3 in currency/m3, indirect_per_m3 in currency/m3, indirect_percent in %, margin_percent in %, waste_percent in %, aggregate_kg_m3 in kg/m3, water_l_m3 in L/m3) gives cost_buildup_concrete_total_project_value in currency",
+  "Not for this: A content or percent not given is refused and named; none is assumed.",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.0301 reads as a fraction, and margin_percent is in percent: write 3.01 for 3.01 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.00165 reads as a fraction, and indirect_percent is in percent: write 0.165 for 0.165 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (indirect_percent 0.0667 reads as a fraction, and indirect_percent is in percent: write 6.67 for 6.67 percent. margin_percent 0.0232 reads as a fraction, and margin_percent is in percent: write 2.32 for 2.32 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.0535 reads as a fraction, and indirect_percent is in percent: write 5.35 for 5.35 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (indirect_percent 0.537 reads as a fraction, and indirect_percent is in percent: write 53.7 for 53.7 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.0025 reads as a fraction, and margin_percent is in percent: write 0.25 for 0.25 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.material_cost_per_m3",
+   "inputs": {
+    "cement_kg_m3": 469.0,
+    "cement_price_per_t": 67.4,
+    "aggregate_price_per_t": 0.0,
+    "water_price_per_m3": 0.0,
+    "microsilica_kg_m3": 0.315,
+    "microsilica_price_per_kg": 137.0,
+    "plasticizer_lit_m3": 0.0782,
+    "plasticizer_price_per_lit": 219.0,
+    "aggregate_kg_m3": 793.0,
+    "water_l_m3": 50.0
+   },
+   "expected": 91.89,
+   "tolerance": 9.189000000000001e-08
+  },
+  {
+   "formula": "enterprise.direct_cost_per_m3",
+   "inputs": {
+    "cement_kg_m3": 50.0,
+    "cement_price_per_t": 1180.0,
+    "aggregate_price_per_t": 77.7,
+    "water_price_per_m3": 0.0,
+    "microsilica_kg_m3": 0.0227,
+    "microsilica_price_per_kg": 1570.0,
+    "plasticizer_lit_m3": 2.12,
+    "plasticizer_price_per_lit": 0.0,
+    "plant_cost_per_m3": 169.0,
+    "labour_cost_per_m3": 0.0,
+    "erection_per_m3": 212.0,
+    "power_per_m3": 3.99,
+    "indirect_per_m3": 0.0,
+    "waste_percent": 100.0,
+    "aggregate_kg_m3": 385.0,
+    "water_l_m3": 224.0
+   },
+   "expected": 634.1,
+   "tolerance": 6.341000000000001e-07
+  },
+  {
+   "formula": "enterprise.selling_price_per_m3",
+   "inputs": {
+    "cement_kg_m3": 50.0,
+    "cement_price_per_t": 1180.0,
+    "aggregate_price_per_t": 77.7,
+    "water_price_per_m3": 0.0,
+    "microsilica_kg_m3": 0.0227,
+    "microsilica_price_per_kg": 1570.0,
+    "plasticizer_lit_m3": 2.12,
+    "plasticizer_price_per_lit": 0.0,
+    "plant_cost_per_m3": 169.0,
+    "labour_cost_per_m3": 0.0,
+    "erection_per_m3": 212.0,
+    "power_per_m3": 3.99,
+    "indirect_per_m3": 0.0,
+    "indirect_percent": 0.0,
+    "margin_percent": 69.6,
+    "waste_percent": 100.0,
+    "aggregate_kg_m3": 385.0,
+    "water_l_m3": 224.0
+   },
+   "expected": 2085.85,
+   "tolerance": 2.08585e-06
+  },
+  {
+   "formula": "enterprise.cost_buildup_concrete_total_project_value",
+   "inputs": {
+    "quantity_m3": 0.0,
+    "cement_kg_m3": 1000.0,
+    "cement_price_per_t": 1570.0,
+    "aggregate_price_per_t": 23700.0,
+    "water_price_per_m3": 100000.0,
+    "microsilica_kg_m3": 0.00608,
+    "microsilica_price_per_kg": 84000.0,
+    "plasticizer_lit_m3": 91.3,
+    "plasticizer_price_per_lit": 29.3,
+    "plant_cost_per_m3": 100000.0,
+    "labour_cost_per_m3": 3220.0,
+    "erection_per_m3": 1.93,
+    "power_per_m3": 100000.0,
+    "indirect_per_m3": 3220.0,
+    "indirect_percent": 0.0,
+    "margin_percent": 0.0,
+    "waste_percent": 100.0,
+    "aggregate_kg_m3": 2110.0,
+    "water_l_m3": 253.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:cost_buildup_concrete (Concrete cost build-up)"
+}

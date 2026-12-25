@@ -1,0 +1,69 @@
+{
+ "name": "resource_line_cost",
+ "purpose": "Labour, plant and material split of one estimate line: crew-days from the quantity over the daily output (not rounded to whole days), labour at the day rate, plant as the caller's share of labour (0 for none), material at a rate per unit.",
+ "when_to_use": "Labour, plant and material split of one estimate line: crew-days from the quantity over the daily output (not rounded to whole days), labour at the day rate, plant as the caller's share of labour (0 for none), material at a rate per unit.",
+ "steps": [
+  "Call enterprise.resource_line_cost_crew_days (quantity in count, daily_output in count/d) gives resource_line_cost_crew_days in days",
+  "Call enterprise.labour_cost (quantity in count, daily_output in count/d, day_rate in currency/d) gives labour_cost in currency",
+  "Call enterprise.plant_cost (quantity in count, daily_output in count/d, day_rate in currency/d, plant_fraction_of_labour in ratio) gives plant_cost in currency",
+  "Call enterprise.material_cost (quantity in count, material_rate_per_unit in currency/count) gives material_cost in currency",
+  "Call enterprise.resource_line_cost_total_cost (quantity in count, daily_output in count/d, day_rate in currency/d, plant_fraction_of_labour in ratio) gives resource_line_cost_total_cost in currency",
+  "Not for this: When a material rate is not given: the material is reported as NO SOURCED RATE and the total is flagged partial; it is never zero and never invented.",
+  "Not for this: The daily output, day rate and plant share are required inputs: none is assumed.",
+  "Do not use enterprise.resource_line_cost_crew_days / enterprise.labour_cost / enterprise.plant_cost when daily_output <= 0: the formula would still give a figure, and there is none (daily_output and day_rate are required (> 0): productivity and rates vary per project and are never assumed here. Supply them from project facts, the knowledge base, or the operator.)",
+  "Do not use enterprise.resource_line_cost_crew_days / enterprise.labour_cost / enterprise.plant_cost when daily_output > 0 and day_rate <= 0: the formula would still give a figure, and there is none (daily_output and day_rate are required (> 0): productivity and rates vary per project and are never assumed here. Supply them from project facts, the knowledge base, or the operator.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.resource_line_cost_crew_days",
+   "inputs": {
+    "quantity": 0.0,
+    "daily_output": 191000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.labour_cost",
+   "inputs": {
+    "quantity": 0.0,
+    "daily_output": 191000.0,
+    "day_rate": 590.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.plant_cost",
+   "inputs": {
+    "quantity": 7660.0,
+    "daily_output": 28700.0,
+    "day_rate": 14500.0,
+    "plant_fraction_of_labour": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.material_cost",
+   "inputs": {
+    "quantity": 0.0,
+    "material_rate_per_unit": 599.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.resource_line_cost_total_cost",
+   "inputs": {
+    "quantity": 0.0,
+    "daily_output": 191000.0,
+    "day_rate": 590.0,
+    "plant_fraction_of_labour": 0.0441
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:resource_line_cost (Estimate line cost split)"
+}

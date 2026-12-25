@@ -1,0 +1,83 @@
+{
+ "name": "concrete_mix_design_sg",
+ "purpose": "Mix quantities per cubic metre by the absolute-volume method: the cement is 1 / (w/c + 1/SG cement + fine ratio / SG fine + coarse ratio / SG coarse) tonnes, and water, fine and coarse aggregate follow from the ratios, each rounded to the kilogram. With the defaults (SG 3.15, 2.67 and 2.54, proportions 1:2:4) a w/c of 0.5 gives 318 kg cement, 159 litres of water, 636 kg fine and 1272 kg coarse, 2385 kg in all; 0.45 at 1:1.5:3 gives 398, 179, 597 and 1194. A w/c below 0.2 is refused. A dune-sand percentage other than 0 is refused, because no dune-sand gravity is defined. It does not give a strength.",
+ "when_to_use": "Mix quantities per cubic metre by the absolute-volume method: the cement is 1 / (w/c + 1/SG cement + fine ratio / SG fine + coarse ratio / SG coarse) tonnes, and water, fine and coarse aggregate follow from the ratios, each rounded to the kilogram.",
+ "steps": [
+  "Call enterprise.cement_kg_m3 (w_c_ratio in ratio, cement_sg in ratio, fine_agg_sg in ratio, coarse_agg_sg in ratio, fine_agg_ratio in ratio, coarse_agg_ratio in ratio) gives cement_kg_m3 in kg/m3",
+  "Call enterprise.water_litres_m3 (w_c_ratio in ratio, cement_sg in ratio, fine_agg_sg in ratio, coarse_agg_sg in ratio, fine_agg_ratio in ratio, coarse_agg_ratio in ratio) gives water_litres_m3 in L/m3",
+  "Call enterprise.fine_aggregate_kg_m3 (w_c_ratio in ratio, cement_sg in ratio, fine_agg_sg in ratio, coarse_agg_sg in ratio, fine_agg_ratio in ratio, coarse_agg_ratio in ratio) gives fine_aggregate_kg_m3 in kg/m3",
+  "Call enterprise.coarse_aggregate_kg_m3 (w_c_ratio in ratio, cement_sg in ratio, fine_agg_sg in ratio, coarse_agg_sg in ratio, fine_agg_ratio in ratio, coarse_agg_ratio in ratio) gives coarse_aggregate_kg_m3 in kg/m3",
+  "Call enterprise.total_weight_kg_m3 (w_c_ratio in ratio, cement_sg in ratio, fine_agg_sg in ratio, coarse_agg_sg in ratio, fine_agg_ratio in ratio, coarse_agg_ratio in ratio) gives total_weight_kg_m3 in kg/m3",
+  "Not for this: When a strength is wanted: it gives quantities, not a strength.",
+  "Not for this: When dune sand is to be used: a dune-sand percentage other than 0 is refused.",
+  "Do not use enterprise.cement_kg_m3 / enterprise.water_litres_m3 / enterprise.fine_aggregate_kg_m3 when w_c_ratio > 0 and min(cement_sg, fine_agg_sg, coarse_agg_sg) > 0 and fine_agg_ratio >= 0 and coarse_agg_ratio >= 0 and dune_sand_pct != 0: the formula would still give a figure, and there is none (ValueError: dune_sand_pct is not applied in the absolute-volume mix (no dune-sand SG is defined). Omit it or pass 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.cement_kg_m3",
+   "inputs": {
+    "w_c_ratio": 0.363,
+    "cement_sg": 2.0,
+    "fine_agg_sg": 3.5,
+    "coarse_agg_sg": 2.0,
+    "fine_agg_ratio": 3.5,
+    "coarse_agg_ratio": 10.0
+   },
+   "expected": 146.0,
+   "tolerance": 1.46e-07
+  },
+  {
+   "formula": "enterprise.water_litres_m3",
+   "inputs": {
+    "w_c_ratio": 0.278,
+    "cement_sg": 2.0,
+    "fine_agg_sg": 2.26,
+    "coarse_agg_sg": 3.2,
+    "fine_agg_ratio": 4.18,
+    "coarse_agg_ratio": 10.0
+   },
+   "expected": 48.0,
+   "tolerance": 4.8000000000000006e-08
+  },
+  {
+   "formula": "enterprise.fine_aggregate_kg_m3",
+   "inputs": {
+    "w_c_ratio": 0.404,
+    "cement_sg": 3.14,
+    "fine_agg_sg": 2.82,
+    "coarse_agg_sg": 3.5,
+    "fine_agg_ratio": 0.0,
+    "coarse_agg_ratio": 0.15
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.coarse_aggregate_kg_m3",
+   "inputs": {
+    "w_c_ratio": 0.214,
+    "cement_sg": 2.16,
+    "fine_agg_sg": 3.4,
+    "coarse_agg_sg": 2.54,
+    "fine_agg_ratio": 0.00162,
+    "coarse_agg_ratio": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_weight_kg_m3",
+   "inputs": {
+    "w_c_ratio": 1.0,
+    "cement_sg": 2.08,
+    "fine_agg_sg": 2.08,
+    "coarse_agg_sg": 2.08,
+    "fine_agg_ratio": 0.00628,
+    "coarse_agg_ratio": 0.124
+   },
+   "expected": 1380.0,
+   "tolerance": 1.3800000000000001e-06
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:concrete_mix_design_sg (Concrete mix design)"
+}

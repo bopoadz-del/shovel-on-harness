@@ -1,0 +1,54 @@
+{
+ "name": "progress_kpi",
+ "purpose": "Planned and actual progress to date as percent of the planned total and their variance, with a progress-based SPI (actual over planned to date); without a planned total it gives the SPI only.",
+ "when_to_use": "Planned and actual progress to date as percent of the planned total and their variance, with a progress-based SPI (actual over planned to date); without a planned total it gives the SPI only.",
+ "steps": [
+  "Call enterprise.planned_pct (planned_cum in count, planned_total in count) gives planned_pct in %",
+  "Call enterprise.actual_pct (actual_cum in count, planned_total in count) gives actual_pct in %",
+  "Call enterprise.variance_pct (planned_cum in count, actual_cum in count, planned_total in count) gives variance_pct in %",
+  "Call enterprise.spi_progress (planned_cum in count, actual_cum in count) gives spi_progress in -",
+  "Not for this: Without a planned total it gives the SPI only, not the percents.",
+  "Do not use enterprise.planned_pct / enterprise.actual_pct / enterprise.variance_pct when planned_cum <= 0 and planned_total <= 0: the formula would still give a figure, and there is none (planned_total must be > 0.)",
+  "Do not use enterprise.planned_pct / enterprise.actual_pct / enterprise.variance_pct when planned_cum > 0 and planned_cum != 0 and planned_total <= 0: the formula would still give a figure, and there is none (planned_total must be > 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.planned_pct",
+   "inputs": {
+    "planned_cum": 0.0,
+    "planned_total": 49400.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.actual_pct",
+   "inputs": {
+    "actual_cum": 0.0,
+    "planned_total": 2500.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.variance_pct",
+   "inputs": {
+    "planned_cum": 629000.0,
+    "actual_cum": 7780.0,
+    "planned_total": 22.7
+   },
+   "expected": -2736652.0,
+   "tolerance": 0.002736652
+  },
+  {
+   "formula": "enterprise.spi_progress",
+   "inputs": {
+    "planned_cum": 12.5,
+    "actual_cum": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:progress_kpi (Progress KPI (SPI and variance))"
+}

@@ -1,0 +1,22 @@
+{
+ "name": "compaction_control",
+ "purpose": "Field compaction as a percentage of the laboratory maximum dry density (field dry density over maximum dry density times 100), passed when it is at or above the required percentage, 95% as a labelled default when none is given; the percentage is compared before it is rounded: with 90% required, 1.8 over 2.0 passes, and 1.98 over 2.2, shown as 90.0%, fails. The densities are as given; no test is read.",
+ "when_to_use": "Field compaction as a percentage of the laboratory maximum dry density (field dry density over maximum dry density times 100), passed when it is at or above the required percentage, 95% as a labelled default when none is given; the percentage is compared before it is rounded: with 90% required, 1.8 over 2.0 passes, and 1.98 over 2.2, shown as 90.0%, fails.",
+ "steps": [
+  "Call enterprise.compaction_percent (field_dry_density in t/m3, max_dry_density in t/m3) gives compaction_percent in %",
+  "Not for this: When the density is to be read from a test: the densities are taken as given, no sand-cone or nuclear reading is done here.",
+  "Not for this: When the required percentage is not known: 95 is only a labelled default; the specification governs."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.compaction_percent",
+   "inputs": {
+    "field_dry_density": 0.5,
+    "max_dry_density": 3.0
+   },
+   "expected": 16.67,
+   "tolerance": 1.6670000000000003e-08
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:compaction_control (Field compaction check)"
+}

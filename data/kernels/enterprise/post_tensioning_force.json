@@ -1,0 +1,67 @@
+{
+ "name": "post_tensioning_force",
+ "purpose": "Tendon force to balance 75 per cent of the dead load of a slab strip, P = w x L^2 / (8 x e), e being the eccentricity ratio (0.15 when none is passed) times the slab thickness, with the dead load taken as the thickness times 25 kN/m3 when none is passed. 8 m at 0.25 m gives 4.69 kN/m balanced, e 37.5 mm, 1000.0 kN, 769.2 mm2 at 1300 N/mm2 and 8 strands of 12.7 mm; 10 m at 0.3 m with 9 kN/m2 of dead load gives 6.75, 45.0 mm, 1875.0 kN and 15 strands. The live load is asked for but does not enter the force: 30 kN/m2 gives the same 1000.0 kN as 3. An eccentricity ratio of 0 gives 0 kN and 0 strands, not a refusal. Losses are not in it.",
+ "when_to_use": "Tendon force to balance 75 per cent of the dead load of a slab strip, P = w x L^2 / (8 x e), e being the eccentricity ratio (0.15 when none is passed) times the slab thickness, with the dead load taken as the thickness times 25 kN/m3 when none is passed. 8 m at 0.25 m gives 4.69 kN/m balanced, e 37.5 mm, 1000.0 kN, 769.2 mm2 at 1300 N/mm2 and 8 strands of 12.7 mm; 10 m at 0.3 m with 9 kN/m2 of dead load gives 6.75, 45.0 mm, 1875.0 kN and 15 strands.",
+ "steps": [
+  "Call enterprise.tendon_force_kn (span_m in m, slab_thickness_m in m, eccentricity_ratio in ratio) gives tendon_force_kn in kN",
+  "Call enterprise.tendon_area_mm2 (span_m in m, slab_thickness_m in m, tendon_stress_n_mm2 in N/mm2, eccentricity_ratio in ratio) gives tendon_area_mm2 in mm2",
+  "Call enterprise.num_strands (span_m in m, slab_thickness_m in m, tendon_stress_n_mm2 in N/mm2, tendon_diameter_mm in mm, eccentricity_ratio in ratio) gives num_strands in -",
+  "Call enterprise.balanced_load_kn_m (slab_thickness_m in m) gives balanced_load_kn_m in kN/m",
+  "Call enterprise.eccentricity_mm (slab_thickness_m in m, eccentricity_ratio in ratio) gives eccentricity_mm in mm",
+  "Not for this: When tendon losses or the live load are to enter the force: neither does.",
+  "Not for this: When the eccentricity ratio is 0 and a force is expected: it gives 0 kN, not a refusal."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.tendon_force_kn",
+   "inputs": {
+    "span_m": 0.049,
+    "slab_thickness_m": 0.343,
+    "eccentricity_ratio": 0.225
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.tendon_area_mm2",
+   "inputs": {
+    "span_m": 0.049,
+    "slab_thickness_m": 0.343,
+    "tendon_stress_n_mm2": 809.0,
+    "eccentricity_ratio": 0.225
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.num_strands",
+   "inputs": {
+    "span_m": 200.0,
+    "slab_thickness_m": 0.0,
+    "tendon_stress_n_mm2": 100.0,
+    "tendon_diameter_mm": 3.0,
+    "eccentricity_ratio": 0.00151
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.balanced_load_kn_m",
+   "inputs": {
+    "slab_thickness_m": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.eccentricity_mm",
+   "inputs": {
+    "slab_thickness_m": 0.0,
+    "eccentricity_ratio": 0.00151
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:post_tensioning_force (Post-tensioning force)"
+}

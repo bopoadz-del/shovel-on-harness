@@ -1,0 +1,76 @@
+{
+ "name": "measured_work_to_payment_due",
+ "purpose": "Payment due on a period claim from measured work: value the quantity done in the period at its unit rate to get the amount claimed, then take retention at the contract rate on the amount the certifier accepted (not on the claim), and deduct nothing for earlier certificates - what was certified before only adds to the cumulative certified, so the claim figures are this period's, not a to-date total. The gap between claimed and certified is the disputed amount.",
+ "when_to_use": "Payment due on a period claim from measured work: value the quantity done in the period at its unit rate to get the amount claimed, then take retention at the contract rate on the amount the certifier accepted (not on the claim), and deduct nothing for earlier certificates - what was certified before only adds to the cumulative certified, so the claim figures are this period's, not a to-date total.",
+ "steps": [
+  "Step 1: Quantity times unit rate: enterprise.unit_cost_total_total_cost.",
+  "Step 2: Payment due on a claim: enterprise.retention_held, enterprise.net_payment_due, enterprise.cumulative_certified, enterprise.percent_complete, enterprise.disputed_amount, enterprise.retention_rate_pct. Takes claimed_amount from step 1 (total_cost).",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.unit_cost_total_total_cost",
+   "inputs": {
+    "quantity": 1240.0,
+    "unit_rate": 38.5
+   },
+   "expected": 47740.0,
+   "tolerance": 4.774e-05
+  },
+  {
+   "formula": "enterprise.retention_held",
+   "inputs": {
+    "certified_amount": 45200.0,
+    "retention_rate": 0.1
+   },
+   "expected": 4520.0,
+   "tolerance": 4.52e-06
+  },
+  {
+   "formula": "enterprise.net_payment_due",
+   "inputs": {
+    "certified_amount": 45200.0,
+    "retention_rate": 0.1
+   },
+   "expected": 40680.0,
+   "tolerance": 4.0680000000000004e-05
+  },
+  {
+   "formula": "enterprise.cumulative_certified",
+   "inputs": {
+    "certified_amount": 45200.0,
+    "cumulative_previous_certified": 96500.0
+   },
+   "expected": 141700.0,
+   "tolerance": 0.0001417
+  },
+  {
+   "formula": "enterprise.percent_complete",
+   "inputs": {
+    "certified_amount": 45200.0,
+    "cumulative_previous_certified": 96500.0,
+    "contract_value": 260000.0
+   },
+   "expected": 54.5,
+   "tolerance": 5.4500000000000005e-08
+  },
+  {
+   "formula": "enterprise.disputed_amount",
+   "inputs": {
+    "claimed_amount": 47740.0,
+    "certified_amount": 45200.0
+   },
+   "expected": 2540.0,
+   "tolerance": 2.5400000000000002e-06
+  },
+  {
+   "formula": "enterprise.retention_rate_pct",
+   "inputs": {
+    "retention_rate": 0.1
+   },
+   "expected": 10.0,
+   "tolerance": 1e-08
+  }
+ ],
+ "source": "the-shovel teaching pack chain measured_work_to_payment_due"
+}

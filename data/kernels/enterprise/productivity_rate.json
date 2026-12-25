@@ -1,0 +1,53 @@
+{
+ "name": "productivity_rate",
+ "purpose": "Output per man-hour from an output quantity and the man-hours spent; with the crew size, also the crew-hours and the output per crew-hour, which without it are not computed and the crew size is asked for.",
+ "when_to_use": "Output per man-hour from an output quantity and the man-hours spent; with the crew size, also the crew-hours and the output per crew-hour, which without it are not computed and the crew size is asked for.",
+ "steps": [
+  "Call enterprise.rate_per_hour (output_quantity in nr, labor_hours in man-hour) gives rate_per_hour in output/man-hour",
+  "Call enterprise.rate_per_worker_hour (output_quantity in nr, labor_hours in man-hour) gives rate_per_worker_hour in output/worker-hour",
+  "Call enterprise.rate_per_crew_hour (output_quantity in nr, labor_hours in man-hour, crew_size in nr) gives rate_per_crew_hour in output/crew-hour",
+  "Call enterprise.crew_hours (labor_hours in man-hour, crew_size in nr) gives crew_hours in h",
+  "Do not use enterprise.rate_per_hour / enterprise.rate_per_worker_hour / enterprise.rate_per_crew_hour when labor_hours <= 0: the formula would still give a figure, and there is none (labor_hours must be > 0)",
+  "Do not use enterprise.rate_per_hour / enterprise.rate_per_worker_hour / enterprise.rate_per_crew_hour when labor_hours > 0 and labor_hours != 0 and crew_size <= 0: the formula would still give a figure, and there is none (crew_size must be > 0 -- a crew has at least one person.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.rate_per_hour",
+   "inputs": {
+    "output_quantity": 0.0,
+    "labor_hours": 94.7
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.rate_per_worker_hour",
+   "inputs": {
+    "output_quantity": 0.0,
+    "labor_hours": 94.7
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.rate_per_crew_hour",
+   "inputs": {
+    "output_quantity": 0.0,
+    "labor_hours": 1730.0,
+    "crew_size": 0.27
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.crew_hours",
+   "inputs": {
+    "labor_hours": 10.1,
+    "crew_size": 10000.0
+   },
+   "expected": 0.001,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:productivity_rate (Productivity rate)"
+}

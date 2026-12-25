@@ -1,0 +1,32 @@
+{
+ "name": "risk_cost_to_return",
+ "purpose": "Return on an investment at a risk-adjusted cost: the cost is the 80th percentile of a three-point cost estimate, not its most likely value, and the gain is the whole amount returned, not the profit.",
+ "when_to_use": "Return on an investment at a risk-adjusted cost: the cost is the 80th percentile of a three-point cost estimate, not its most likely value, and the gain is the whole amount returned, not the profit.",
+ "steps": [
+  "Step 1: Monte Carlo P50 / P80 / P90 (cost). There is no formula for it here: work it out with your own arithmetic and say so.",
+  "Step 2: Return on investment: enterprise.net_profit, enterprise.roi_percent. Takes cost from step 1 (p80).",
+  "Do not use enterprise.net_profit / enterprise.roi_percent when cost == 0: the formula would still give a figure, and there is none (cost must be non-zero to compute ROI)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.net_profit",
+   "inputs": {
+    "gain": 560000.0,
+    "cost": 525336.3045
+   },
+   "expected": 34663.7,
+   "tolerance": 3.46637e-05
+  },
+  {
+   "formula": "enterprise.roi_percent",
+   "inputs": {
+    "gain": 560000.0,
+    "cost": 525336.3045
+   },
+   "expected": 6.6,
+   "tolerance": 6.6e-09
+  }
+ ],
+ "source": "the-shovel teaching pack chain risk_cost_to_return"
+}

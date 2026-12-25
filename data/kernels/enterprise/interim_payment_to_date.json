@@ -1,0 +1,75 @@
+{
+ "name": "interim_payment_to_date",
+ "purpose": "Amount due on an interim payment certificate measured to date: work done to date plus materials on site, less retention at the contract rate up to its limit, less what earlier certificates already certified.",
+ "when_to_use": "Amount due on an interim payment certificate measured to date: work done to date plus materials on site, less retention at the contract rate up to its limit, less what earlier certificates already certified.",
+ "steps": [
+  "Call enterprise.gross_to_date (work_value_to_date in currency, materials_on_site in currency) gives gross_to_date in currency",
+  "Call enterprise.retention_to_date (work_value_to_date in currency, retention_percent in %) gives retention_to_date in currency",
+  "Call enterprise.advance_recovery_to_date (work_value_to_date in currency) gives advance_recovery_to_date in currency",
+  "Call enterprise.net_to_date (work_value_to_date in currency, retention_percent in %, materials_on_site in currency) gives net_to_date in currency",
+  "Call enterprise.amount_due (work_value_to_date in currency, retention_percent in %, previously_certified in currency, materials_on_site in currency) gives amount_due in currency",
+  "Call enterprise.previously_certified (previously_certified in currency) gives previously_certified in -",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when always: the formula would still give a figure, and there is none (previously_certified is required (the net total of earlier certificates; 0 for the first), or previous_work_value (the value of their work before deductions); neither has a default.)",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when always: the formula would still give a figure, and there is none (Give the earlier certificates once: previously_certified (net, after deductions) or previous_work_value (before deductions), not both.)",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when materials_on_site != 0 and min(work_value_to_date, materials_on_site, previously_certified) >= 0 and (retention_percent + 0) >= 0 and (retention_percent + 0) <= 100 and advance_recovery_limit >= 0: the formula would still give a figure, and there is none (advance_recovery_limit is given without advance_recovery_percent: give the contract's rate of recovery.)",
+  "Do not use enterprise.gross_to_date / enterprise.retention_to_date / enterprise.advance_recovery_to_date when materials_on_site == 0 and min(work_value_to_date, 0, previously_certified) >= 0 and (retention_percent + 0) >= 0 and (retention_percent + 0) <= 100 and advance_recovery_limit >= 0: the formula would still give a figure, and there is none (advance_recovery_limit is given without advance_recovery_percent: give the contract's rate of recovery.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.gross_to_date",
+   "inputs": {
+    "work_value_to_date": 0.0,
+    "materials_on_site": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.retention_to_date",
+   "inputs": {
+    "work_value_to_date": 0.0,
+    "retention_percent": 1.18
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.advance_recovery_to_date",
+   "inputs": {
+    "work_value_to_date": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.net_to_date",
+   "inputs": {
+    "work_value_to_date": 67.7,
+    "retention_percent": 100.0,
+    "materials_on_site": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.amount_due",
+   "inputs": {
+    "work_value_to_date": 7190.0,
+    "retention_percent": 0.00711,
+    "previously_certified": 954000.0,
+    "materials_on_site": 0.0
+   },
+   "expected": -946810.51,
+   "tolerance": 0.0009468105100000001
+  },
+  {
+   "formula": "enterprise.previously_certified",
+   "inputs": {
+    "previously_certified": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:interim_payment_to_date (Interim payment to date)"
+}

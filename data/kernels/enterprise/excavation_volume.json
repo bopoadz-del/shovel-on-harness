@@ -1,0 +1,41 @@
+{
+ "name": "excavation_volume",
+ "purpose": "In-situ (bank) volume of soil dug from a rectangular pit or trench, and the loose volume after bulking (bank times bulking_factor, 1.25 for 25 percent), for haulage and disposal.",
+ "when_to_use": "In-situ (bank) volume of soil dug from a rectangular pit or trench, and the loose volume after bulking (bank times bulking_factor, 1.25 for 25 percent), for haulage and disposal.",
+ "steps": [
+  "Call enterprise.bank_volume_m3 (length_m in m, width_m in m, depth_m in m) gives bank_volume_m3 in m3",
+  "Call enterprise.loose_volume_m3 (length_m in m, width_m in m, depth_m in m, bulking_factor in factor) gives loose_volume_m3 in m3",
+  "Not for this: A trench or pit with sloped sides: it takes straight sides only, and on a sloped section it gives too little.",
+  "Not for this: Work the sloped section in arithmetic steps: the top width is the bottom width plus twice the depth times the side slope's run for one of rise, the section area is the mean of top and bottom width times the depth, and the bank volume is that area times the length.",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m != 0 and depth_m == 0: the formula would still give a figure, and there is none (depth_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m != 0: the formula would still give a figure, and there is none (width_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m == 0: the formula would still give a figure, and there is none (width_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m != 0: the formula would still give a figure, and there is none (length_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m == 0: the formula would still give a figure, and there is none (length_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m == 0 and depth_m != 0: the formula would still give a figure, and there is none (length_m and width_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.bank_volume_m3",
+   "inputs": {
+    "length_m": 0.36,
+    "width_m": 0.36,
+    "depth_m": 0.0117
+   },
+   "expected": 0.002,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.loose_volume_m3",
+   "inputs": {
+    "length_m": 0.167,
+    "width_m": 1.36,
+    "depth_m": 0.00522,
+    "bulking_factor": 1.08
+   },
+   "expected": 0.001,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:excavation_volume (Excavation volume)"
+}

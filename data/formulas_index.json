@@ -1,5 +1,5 @@
 {
- "shovel_commit": "6ffec2d",
+ "shovel_commit": "6ffec2d8",
  "calculators": 117,
  "knowledge_base_formulas": 42,
  "carried": {
@@ -26,8 +26,7 @@
   ],
   "backfill_volume": [
    "void_volume_m3",
-   "loose_backfill_needed_m3",
-   "swell_factor"
+   "loose_backfill_needed_m3"
   ],
   "beam_deflection_cantilever_point_load": [
    "beam_deflection_cantilever_point_load"
@@ -43,8 +42,7 @@
   ],
   "beam_moment_fixed_udl": [
    "support_moment_kn_m",
-   "midspan_moment_kn_m",
-   "beam_moment_fixed_udl_max_moment_kn_m"
+   "midspan_moment_kn_m"
   ],
   "beam_moment_point_load": [
    "beam_moment_point_load_max_moment_kn_m"
@@ -72,24 +70,14 @@
    "SV",
    "EAC",
    "ETC",
-   "VAC",
-   "AC",
-   "ACWP",
-   "BAC",
-   "BCWP",
-   "BCWS",
-   "EV",
-   "PV"
+   "VAC"
   ],
   "calculate_interim_payment": [
    "gross_valuation",
-   "retention_percent",
    "retention_amount",
    "net_payment"
   ],
   "calculate_payment": [
-   "claimed_amount",
-   "certified_amount",
    "retention_held",
    "net_payment_due",
    "cumulative_certified",
@@ -99,8 +87,7 @@
   ],
   "carbon_footprint_concrete": [
    "total_kgco2e",
-   "total_tco2e",
-   "factor_kgco2e_m3"
+   "total_tco2e"
   ],
   "column_axial_capacity": [
    "axial_capacity_kn",
@@ -112,8 +99,7 @@
    "compaction_field_density"
   ],
   "compaction_control": [
-   "compaction_percent",
-   "required_percent"
+   "compaction_percent"
   ],
   "composite_column_design": [
    "concrete_area_mm2",
@@ -136,15 +122,13 @@
    "concrete_workability_water"
   ],
   "concrete_curing_time": [
-   "days_to_target",
-   "target_fraction"
+   "days_to_target"
   ],
   "concrete_cylinders": [
    "compressive_strength_mpa",
    "cylinder_area_mm2"
   ],
   "concrete_mix_design_sg": [
-   "w_c_ratio",
    "cement_kg_m3",
    "water_litres_m3",
    "fine_aggregate_kg_m3",
@@ -152,30 +136,22 @@
    "total_weight_kg_m3"
   ],
   "concrete_mix_proportions": [
-   "wet_volume",
    "dry_volume",
-   "dry_volume_factor",
    "cement_volume",
    "sand_volume",
    "aggregate_volume"
   ],
   "concrete_shrinkage": [
    "shrinkage_microstrain",
-   "concrete_shrinkage_shrinkage_strain",
+   "shrinkage_strain",
    "fraction_of_ultimate"
   ],
   "concrete_thermal_cracking_check": [
-   "core_temp_c",
-   "surface_temp_c",
    "delta_t_c"
   ],
   "concrete_volume": [
-   "concrete_volume_quantity",
    "volume_m3",
-   "net_volume_m3",
-   "concrete_volume_volume_with_waste_m3",
-   "concrete_volume_value",
-   "waste_percent"
+   "net_volume_m3"
   ],
   "cost_buildup_concrete": [
    "material_cost_per_m3",
@@ -202,13 +178,8 @@
    "cost_per_area"
   ],
   "crane_cost_estimate": [
-   "num_cranes",
-   "crane_cost_estimate_crane_capacity_tons",
-   "crane_cost_estimate_duration_months",
-   "dry_hire_per_month",
    "operator_per_month",
    "riggers_per_month",
-   "crane_cost_estimate_remote_area_factor",
    "per_crane_monthly",
    "total_project_cost",
    "mobilization",
@@ -221,16 +192,9 @@
    "max_utilization_percent"
   ],
   "crane_planning": [
-   "total_lift_demand_tons",
-   "crane_planning_crane_capacity_tons",
-   "crane_planning_utilization_pct",
-   "shifts_per_day",
-   "hours_per_shift",
-   "cycle_time_minutes",
    "lifts_per_hour_per_crane",
    "daily_tonnage_per_crane",
    "cranes_required",
-   "monthly_rate",
    "total_monthly_cost"
   ],
   "crew_sizing": [
@@ -249,8 +213,7 @@
    "total_amount",
    "daily_amount",
    "rate_percent",
-   "contract_amount",
-   "days"
+   "contract_amount"
   ],
   "dewatering_uplift_check": [
    "uplift_force_t_m2",
@@ -259,18 +222,14 @@
    "min_floors_for_stop"
   ],
   "dewatering_well_point_spacing": [
-   "permeability_m_s",
-   "required_drawdown_m",
    "stages_needed",
    "max_depth_capacity_m",
-   "well_point_spacing_m",
-   "well_point_diameter_m"
+   "well_point_spacing_m"
   ],
   "diaphragm_wall_panel_volume": [
-   "panel_count",
    "volume_per_panel_m3",
    "total_volume_m3",
-   "diaphragm_wall_panel_volume_volume_with_waste_m3"
+   "volume_with_waste_m3"
   ],
   "earthworks.compacted_material": [
    "earthworks_compacted_material"
@@ -334,9 +293,7 @@
   ],
   "excavation_volume": [
    "bank_volume_m3",
-   "loose_volume_m3",
-   "bulked_volume_m3",
-   "bulking_factor"
+   "loose_volume_m3"
   ],
   "fall_arrest_force": [
    "max_arrest_force_kn"
@@ -344,13 +301,6 @@
   "fall_clearance": [
    "distance_needed_below_anchor_m",
    "clearance_left_m"
-  ],
-  "formwork_striking_time": [
-   "recommended_hours",
-   "bs8110_minimum_hours",
-   "ciria_minimum_strength_n_mm2",
-   "design_required_strength_n_mm2",
-   "actual_early_strength_n_mm2"
   ],
   "foundation.dewatering_stop_floors": [
    "foundation_dewatering_stop_floors"
@@ -377,25 +327,18 @@
   ],
   "grout_pressure_calc": [
    "duct_area_mm2",
-   "grout_volume_l_m",
-   "pressure_n_mm2",
-   "strength_28d_n_mm2",
-   "strength_7d_n_mm2",
-   "mixing_time_min"
+   "grout_volume_l_m"
   ],
   "interim_payment_to_date": [
    "gross_to_date",
    "retention_to_date",
    "advance_recovery_to_date",
-   "previously_certified_net",
    "net_to_date",
    "amount_due",
    "previously_certified"
   ],
   "interior_finishes_takeoff": [
    "floor_screed_m2",
-   "floor_tiling_m2",
-   "ceiling_finish_m2",
    "skirting_m",
    "wall_paint_m2",
    "blockwork_m2",
@@ -403,7 +346,6 @@
    "door_deduction_m2"
   ],
   "labour_productivity_report_line": [
-   "budget_manhours_per_unit",
    "quantity_this_period",
    "hours_to_date",
    "actual_manhours_per_unit_this_period",
@@ -422,11 +364,7 @@
    "allowance_to_date_percent_of_project"
   ],
   "laser_scan_accuracy": [
-   "range_m",
    "estimated_accuracy_mm"
-  ],
-  "leed_points_estimate": [
-   "points"
   ],
   "live_load_reduction": [
    "reduced_live_load_kn_m2",
@@ -456,14 +394,17 @@
    "material_wastage_percent_wastage_percent",
    "difference"
   ],
+  "mobilization_cost_estimate": [
+   "breakdown_camp",
+   "breakdown_safety_medical",
+   "breakdown_warehouse_equipment"
+  ],
   "modulus_of_elasticity_concrete": [
    "modulus_of_elasticity_concrete_value",
    "value_mpa"
   ],
   "modulus_of_rupture": [
-   "fck_n_mm2",
    "modulus_of_rupture_value",
-   "modulus_of_rupture_n_mm2",
    "split_cylinder_aci_n_mm2",
    "tensile_pct_of_compressive"
   ],
@@ -476,7 +417,7 @@
   ],
   "precast_beam_erection_check": [
    "effective_lift_weight_t",
-   "precast_beam_erection_check_utilization_pct"
+   "utilization_pct"
   ],
   "productivity_manpower_duration": [
    "productivity",
@@ -492,9 +433,7 @@
    "rate_per_hour",
    "rate_per_worker_hour",
    "rate_per_crew_hour",
-   "crew_hours",
-   "crew_size",
-   "productivity_rate_value"
+   "crew_hours"
   ],
   "progress_kpi": [
    "planned_pct",
@@ -505,11 +444,8 @@
   "progress_quantity": [
    "planned_percent",
    "actual_percent",
-   "planned_qty",
-   "actual_qty",
    "remaining_qty",
-   "progress_variance_percent",
-   "total_qty"
+   "progress_variance_percent"
   ],
   "rc_beam_moment_capacity": [
    "moment_capacity_kn_m"
@@ -533,7 +469,6 @@
    "metres_run"
   ],
   "resource_line_cost": [
-   "resource_line_cost_quantity",
    "resource_line_cost_crew_days",
    "labour_cost",
    "plant_cost",
@@ -549,12 +484,9 @@
   ],
   "scaffold_load_capacity": [
    "intended_load_kn",
-   "required_capacity_kn",
-   "safety_factor"
+   "required_capacity_kn"
   ],
   "score_risk": [
-   "probability",
-   "impact",
    "score"
   ],
   "seismic_base_shear": [
@@ -562,9 +494,6 @@
    "seismic_response_coefficient_cs"
   ],
   "shear_stress_check": [
-   "shear_force_kn",
-   "width_mm",
-   "effective_depth_mm",
    "shear_stress_n_mm2"
   ],
   "slab_thickness_min": [
@@ -589,7 +518,6 @@
    "thermal_equilibrium_time"
   ],
   "thermal_shrinkage_equivalence": [
-   "thermal_shrinkage_equivalence_shrinkage_strain",
    "equivalent_temp_drop_c"
   ],
   "tolerance_check": [
@@ -619,6 +547,552 @@
    "velocity_pressure_pa",
    "velocity_pressure_kn_m2"
   ]
+ },
+ "results": {
+  "asphalt.bitumen_budget": {
+   "result": "asphalt_bitumen_budget"
+  },
+  "asphalt.haul_ton_km": {
+   "result": "asphalt_haul_ton_km"
+  },
+  "asphalt.marshall_stiffness": {
+   "result": "asphalt_marshall_stiffness"
+  },
+  "asphalt.material_overconsumption": {
+   "result": "asphalt_material_overconsumption"
+  },
+  "asphalt.material_stock": {
+   "result": "asphalt_material_stock"
+  },
+  "asphalt.paving_hours": {
+   "result": "asphalt_paving_hours"
+  },
+  "asphalt.theoretical_bitumen": {
+   "result": "asphalt_theoretical_bitumen"
+  },
+  "backfill_volume": {
+   "void_volume_m3": "void_volume_m3",
+   "loose_backfill_needed_m3": "loose_backfill_needed_m3"
+  },
+  "beam_deflection_cantilever_point_load": {
+   "result": "beam_deflection_cantilever_point_load"
+  },
+  "beam_deflection_cantilever_udl": {
+   "result": "beam_deflection_cantilever_udl"
+  },
+  "beam_deflection_ss_point_load_midspan": {
+   "result": "beam_deflection_ss_point_load_midspan"
+  },
+  "beam_deflection_ss_udl": {
+   "result": "beam_deflection_ss_udl"
+  },
+  "beam_moment_fixed_udl": {
+   "support_moment_kn_m": "support_moment_kn_m",
+   "midspan_moment_kn_m": "midspan_moment_kn_m"
+  },
+  "beam_moment_point_load": {
+   "max_moment_kn_m": "beam_moment_point_load_max_moment_kn_m"
+  },
+  "beam_moment_simple": {
+   "max_moment_kn_m": "beam_moment_simple_max_moment_kn_m"
+  },
+  "beam_shear_simple": {
+   "max_shear_kn": "max_shear_kn"
+  },
+  "break_even_point": {
+   "break_even_units": "break_even_units",
+   "break_even_revenue": "break_even_revenue",
+   "contribution_per_unit": "contribution_per_unit",
+   "contribution_ratio": "contribution_ratio",
+   "margin_of_safety_percent": "margin_of_safety_percent",
+   "margin_of_safety_units": "margin_of_safety_units",
+   "profit_at_expected": "profit_at_expected",
+   "units_to_cover_fixed_costs": "units_to_cover_fixed_costs"
+  },
+  "calculate_evm": {
+   "CPI": "CPI",
+   "SPI": "SPI",
+   "CV": "CV",
+   "SV": "SV",
+   "EAC": "EAC",
+   "ETC": "ETC",
+   "VAC": "VAC"
+  },
+  "calculate_interim_payment": {
+   "gross_valuation": "gross_valuation",
+   "retention_amount": "retention_amount",
+   "net_payment": "net_payment"
+  },
+  "calculate_payment": {
+   "retention_held": "retention_held",
+   "net_payment_due": "net_payment_due",
+   "cumulative_certified": "cumulative_certified",
+   "percent_complete": "percent_complete",
+   "disputed_amount": "disputed_amount",
+   "retention_rate_pct": "retention_rate_pct"
+  },
+  "carbon_footprint_concrete": {
+   "total_kgco2e": "total_kgco2e",
+   "total_tco2e": "total_tco2e"
+  },
+  "column_axial_capacity": {
+   "axial_capacity_kn": "axial_capacity_kn",
+   "slenderness_ratio": "slenderness_ratio",
+   "euler_critical_load_kn": "euler_critical_load_kn",
+   "moment_magnifier_delta_ns": "moment_magnifier_delta_ns"
+  },
+  "compaction.field_density": {
+   "result": "compaction_field_density"
+  },
+  "compaction_control": {
+   "compaction_percent": "compaction_percent"
+  },
+  "composite_column_design": {
+   "concrete_area_mm2": "concrete_area_mm2",
+   "option_a_capacity_kn": "option_a_capacity_kn",
+   "option_b_capacity_kn": "option_b_capacity_kn"
+  },
+  "concrete.equivalent_temperature_drop": {
+   "result": "concrete_equivalent_temperature_drop"
+  },
+  "concrete.modulus_of_rupture_beam": {
+   "result": "concrete_modulus_of_rupture_beam"
+  },
+  "concrete.split_cylinder_tensile": {
+   "result": "concrete_split_cylinder_tensile"
+  },
+  "concrete.target_mean_strength": {
+   "result": "concrete_target_mean_strength"
+  },
+  "concrete.workability_water": {
+   "result": "concrete_workability_water"
+  },
+  "concrete_curing_time": {
+   "days_to_target": "days_to_target"
+  },
+  "concrete_cylinders": {
+   "compressive_strength_mpa": "compressive_strength_mpa",
+   "cylinder_area_mm2": "cylinder_area_mm2"
+  },
+  "concrete_mix_design_sg": {
+   "cement_kg_m3": "cement_kg_m3",
+   "water_litres_m3": "water_litres_m3",
+   "fine_aggregate_kg_m3": "fine_aggregate_kg_m3",
+   "coarse_aggregate_kg_m3": "coarse_aggregate_kg_m3",
+   "total_weight_kg_m3": "total_weight_kg_m3"
+  },
+  "concrete_mix_proportions": {
+   "dry_volume": "dry_volume",
+   "cement_volume": "cement_volume",
+   "sand_volume": "sand_volume",
+   "aggregate_volume": "aggregate_volume"
+  },
+  "concrete_shrinkage": {
+   "shrinkage_microstrain": "shrinkage_microstrain",
+   "shrinkage_strain": "shrinkage_strain",
+   "fraction_of_ultimate": "fraction_of_ultimate"
+  },
+  "concrete_thermal_cracking_check": {
+   "delta_t_c": "delta_t_c"
+  },
+  "concrete_volume": {
+   "volume_m3": "volume_m3",
+   "net_volume_m3": "net_volume_m3"
+  },
+  "cost_buildup_concrete": {
+   "material_cost_per_m3": "material_cost_per_m3",
+   "direct_cost_per_m3": "direct_cost_per_m3",
+   "selling_price_per_m3": "selling_price_per_m3",
+   "total_project_value": "cost_buildup_concrete_total_project_value"
+  },
+  "cost_buildup_formwork": {
+   "shuttering_per_m2": "shuttering_per_m2",
+   "scaffolding_per_m2": "scaffolding_per_m2",
+   "material_per_m2": "material_per_m2",
+   "labour_per_m2": "labour_per_m2",
+   "selling_price_per_m2": "selling_price_per_m2",
+   "total_for_area": "total_for_area"
+  },
+  "cost_buildup_rebar": {
+   "material_per_t": "material_per_t",
+   "labour_per_t": "labour_per_t",
+   "equipment_per_t": "equipment_per_t",
+   "selling_price_per_t": "selling_price_per_t",
+   "total_project_value": "cost_buildup_rebar_total_project_value"
+  },
+  "cost_per_area": {
+   "cost_per_area": "cost_per_area"
+  },
+  "crane_cost_estimate": {
+   "operator_per_month": "operator_per_month",
+   "riggers_per_month": "riggers_per_month",
+   "per_crane_monthly": "per_crane_monthly",
+   "total_project_cost": "total_project_cost",
+   "mobilization": "mobilization",
+   "demobilization": "demobilization",
+   "grand_total": "crane_cost_estimate_grand_total"
+  },
+  "crane_lift_capacity": {
+   "net_capacity_t": "net_capacity_t",
+   "utilization_percent": "utilization_percent",
+   "max_utilization_percent": "max_utilization_percent"
+  },
+  "crane_planning": {
+   "lifts_per_hour_per_crane": "lifts_per_hour_per_crane",
+   "daily_tonnage_per_crane": "daily_tonnage_per_crane",
+   "cranes_required": "cranes_required",
+   "total_monthly_cost": "total_monthly_cost"
+  },
+  "crew_sizing": {
+   "crews_required": "crews_required",
+   "crews_required_rounded_up": "crews_required_rounded_up",
+   "crew_days": "crew_sizing_crew_days",
+   "man_hours": "man_hours",
+   "duration_for_crews": "duration_for_crews",
+   "identity_check": "identity_check"
+  },
+  "cut_fill_balance": {
+   "balance_bank_m3": "balance_bank_m3",
+   "haul_loose_m3": "haul_loose_m3"
+  },
+  "delay_damages_daily": {
+   "total_amount": "total_amount",
+   "daily_amount": "daily_amount",
+   "rate_percent": "rate_percent",
+   "contract_amount": "contract_amount"
+  },
+  "dewatering_uplift_check": {
+   "uplift_force_t_m2": "uplift_force_t_m2",
+   "counter_weight_t_m2": "counter_weight_t_m2",
+   "fos": "fos",
+   "min_floors_for_stop": "min_floors_for_stop"
+  },
+  "dewatering_well_point_spacing": {
+   "stages_needed": "stages_needed",
+   "max_depth_capacity_m": "max_depth_capacity_m",
+   "well_point_spacing_m": "well_point_spacing_m"
+  },
+  "diaphragm_wall_panel_volume": {
+   "volume_per_panel_m3": "volume_per_panel_m3",
+   "total_volume_m3": "total_volume_m3",
+   "volume_with_waste_m3": "volume_with_waste_m3"
+  },
+  "earthworks.compacted_material": {
+   "result": "earthworks_compacted_material"
+  },
+  "earthworks.compaction_water": {
+   "result": "earthworks_compaction_water"
+  },
+  "earthworks.dry_density": {
+   "result": "earthworks_dry_density"
+  },
+  "earthworks.fill_layers": {
+   "result": "earthworks_fill_layers"
+  },
+  "earthworks.grader_volume_rate": {
+   "result": "earthworks_grader_volume_rate"
+  },
+  "earthworks.grading_area_rate": {
+   "result": "earthworks_grading_area_rate"
+  },
+  "earthworks.loader_buckets_per_truck": {
+   "result": "earthworks_loader_buckets_per_truck"
+  },
+  "earthworks.moisture_content": {
+   "result": "earthworks_moisture_content"
+  },
+  "earthworks.sand_bulk_density": {
+   "result": "earthworks_sand_bulk_density"
+  },
+  "earthworks.sand_cone_hole_volume": {
+   "result": "earthworks_sand_cone_hole_volume"
+  },
+  "earthworks.swelling_factor": {
+   "result": "earthworks_swelling_factor"
+  },
+  "earthworks.wet_density": {
+   "result": "earthworks_wet_density"
+  },
+  "equipment.cycle_production": {
+   "result": "equipment_cycle_production"
+  },
+  "equipment.fleet_study_hourly_rate": {
+   "result": "equipment_fleet_study_hourly_rate"
+  },
+  "equipment.fleet_study_machines": {
+   "result": "equipment_fleet_study_machines"
+  },
+  "equipment.machines_required": {
+   "result": "equipment_machines_required"
+  },
+  "equipment.required_daily_rate": {
+   "result": "equipment_required_daily_rate"
+  },
+  "equipment.required_hourly_rate": {
+   "result": "equipment_required_hourly_rate"
+  },
+  "equipment.shift_quantity": {
+   "result": "equipment_shift_quantity"
+  },
+  "equipment.truck_cycle_time": {
+   "result": "equipment_truck_cycle_time"
+  },
+  "excavation_volume": {
+   "bank_volume_m3": "bank_volume_m3",
+   "loose_volume_m3": "loose_volume_m3"
+  },
+  "fall_arrest_force": {
+   "max_arrest_force_kn": "max_arrest_force_kn"
+  },
+  "fall_clearance": {
+   "distance_needed_below_anchor_m": "distance_needed_below_anchor_m",
+   "clearance_left_m": "clearance_left_m"
+  },
+  "foundation.dewatering_stop_floors": {
+   "result": "foundation_dewatering_stop_floors"
+  },
+  "foundation.floor_counterweight": {
+   "result": "foundation_floor_counterweight"
+  },
+  "foundation.uplift_fos": {
+   "result": "foundation_uplift_fos"
+  },
+  "foundation.uplift_pressure": {
+   "result": "foundation_uplift_pressure"
+  },
+  "foundation_bearing_pressure": {
+   "bearing_pressure_kn_m2": "bearing_pressure_kn_m2",
+   "net_pressure_kn_m2": "net_pressure_kn_m2",
+   "fos_against_bearing": "fos_against_bearing"
+  },
+  "ground_improvement.dynamic_compaction": {
+   "result": "ground_improvement_dynamic_compaction"
+  },
+  "ground_improvement.dynamic_compaction_vibration_radius": {
+   "result": "ground_improvement_dynamic_compaction_vibration_radius"
+  },
+  "grout_pressure_calc": {
+   "duct_area_mm2": "duct_area_mm2",
+   "grout_volume_l_m": "grout_volume_l_m"
+  },
+  "interim_payment_to_date": {
+   "gross_to_date": "gross_to_date",
+   "retention_to_date": "retention_to_date",
+   "advance_recovery_to_date": "advance_recovery_to_date",
+   "net_to_date": "net_to_date",
+   "amount_due": "amount_due",
+   "previously_certified": "previously_certified"
+  },
+  "interior_finishes_takeoff": {
+   "floor_screed_m2": "floor_screed_m2",
+   "skirting_m": "skirting_m",
+   "wall_paint_m2": "wall_paint_m2",
+   "blockwork_m2": "blockwork_m2",
+   "gross_wall_face_m2": "gross_wall_face_m2",
+   "door_deduction_m2": "door_deduction_m2"
+  },
+  "labour_productivity_report_line": {
+   "quantity_this_period": "quantity_this_period",
+   "hours_to_date": "hours_to_date",
+   "actual_manhours_per_unit_this_period": "actual_manhours_per_unit_this_period",
+   "actual_manhours_per_unit_to_date": "actual_manhours_per_unit_to_date",
+   "budget_allowance_this_period": "budget_allowance_this_period",
+   "budget_allowance_to_date": "budget_allowance_to_date",
+   "variance_this_period": "variance_this_period",
+   "variance_to_date": "variance_to_date",
+   "forecast_manhours": "forecast_manhours",
+   "manhours_at_forecast_quantity_budget_rate": "manhours_at_forecast_quantity_budget_rate",
+   "percent_complete_to_date": "percent_complete_to_date",
+   "percent_complete_this_period": "percent_complete_this_period",
+   "productivity_factor_this_period": "productivity_factor_this_period",
+   "productivity_factor_to_date": "productivity_factor_to_date",
+   "allowance_this_period_percent_of_project": "allowance_this_period_percent_of_project",
+   "allowance_to_date_percent_of_project": "allowance_to_date_percent_of_project"
+  },
+  "laser_scan_accuracy": {
+   "estimated_accuracy_mm": "estimated_accuracy_mm"
+  },
+  "live_load_reduction": {
+   "reduced_live_load_kn_m2": "reduced_live_load_kn_m2",
+   "reduction_factor": "reduction_factor"
+  },
+  "manhours_per_unit_from_source": {
+   "manhours_per_unit": "manhours_per_unit"
+  },
+  "masonry_wall_capacity": {
+   "capacity_kn": "masonry_wall_capacity_capacity_kn",
+   "slenderness_reduction_R": "slenderness_reduction_R",
+   "h_over_r": "h_over_r"
+  },
+  "material_consumption": {
+   "material_required": "material_required",
+   "base_without_waste": "base_without_waste",
+   "waste_factor": "waste_factor"
+  },
+  "material_stock_reconciliation": {
+   "sub_total": "sub_total",
+   "consumption": "consumption",
+   "wastage": "wastage",
+   "wastage_percent": "material_stock_reconciliation_wastage_percent",
+   "excess_wastage_percent": "excess_wastage_percent"
+  },
+  "material_wastage_percent": {
+   "wastage_percent": "material_wastage_percent_wastage_percent",
+   "difference": "difference"
+  },
+  "mobilization_cost_estimate": {
+   "breakdown_camp": "breakdown_camp",
+   "breakdown_safety_medical": "breakdown_safety_medical",
+   "breakdown_warehouse_equipment": "breakdown_warehouse_equipment"
+  },
+  "modulus_of_elasticity_concrete": {
+   "value": "modulus_of_elasticity_concrete_value",
+   "value_mpa": "value_mpa"
+  },
+  "modulus_of_rupture": {
+   "value": "modulus_of_rupture_value",
+   "split_cylinder_aci_n_mm2": "split_cylinder_aci_n_mm2",
+   "tensile_pct_of_compressive": "tensile_pct_of_compressive"
+  },
+  "post_tensioning_force": {
+   "tendon_force_kn": "tendon_force_kn",
+   "tendon_area_mm2": "tendon_area_mm2",
+   "num_strands": "num_strands",
+   "balanced_load_kn_m": "balanced_load_kn_m",
+   "eccentricity_mm": "eccentricity_mm"
+  },
+  "precast_beam_erection_check": {
+   "effective_lift_weight_t": "effective_lift_weight_t",
+   "utilization_pct": "utilization_pct"
+  },
+  "productivity_manpower_duration": {
+   "productivity": "productivity",
+   "required_manpower": "required_manpower",
+   "manhours_required": "manhours_required",
+   "daily_required_production": "daily_required_production",
+   "duration": "duration",
+   "total_cost": "productivity_manpower_duration_total_cost",
+   "crew_cost_per_day": "crew_cost_per_day",
+   "manhours": "manhours"
+  },
+  "productivity_rate": {
+   "rate_per_hour": "rate_per_hour",
+   "rate_per_worker_hour": "rate_per_worker_hour",
+   "rate_per_crew_hour": "rate_per_crew_hour",
+   "crew_hours": "crew_hours"
+  },
+  "progress_kpi": {
+   "planned_pct": "planned_pct",
+   "actual_pct": "actual_pct",
+   "variance_pct": "variance_pct",
+   "spi_progress": "spi_progress"
+  },
+  "progress_quantity": {
+   "planned_percent": "planned_percent",
+   "actual_percent": "actual_percent",
+   "remaining_qty": "remaining_qty",
+   "progress_variance_percent": "progress_variance_percent"
+  },
+  "rc_beam_moment_capacity": {
+   "moment_capacity_kn_m": "moment_capacity_kn_m"
+  },
+  "rc_beam_shear_capacity": {
+   "shear_capacity_kn": "shear_capacity_kn"
+  },
+  "rebar_by_area": {
+   "bars_per_m": "bars_per_m",
+   "total_bar_length_m": "total_bar_length_m",
+   "total_mass_kg": "rebar_by_area_total_mass_kg"
+  },
+  "rebar_lap_length": {
+   "lap_length_mm": "lap_length_mm"
+  },
+  "rebar_weight": {
+   "unit_mass_kg_m": "unit_mass_kg_m",
+   "total_mass_kg": "rebar_weight_total_mass_kg",
+   "total_mass_t": "total_mass_t",
+   "total_length_m": "total_length_m",
+   "metres_run": "metres_run"
+  },
+  "resource_line_cost": {
+   "crew_days": "resource_line_cost_crew_days",
+   "labour_cost": "labour_cost",
+   "plant_cost": "plant_cost",
+   "material_cost": "material_cost",
+   "total_cost": "resource_line_cost_total_cost"
+  },
+  "roads.heavy_lift_feasibility": {
+   "result": "roads_heavy_lift_feasibility"
+  },
+  "roi_calculator": {
+   "net_profit": "net_profit",
+   "roi_percent": "roi_percent"
+  },
+  "scaffold_load_capacity": {
+   "intended_load_kn": "intended_load_kn",
+   "required_capacity_kn": "required_capacity_kn"
+  },
+  "score_risk": {
+   "score": "score"
+  },
+  "seismic_base_shear": {
+   "base_shear_kn": "base_shear_kn",
+   "seismic_response_coefficient_cs": "seismic_response_coefficient_cs"
+  },
+  "shear_stress_check": {
+   "shear_stress_n_mm2": "shear_stress_n_mm2"
+  },
+  "slab_thickness_min": {
+   "min_thickness_mm": "min_thickness_mm"
+  },
+  "steel_tension_capacity": {
+   "capacity_kn": "steel_tension_capacity_capacity_kn",
+   "yield_capacity_kn": "yield_capacity_kn",
+   "rupture_capacity_kn": "rupture_capacity_kn"
+  },
+  "structure.axial_shortening": {
+   "result": "structure_axial_shortening"
+  },
+  "supervision_ratio": {
+   "civil_supervisors": "civil_supervisors",
+   "structural_supervisors": "structural_supervisors",
+   "piping_supervisors": "piping_supervisors",
+   "electrical_supervisors": "electrical_supervisors",
+   "general_supervisors": "general_supervisors"
+  },
+  "thermal.equilibrium_time": {
+   "result": "thermal_equilibrium_time"
+  },
+  "thermal_shrinkage_equivalence": {
+   "equivalent_temp_drop_c": "equivalent_temp_drop_c"
+  },
+  "tolerance_check": {
+   "deviation": "deviation",
+   "lower_limit": "lower_limit",
+   "upper_limit": "upper_limit",
+   "margin": "margin"
+  },
+  "unit_cost_total": {
+   "total_cost": "unit_cost_total_total_cost"
+  },
+  "unit_weight_concrete": {
+   "unit_weight_kg_m3": "unit_weight_kg_m3"
+  },
+  "weld_capacity": {
+   "capacity_kn": "weld_capacity_capacity_kn",
+   "capacity_per_mm_kn": "capacity_per_mm_kn",
+   "effective_throat_mm": "effective_throat_mm"
+  },
+  "wind_load_on_formwork": {
+   "wind_pressure_kpa": "wind_pressure_kpa",
+   "wind_force_kn": "wind_force_kn",
+   "overturning_moment_kn_m": "overturning_moment_kn_m",
+   "bending_stress_n_m2": "bending_stress_n_m2"
+  },
+  "wind_pressure": {
+   "velocity_pressure_pa": "velocity_pressure_pa",
+   "velocity_pressure_kn_m2": "velocity_pressure_kn_m2"
+  }
  },
  "not_carried": [
   {
@@ -727,6 +1201,11 @@
    "reason": "takes completed_units (series), total_units (series), weights (series): a harness formula takes numbers only"
   },
   {
+   "id": "formula:formwork_striking_time",
+   "kind": "calculator",
+   "reason": "the Shovel at 6ffec2d8 gives 8 for the corrected case \"strength result passes, no approval\"; the right answer is 12. Carried once the Shovel's calculator is corrected"
+  },
+  {
    "id": "formula:generate_doc_number",
    "kind": "calculator",
    "reason": "takes doc_type (text): a harness formula takes numbers only"
@@ -737,13 +1216,53 @@
    "reason": "takes no number: it gives fixed values, which a formula does not hold"
   },
   {
+   "id": "formula:leed_points_estimate",
+   "kind": "calculator",
+   "reason": "gives no figure worked out from its numeric inputs"
+  },
+  {
    "id": "formula:manhours_scurve",
    "kind": "calculator",
    "reason": "takes planned_mh (series), actual_mh (series): a harness formula takes numbers only"
   },
   {
-   "id": "formula:mobilization_cost_estimate",
-   "kind": "calculator",
+   "id": "formula:mobilization_cost_estimate (result breakdown_demobilization)",
+   "kind": "calculator result",
+   "reason": "its expression is 4868 characters; the harness takes 2000"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate (result breakdown_it)",
+   "kind": "calculator result",
+   "reason": "the calculator gave it on 1 input sets; a formula needs 5"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate (result breakdown_offices)",
+   "kind": "calculator result",
+   "reason": "the calculator gave it on 1 input sets; a formula needs 5"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate (result breakdown_transport)",
+   "kind": "calculator result",
+   "reason": "the calculator gave it on 1 input sets; a formula needs 5"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate (result grand_total)",
+   "kind": "calculator result",
+   "reason": "the calculator gave it on 1 input sets; a formula needs 5"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate (result recurring_monthly)",
+   "kind": "calculator result",
+   "reason": "the calculator gave it on 1 input sets; a formula needs 5"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate (result total_fixed)",
+   "kind": "calculator result",
+   "reason": "its expression is 17816 characters; the harness takes 2000"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate (result total_recurring)",
+   "kind": "calculator result",
    "reason": "the calculator gave it on 1 input sets; a formula needs 5"
   },
   {
@@ -1922,6 +2441,516 @@
    "calculator": "material_wastage_percent",
    "when": "agreed_production == 0",
    "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "always",
+   "says": "remote_area_factor not given: give 1 for no remote-area uplift"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices != 0 and include_offices != 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp != 0 and include_camp != 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport != 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical != 0 and include_safety_medical != 0 and include_it == 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it != 0 and include_warehouse_equipment == 0 and include_demobilization == 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization != 0",
+   "says": "project rates not given"
+  },
+  {
+   "calculator": "mobilization_cost_estimate",
+   "when": "include_offices == 0 and include_offices == 0 and include_camp == 0 and include_camp == 0 and include_transport == 0 and include_safety_medical == 0 and include_safety_medical == 0 and include_it == 0 and include_warehouse_equipment != 0 and include_demobilization == 0",
+   "says": "project rates not given"
   },
   {
    "calculator": "precast_beam_erection_check",

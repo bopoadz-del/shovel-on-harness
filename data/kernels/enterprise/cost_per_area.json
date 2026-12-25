@@ -1,0 +1,21 @@
+{
+ "name": "cost_per_area",
+ "purpose": "A total cost divided by its area. A bare area number is taken in the caller's area unit (m2 when not given), which only labels the result; an area written with its own unit is put into m2 first and the result is per m2. A zero or negative area is refused.",
+ "when_to_use": "A total cost divided by its area.",
+ "steps": [
+  "Call enterprise.cost_per_area (total_cost in currency, area in m2) gives cost_per_area in currency",
+  "Do not use enterprise.cost_per_area when area <= 0: the formula would still give a figure, and there is none (area must be > 0 \u2014 cannot compute a unit cost from a zero or negative area.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.cost_per_area",
+   "inputs": {
+    "total_cost": 0.0,
+    "area": 7260.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:cost_per_area (Cost per area)"
+}

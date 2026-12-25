@@ -1,0 +1,65 @@
+{
+ "base/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "commercial/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "contracts/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "design/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "planning/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "procurement/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "qaqc/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "quantities/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ },
+ "safety/**": {
+  "owner": "admin",
+  "readers": [
+   "*"
+  ],
+  "data_class": "internal"
+ }
+}

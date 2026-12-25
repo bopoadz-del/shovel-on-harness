@@ -1,0 +1,166 @@
+{
+ "name": "measured_quantity_to_productivity_line",
+ "purpose": "A labour productivity line from a measured quantity: measure the quantity done to date, then set the hours booked against the allowance that quantity earns at the budget man-hours for one unit.",
+ "when_to_use": "A labour productivity line from a measured quantity: measure the quantity done to date, then set the hours booked against the allowance that quantity earns at the budget man-hours for one unit.",
+ "steps": [
+  "Step 1: Excavation volume: enterprise.bank_volume_m3, enterprise.loose_volume_m3.",
+  "Step 2: Labour productivity report line: enterprise.quantity_this_period, enterprise.hours_to_date, enterprise.actual_manhours_per_unit_this_period, enterprise.actual_manhours_per_unit_to_date, enterprise.budget_allowance_this_period, enterprise.budget_allowance_to_date, enterprise.variance_this_period, enterprise.variance_to_date, enterprise.forecast_manhours, enterprise.manhours_at_forecast_quantity_budget_rate, enterprise.percent_complete_to_date, enterprise.percent_complete_this_period, enterprise.productivity_factor_this_period, enterprise.productivity_factor_to_date, enterprise.allowance_this_period_percent_of_project, enterprise.allowance_to_date_percent_of_project. Takes quantity_to_date from step 1 (bank_volume_m3).",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m != 0 and depth_m == 0: the formula would still give a figure, and there is none (depth_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m != 0: the formula would still give a figure, and there is none (width_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m == 0: the formula would still give a figure, and there is none (width_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m != 0: the formula would still give a figure, and there is none (length_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m == 0: the formula would still give a figure, and there is none (length_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.bank_volume_m3 / enterprise.loose_volume_m3 when min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m == 0 and depth_m != 0: the formula would still give a figure, and there is none (length_m and width_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0.)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when always: the formula would still give a figure, and there is none (budget man-hours for one unit not given, and not both budget hours and budget quantity)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when budget_manhours_per_unit <= 0: the formula would still give a figure, and there is none (budget man-hours for one unit must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when budget_quantity <= 0: the formula would still give a figure, and there is none (budget quantity must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when forecast_quantity <= 0: the formula would still give a figure, and there is none (forecast quantity must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when forecast_quantity_previous <= 0: the formula would still give a figure, and there is none (forecast quantity at the previous report must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when project_total_manhours_at_forecast <= 0: the formula would still give a figure, and there is none (project's total man-hours at forecast quantity at budget rate must be more than 0)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date <= 0 and (quantity_to_date - quantity_to_date_previous) <= 0 and (quantity_to_date - quantity_to_date_previous) == (quantity_to_date - quantity_to_date_previous) and forecast_quantity_previous != 0 and project_total_manhours_at_forecast == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "Do not use enterprise.quantity_this_period / enterprise.hours_to_date / enterprise.actual_manhours_per_unit_this_period when quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date <= 0 and (quantity_to_date - quantity_to_date_previous) <= 0 and (quantity_to_date - quantity_to_date_previous) == (quantity_to_date - quantity_to_date_previous) and forecast_quantity_previous == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.bank_volume_m3",
+   "inputs": {
+    "length_m": 40.0,
+    "width_m": 3.0,
+    "depth_m": 1.5
+   },
+   "expected": 180.0,
+   "tolerance": 1.8000000000000002e-07
+  },
+  {
+   "formula": "enterprise.quantity_this_period",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "quantity_to_date_previous": 100.0
+   },
+   "expected": 80.0,
+   "tolerance": 8e-08
+  },
+  {
+   "formula": "enterprise.hours_to_date",
+   "inputs": {
+    "hours_this_period": 50.0,
+    "hours_to_date_previous": 70.0
+   },
+   "expected": 120.0,
+   "tolerance": 1.2000000000000002e-07
+  },
+  {
+   "formula": "enterprise.actual_manhours_per_unit_this_period",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "quantity_to_date_previous": 100.0,
+    "hours_this_period": 50.0
+   },
+   "expected": 0.625,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.actual_manhours_per_unit_to_date",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "hours_this_period": 50.0,
+    "hours_to_date_previous": 70.0
+   },
+   "expected": 0.6666666666666666,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.budget_allowance_this_period",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "quantity_to_date_previous": 100.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "expected": 48.0,
+   "tolerance": 4.8000000000000006e-08
+  },
+  {
+   "formula": "enterprise.budget_allowance_to_date",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "expected": 108.0,
+   "tolerance": 1.08e-07
+  },
+  {
+   "formula": "enterprise.variance_this_period",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "quantity_to_date_previous": 100.0,
+    "hours_this_period": 50.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "expected": -2.0,
+   "tolerance": 2e-09
+  },
+  {
+   "formula": "enterprise.variance_to_date",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "hours_this_period": 50.0,
+    "hours_to_date_previous": 70.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "expected": -12.0,
+   "tolerance": 1.2000000000000002e-08
+  },
+  {
+   "formula": "enterprise.manhours_at_forecast_quantity_budget_rate",
+   "inputs": {
+    "forecast_quantity": 360.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "expected": 216.0,
+   "tolerance": 2.16e-07
+  },
+  {
+   "formula": "enterprise.percent_complete_to_date",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "forecast_quantity": 360.0
+   },
+   "expected": 50.0,
+   "tolerance": 5.0000000000000004e-08
+  },
+  {
+   "formula": "enterprise.percent_complete_this_period",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "quantity_to_date_previous": 100.0,
+    "forecast_quantity": 360.0
+   },
+   "expected": 22.22222222222222,
+   "tolerance": 2.2222222222222224e-08
+  },
+  {
+   "formula": "enterprise.productivity_factor_this_period",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "quantity_to_date_previous": 100.0,
+    "hours_this_period": 50.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "expected": 1.0416666666666667,
+   "tolerance": 1.0416666666666669e-09
+  },
+  {
+   "formula": "enterprise.productivity_factor_to_date",
+   "inputs": {
+    "quantity_to_date": 180.0,
+    "hours_this_period": 50.0,
+    "hours_to_date_previous": 70.0,
+    "budget_manhours_per_unit": 0.6
+   },
+   "expected": 1.1111111111111112,
+   "tolerance": 1.1111111111111113e-09
+  }
+ ],
+ "source": "the-shovel teaching pack chain measured_quantity_to_productivity_line"
+}

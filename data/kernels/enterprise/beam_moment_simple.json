@@ -1,0 +1,21 @@
+{
+ "name": "beam_moment_simple",
+ "purpose": "Largest bending moment of a simply supported beam under a uniformly distributed load, w x L^2 / 8 at midspan: 20 kN/m on 6 m gives 90.0 kN.m and 15 kN/m on 8 m gives 120.0 kN.m. Pass the load in kN/m and the span in m. A span of 0 is refused (it must be above 0) and 200.5 m is refused.",
+ "when_to_use": "Largest bending moment of a simply supported beam under a uniformly distributed load, w x L^2 / 8 at midspan: 20 kN/m on 6 m gives 90.0 kN.m and 15 kN/m on 8 m gives 120.0 kN.m.",
+ "steps": [
+  "Call enterprise.beam_moment_simple_max_moment_kn_m (udl_w_kn_m in kN/m, span_m in m) gives beam_moment_simple_max_moment_kn_m in kN.m",
+  "Do not use enterprise.beam_moment_simple_max_moment_kn_m when span_m <= 0: the formula would still give a figure, and there is none (span_m must be > 0.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.beam_moment_simple_max_moment_kn_m",
+   "inputs": {
+    "udl_w_kn_m": 0.0,
+    "span_m": 0.495
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:beam_moment_simple (Beam bending moment under a uniform load)"
+}

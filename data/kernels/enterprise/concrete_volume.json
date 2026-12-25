@@ -1,0 +1,43 @@
+{
+ "name": "concrete_volume",
+ "purpose": "Concrete volume of a rectangular element (length, width, thickness), a cylinder (diameter, height) or a trapezoid (top and bottom width, depth, length), times the count (1 if not given), plus waste_percent (5 for 5 percent). No shape named: rectangular, unless the sizes are another shape's. A needed size missing or 0 is refused by name. Waste is never assumed; 0.05 or waste_factor is refused.",
+ "when_to_use": "Concrete volume of a rectangular element (length, width, thickness), a cylinder (diameter, height) or a trapezoid (top and bottom width, depth, length), times the count (1 if not given), plus waste_percent (5 for 5 percent).",
+ "steps": [
+  "Call enterprise.volume_m3 (length_m in m, width_m in m, thickness_m in m, waste_percent in %, quantity in nr) gives volume_m3 in m3",
+  "Call enterprise.net_volume_m3 (length_m in m, width_m in m, thickness_m in m, quantity in nr) gives net_volume_m3 in m3",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m != 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m == 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m != 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m == 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m != 0: the formula would still give a figure, and there is none (width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m == 0: the formula would still give a figure, and there is none (width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m != 0: the formula would still give a figure, and there is none (height_m not given: a cylinder needs diameter_m and height_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m == 0: the formula would still give a figure, and there is none (height_m not given: a cylinder needs diameter_m and height_m.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.volume_m3",
+   "inputs": {
+    "length_m": 0.201,
+    "width_m": 0.872,
+    "thickness_m": 0.0023,
+    "waste_percent": 1.92,
+    "quantity": 108.0
+   },
+   "expected": 0.044,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.net_volume_m3",
+   "inputs": {
+    "length_m": 0.201,
+    "width_m": 0.872,
+    "thickness_m": 0.0023,
+    "quantity": 108.0
+   },
+   "expected": 0.044,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:concrete_volume (Concrete volume)"
+}

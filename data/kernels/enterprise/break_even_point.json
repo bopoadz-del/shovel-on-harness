@@ -1,0 +1,99 @@
+{
+ "name": "break_even_point",
+ "purpose": "Break-even quantity and revenue: fixed costs divided by the contribution per unit (price less variable cost per unit), with the smallest whole quantity that covers the fixed costs; when the price is not above the variable cost there is no break-even and it says so.",
+ "when_to_use": "Break-even quantity and revenue: fixed costs divided by the contribution per unit (price less variable cost per unit), with the smallest whole quantity that covers the fixed costs; when the price is not above the variable cost there is no break-even and it says so.",
+ "steps": [
+  "Call enterprise.break_even_units (fixed_costs in currency, price_per_unit in currency, variable_cost_per_unit in currency) gives break_even_units in nr",
+  "Call enterprise.break_even_revenue (fixed_costs in currency, price_per_unit in currency, variable_cost_per_unit in currency) gives break_even_revenue in currency",
+  "Call enterprise.contribution_per_unit (price_per_unit in currency, variable_cost_per_unit in currency) gives contribution_per_unit in currency",
+  "Call enterprise.contribution_ratio (price_per_unit in currency, variable_cost_per_unit in currency) gives contribution_ratio in -",
+  "Call enterprise.margin_of_safety_percent (fixed_costs in currency, price_per_unit in currency, variable_cost_per_unit in currency, expected_units in count) gives margin_of_safety_percent in -",
+  "Call enterprise.margin_of_safety_units (fixed_costs in currency, price_per_unit in currency, variable_cost_per_unit in currency, expected_units in count) gives margin_of_safety_units in -",
+  "Call enterprise.profit_at_expected (fixed_costs in currency, price_per_unit in currency, variable_cost_per_unit in currency, expected_units in count) gives profit_at_expected in -",
+  "Call enterprise.units_to_cover_fixed_costs (fixed_costs in currency, price_per_unit in currency, variable_cost_per_unit in currency) gives units_to_cover_fixed_costs in -"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.break_even_units",
+   "inputs": {
+    "fixed_costs": 0.0,
+    "price_per_unit": 12000.0,
+    "variable_cost_per_unit": 1280.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.break_even_revenue",
+   "inputs": {
+    "fixed_costs": 0.0,
+    "price_per_unit": 12000.0,
+    "variable_cost_per_unit": 1280.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.contribution_per_unit",
+   "inputs": {
+    "price_per_unit": 61.4,
+    "variable_cost_per_unit": 997000.0
+   },
+   "expected": -996938.6,
+   "tolerance": 0.0009969386
+  },
+  {
+   "formula": "enterprise.contribution_ratio",
+   "inputs": {
+    "price_per_unit": 291.0,
+    "variable_cost_per_unit": 276.0
+   },
+   "expected": 0.051546,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.margin_of_safety_percent",
+   "inputs": {
+    "fixed_costs": 26300.0,
+    "price_per_unit": 2290.0,
+    "variable_cost_per_unit": 2060.0,
+    "expected_units": 12.6
+   },
+   "expected": -807.52,
+   "tolerance": 8.0752e-07
+  },
+  {
+   "formula": "enterprise.margin_of_safety_units",
+   "inputs": {
+    "fixed_costs": 26300.0,
+    "price_per_unit": 2290.0,
+    "variable_cost_per_unit": 2060.0,
+    "expected_units": 12.6
+   },
+   "expected": -101.7478,
+   "tolerance": 1.0174780000000001e-07
+  },
+  {
+   "formula": "enterprise.profit_at_expected",
+   "inputs": {
+    "fixed_costs": 681.0,
+    "price_per_unit": 34700.0,
+    "variable_cost_per_unit": 746000.0,
+    "expected_units": 727000.0
+   },
+   "expected": -517115100681.0,
+   "tolerance": 517.1151006810001
+  },
+  {
+   "formula": "enterprise.units_to_cover_fixed_costs",
+   "inputs": {
+    "fixed_costs": 0.0,
+    "price_per_unit": 12000.0,
+    "variable_cost_per_unit": 1280.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:break_even_point (Break-even point)"
+}

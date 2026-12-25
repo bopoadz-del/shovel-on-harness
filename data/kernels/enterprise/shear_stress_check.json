@@ -1,0 +1,21 @@
+{
+ "name": "shear_stress_check",
+ "purpose": "Nominal shear stress on a section, V x 1000 / (b x d) in N/mm2, to 3 decimals: 60 kN on 300 mm by 500 mm is 0.4 N/mm2 and 80 kN on 250 mm by 450 mm is 0.711. Pass the shear in kN and the width and effective depth in mm; a width of 20 mm is taken and 19 is refused, and a shear of 0 gives 0.0. It returns the three inputs beside the stress and does not compare the stress with any capacity.",
+ "when_to_use": "Nominal shear stress on a section, V x 1000 / (b x d) in N/mm2, to 3 decimals: 60 kN on 300 mm by 500 mm is 0.4 N/mm2 and 80 kN on 250 mm by 450 mm is 0.711.",
+ "steps": [
+  "Call enterprise.shear_stress_n_mm2 (v_kn in kN, b_mm in mm, d_mm in mm) gives shear_stress_n_mm2 in N/mm2"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.shear_stress_n_mm2",
+   "inputs": {
+    "v_kn": 0.0,
+    "b_mm": 20.0,
+    "d_mm": 455.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:shear_stress_check (Shear stress check)"
+}

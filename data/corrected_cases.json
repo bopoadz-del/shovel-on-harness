@@ -1,0 +1,6 @@
+{
+ "source": "SHOVEL_3_FORMULAS.md (Drive FLEET_OPS/SHOVEL_EXTRACT_25DEC), the table \"Four calculators are corrected in this file\". A case with no inputs runs the calculator on its declared defaults.",
+ "cases": [
+  {"calculator": "formwork_striking_time", "result": "recommended_hours", "case": "strength result passes, no approval", "shovel_gives": 8, "right_answer": 12}
+ ]
+}

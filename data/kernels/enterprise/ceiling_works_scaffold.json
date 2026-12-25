@@ -1,0 +1,95 @@
+{
+ "name": "ceiling_works_scaffold",
+ "purpose": "Scaffold for ceiling finishing: the ceiling area of the rooms from the take-off, then that area as the scaffold platform for its intended load and the capacity it must be built to support.",
+ "when_to_use": "Scaffold for ceiling finishing: the ceiling area of the rooms from the take-off, then that area as the scaffold platform for its intended load and the capacity it must be built to support.",
+ "steps": [
+  "Step 1: Interior finishes take-off: enterprise.floor_screed_m2, enterprise.skirting_m, enterprise.wall_paint_m2, enterprise.blockwork_m2, enterprise.gross_wall_face_m2, enterprise.door_deduction_m2.",
+  "Step 2: Scaffold load capacity: enterprise.intended_load_kn, enterprise.required_capacity_kn. Takes platform_area_m2 from step 1 (ceiling_finish_m2).",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when door_height_m <= 0: the formula would still give a figure, and there is none (door height must be more than 0)",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when door_width_m <= 0: the formula would still give a figure, and there is none (door width must be more than 0)",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when floor_to_ceiling_m <= 0: the formula would still give a figure, and there is none (floor_to_ceiling_m is required (> 0): the height varies per project and per floor and is never assumed here. Take it from the section drawing or project facts.)",
+  "Do not use enterprise.floor_screed_m2 / enterprise.skirting_m / enterprise.wall_paint_m2 when floor_to_ceiling_m > 0 and doors_per_room > 0: the formula would still give a figure, and there is none (doors per room were given without their size)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.floor_screed_m2",
+   "inputs": {
+    "floor_area_m2": 120.0
+   },
+   "expected": 120.0,
+   "tolerance": 1.2000000000000002e-07
+  },
+  {
+   "formula": "enterprise.skirting_m",
+   "inputs": {
+    "perimeter_m": 46.0,
+    "room_count": 4.0,
+    "doors_per_room": 0.0
+   },
+   "expected": 46.0,
+   "tolerance": 4.6e-08
+  },
+  {
+   "formula": "enterprise.wall_paint_m2",
+   "inputs": {
+    "perimeter_m": 46.0,
+    "room_count": 4.0,
+    "floor_to_ceiling_m": 3.0,
+    "doors_per_room": 0.0,
+    "window_deduction_m2": 0.0
+   },
+   "expected": 138.0,
+   "tolerance": 1.3800000000000002e-07
+  },
+  {
+   "formula": "enterprise.blockwork_m2",
+   "inputs": {
+    "perimeter_m": 46.0,
+    "room_count": 4.0,
+    "floor_to_ceiling_m": 3.0,
+    "doors_per_room": 0.0,
+    "shared_wall_fraction": 0.5,
+    "window_deduction_m2": 0.0
+   },
+   "expected": 69.0,
+   "tolerance": 6.900000000000001e-08
+  },
+  {
+   "formula": "enterprise.gross_wall_face_m2",
+   "inputs": {
+    "perimeter_m": 46.0,
+    "floor_to_ceiling_m": 3.0
+   },
+   "expected": 138.0,
+   "tolerance": 1.3800000000000002e-07
+  },
+  {
+   "formula": "enterprise.door_deduction_m2",
+   "inputs": {
+    "room_count": 4.0,
+    "doors_per_room": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.intended_load_kn",
+   "inputs": {
+    "platform_area_m2": 120.0
+   },
+   "expected": 288.0,
+   "tolerance": 2.8800000000000004e-07
+  },
+  {
+   "formula": "enterprise.required_capacity_kn",
+   "inputs": {
+    "platform_area_m2": 120.0,
+    "safety_factor": 4.0
+   },
+   "expected": 1152.0,
+   "tolerance": 1.1520000000000002e-06
+  }
+ ],
+ "source": "the-shovel teaching pack chain ceiling_works_scaffold"
+}

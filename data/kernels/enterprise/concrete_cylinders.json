@@ -1,0 +1,31 @@
+{
+ "name": "concrete_cylinders",
+ "purpose": "Compressive strength from a cylinder test: the failure load over the cylinder's cross-section, pi/4 times the diameter squared, in MPa, with the area in mm2. Diameter 150 mm is the labelled default; pass a diameter from 100 to 300 mm, both ends accepted: 100 and 300 mm give a strength, and 99.9 and 300.1 mm are refused with a question. No cube or core conversion is applied.",
+ "when_to_use": "Compressive strength from a cylinder test: the failure load over the cylinder's cross-section, pi/4 times the diameter squared, in MPa, with the area in mm2.",
+ "steps": [
+  "Call enterprise.compressive_strength_mpa (failure_load_kn in kN, cylinder_diameter_mm in mm) gives compressive_strength_mpa in MPa",
+  "Call enterprise.cylinder_area_mm2 (cylinder_diameter_mm in mm) gives cylinder_area_mm2 in mm2",
+  "Not for this: When a cube or core strength is to be found: no cube or core conversion is applied, only the cylinder.",
+  "Not for this: When the diameter is outside 100 to 300 mm: it is refused."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.compressive_strength_mpa",
+   "inputs": {
+    "failure_load_kn": 0.0,
+    "cylinder_diameter_mm": 163.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.cylinder_area_mm2",
+   "inputs": {
+    "cylinder_diameter_mm": 100.0
+   },
+   "expected": 7854.0,
+   "tolerance": 7.854e-06
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:concrete_cylinders (Concrete cylinder strength)"
+}

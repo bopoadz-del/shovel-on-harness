@@ -1,0 +1,23 @@
+{
+ "name": "thermal_shrinkage_equivalence",
+ "purpose": "A shrinkage strain as the temperature drop that would give the same strain, strain / alpha_c in degrees C, to 1 decimal: with nothing passed 0.0002 at 0.00001 per degree is 20.0, and 0.0003 at 0.000012 is 25.0. A strain above 0.01 is refused. Pass an alpha_c above 0: at 0 the formula fails on a division by zero instead of asking.",
+ "when_to_use": "A shrinkage strain as the temperature drop that would give the same strain, strain / alpha_c in degrees C, to 1 decimal: with nothing passed 0.0002 at 0.00001 per degree is 20.0, and 0.0003 at 0.000012 is 25.0.",
+ "steps": [
+  "Call enterprise.equivalent_temp_drop_c (shrinkage_strain in ratio, alpha_c in 1/degC) gives equivalent_temp_drop_c in degC",
+  "Not for this: When the shrinkage strain is itself to be worked out: it is an input.",
+  "Not for this: When alpha_c is 0 or not known: it must be above 0.",
+  "Do not use enterprise.equivalent_temp_drop_c when alpha_c == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.equivalent_temp_drop_c",
+   "inputs": {
+    "shrinkage_strain": 0.0,
+    "alpha_c": 0.001
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:thermal_shrinkage_equivalence (Shrinkage as an equivalent temperature drop)"
+}

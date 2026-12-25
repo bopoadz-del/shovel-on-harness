@@ -1,0 +1,73 @@
+{
+ "name": "net_chart_capacity_to_cranes_needed",
+ "purpose": "Cranes needed for a month's tonnage when each lift is planned at the crane's net capacity at the lift radius: the chart capacity less the rigging deductions is the crane capacity of the crane count. The first step's check of one lift against that net capacity is not carried into the count.",
+ "when_to_use": "Cranes needed for a month's tonnage when each lift is planned at the crane's net capacity at the lift radius: the chart capacity less the rigging deductions is the crane capacity of the crane count.",
+ "steps": [
+  "Step 1: Crane lift capacity and utilisation: enterprise.net_capacity_t, enterprise.utilization_percent, enterprise.max_utilization_percent.",
+  "Step 2: Number of cranes needed: enterprise.lifts_per_hour_per_crane, enterprise.daily_tonnage_per_crane, enterprise.cranes_required, enterprise.total_monthly_cost. Takes crane_capacity_tons from step 1 (net_capacity_t).",
+  "Do not use enterprise.net_capacity_t / enterprise.utilization_percent / enterprise.max_utilization_percent when chart_capacity_t <= 0: the formula would still give a figure, and there is none (chart_capacity_t must be > 0.)",
+  "Do not use enterprise.net_capacity_t / enterprise.utilization_percent / enterprise.max_utilization_percent when chart_capacity_t > 0 and deductions_t >= 0 and load_t >= 0 and (chart_capacity_t - deductions_t) <= 0: the formula would still give a figure, and there is none (deductions_t must be less than chart_capacity_t (net capacity would be <= 0).)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when crane_capacity_tons <= 0: the formula would still give a figure, and there is none (crane capacity must be more than 0)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when total_lift_demand_tons >= 0 and crane_capacity_tons <= 0 and crane_capacity_tons == crane_capacity_tons: the formula would still give a figure, and there is none (crane_capacity_tons must be more than 0 (given 0.0); a crane plan with 0 there lifts nothing)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when total_lift_demand_tons >= 0 and crane_capacity_tons > 0 and utilization_pct > 0 and shifts_per_day > 0 and hours_per_shift > 0 and cycle_time_minutes > 0 and working_days > 0 and utilization_pct > 0 and utilization_pct < 1 and utilization_pct == utilization_pct: the formula would still give a figure, and there is none (utilization_pct 0.00138 reads as a fraction, and utilization_pct is in percent: write 0.138 for 0.138 percent.)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when total_lift_demand_tons >= 0 and crane_capacity_tons > 0 and utilization_pct > 0 and shifts_per_day > 0 and hours_per_shift > 0 and cycle_time_minutes > 0 and working_days > 0 and utilization_pct > 0 and utilization_pct < 1 and utilization_pct == utilization_pct: the formula would still give a figure, and there is none (utilization_pct 0.0425 reads as a fraction, and utilization_pct is in percent: write 4.25 for 4.25 percent.)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when utilization_pct <= 0: the formula would still give a figure, and there is none (crane utilisation, percent must be more than 0)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.net_capacity_t",
+   "inputs": {
+    "chart_capacity_t": 12.0,
+    "deductions_t": 0.5
+   },
+   "expected": 11.5,
+   "tolerance": 1.15e-08
+  },
+  {
+   "formula": "enterprise.utilization_percent",
+   "inputs": {
+    "chart_capacity_t": 12.0,
+    "deductions_t": 0.5,
+    "load_t": 8.0
+   },
+   "expected": 69.57,
+   "tolerance": 6.957e-08
+  },
+  {
+   "formula": "enterprise.lifts_per_hour_per_crane",
+   "inputs": {
+    "cycle_time_minutes": 20.0
+   },
+   "expected": 3.0,
+   "tolerance": 3.0000000000000004e-09
+  },
+  {
+   "formula": "enterprise.daily_tonnage_per_crane",
+   "inputs": {
+    "crane_capacity_tons": 11.5,
+    "utilization_pct": 65.0,
+    "shifts_per_day": 2.0,
+    "hours_per_shift": 9.5,
+    "cycle_time_minutes": 20.0
+   },
+   "expected": 426.1,
+   "tolerance": 4.2610000000000004e-07
+  },
+  {
+   "formula": "enterprise.cranes_required",
+   "inputs": {
+    "total_lift_demand_tons": 15000.0,
+    "crane_capacity_tons": 11.5,
+    "utilization_pct": 65.0,
+    "shifts_per_day": 2.0,
+    "hours_per_shift": 9.5,
+    "cycle_time_minutes": 20.0,
+    "working_days": 26.0
+   },
+   "expected": 2.0,
+   "tolerance": 2e-09
+  }
+ ],
+ "source": "the-shovel teaching pack chain net_chart_capacity_to_cranes_needed"
+}

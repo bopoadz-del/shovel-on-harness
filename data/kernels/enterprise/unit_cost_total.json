@@ -1,0 +1,20 @@
+{
+ "name": "unit_cost_total",
+ "purpose": "A line extension: quantity times unit rate, rounded to two decimals.",
+ "when_to_use": "A line extension: quantity times unit rate, rounded to two decimals.",
+ "steps": [
+  "Call enterprise.unit_cost_total_total_cost (quantity in nr, unit_rate in currency) gives unit_cost_total_total_cost in currency"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.unit_cost_total_total_cost",
+   "inputs": {
+    "quantity": 34.1,
+    "unit_rate": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:unit_cost_total (Quantity times unit rate)"
+}

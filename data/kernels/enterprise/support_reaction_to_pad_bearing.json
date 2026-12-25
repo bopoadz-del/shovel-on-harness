@@ -1,0 +1,58 @@
+{
+ "name": "support_reaction_to_pad_bearing",
+ "purpose": "Bearing check of the pad under one support of a simply supported beam: the support reaction (uniform load plus a central point load, largest at the support) is the load the pad spreads over its plan area, with the soil overburden taken off before the factor against the allowable pressure. The pad's own weight is not added, and the allowable figure already holds the soil's own factor.",
+ "when_to_use": "Bearing check of the pad under one support of a simply supported beam: the support reaction (uniform load plus a central point load, largest at the support) is the load the pad spreads over its plan area, with the soil overburden taken off before the factor against the allowable pressure.",
+ "steps": [
+  "Step 1: Beam shear force: enterprise.max_shear_kn.",
+  "Step 2: Foundation bearing pressure: enterprise.bearing_pressure_kn_m2, enterprise.net_pressure_kn_m2, enterprise.fos_against_bearing. Takes column_load_kn from step 1 (max_shear_kn).",
+  "Do not use enterprise.bearing_pressure_kn_m2 / enterprise.net_pressure_kn_m2 / enterprise.fos_against_bearing when foundation_width_m <= 0: the formula would still give a figure, and there is none (foundation_width_m and foundation_length_m must be > 0)",
+  "Do not use enterprise.bearing_pressure_kn_m2 / enterprise.net_pressure_kn_m2 / enterprise.fos_against_bearing when foundation_width_m > 0 and foundation_length_m <= 0: the formula would still give a figure, and there is none (foundation_width_m and foundation_length_m must be > 0)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.max_shear_kn",
+   "inputs": {
+    "udl_w_kn_m": 12.0,
+    "span_m": 7.0,
+    "central_point_load_kn": 25.0
+   },
+   "expected": 54.5,
+   "tolerance": 5.4500000000000005e-08
+  },
+  {
+   "formula": "enterprise.bearing_pressure_kn_m2",
+   "inputs": {
+    "foundation_width_m": 2.0,
+    "foundation_length_m": 2.0,
+    "column_load_kn": 54.5
+   },
+   "expected": 13.62,
+   "tolerance": 1.362e-08
+  },
+  {
+   "formula": "enterprise.net_pressure_kn_m2",
+   "inputs": {
+    "foundation_width_m": 2.0,
+    "foundation_length_m": 2.0,
+    "column_load_kn": 54.5,
+    "foundation_depth_m": 0.5
+   },
+   "expected": 4.62,
+   "tolerance": 4.62e-09
+  },
+  {
+   "formula": "enterprise.fos_against_bearing",
+   "inputs": {
+    "foundation_width_m": 2.0,
+    "foundation_length_m": 2.0,
+    "column_load_kn": 54.5,
+    "soil_bearing_capacity_kn_m2": 200.0,
+    "foundation_depth_m": 0.5
+   },
+   "expected": 43.24,
+   "tolerance": 4.324e-08
+  }
+ ],
+ "source": "the-shovel teaching pack chain support_reaction_to_pad_bearing"
+}

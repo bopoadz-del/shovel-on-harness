@@ -1,0 +1,144 @@
+{
+ "name": "slab_concrete_to_price",
+ "purpose": "Price the concrete of a rectangular slab with both waste allowances: measure the volume with its measuring waste (5 percent in the example), then build up the price of that volume, which adds the build-up's own batching waste on the materials (3 percent in the example). The two allowances compound, so this is the contractor's cost price of the slab, not what a certificate pays for it.",
+ "when_to_use": "Price the concrete of a rectangular slab with both waste allowances: measure the volume with its measuring waste (5 percent in the example), then build up the price of that volume, which adds the build-up's own batching waste on the materials (3 percent in the example).",
+ "steps": [
+  "Step 1: Concrete volume: enterprise.volume_m3, enterprise.net_volume_m3.",
+  "Step 2: Concrete cost build-up: enterprise.material_cost_per_m3, enterprise.direct_cost_per_m3, enterprise.selling_price_per_m3, enterprise.cost_buildup_concrete_total_project_value. Takes quantity_m3 from step 1 (volume_with_waste_m3).",
+  "Not for this: When one waste allowance only is wanted: give 0 for the other.",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m != 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m == 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m != 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m == 0: the formula would still give a figure, and there is none (top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m != 0: the formula would still give a figure, and there is none (width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m == 0: the formula would still give a figure, and there is none (width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m != 0: the formula would still give a figure, and there is none (height_m not given: a cylinder needs diameter_m and height_m.)",
+  "Do not use enterprise.volume_m3 / enterprise.net_volume_m3 when length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m == 0: the formula would still give a figure, and there is none (height_m not given: a cylinder needs diameter_m and height_m.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.0301 reads as a fraction, and margin_percent is in percent: write 3.01 for 3.01 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.00165 reads as a fraction, and indirect_percent is in percent: write 0.165 for 0.165 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (indirect_percent 0.0667 reads as a fraction, and indirect_percent is in percent: write 6.67 for 6.67 percent. margin_percent 0.0232 reads as a fraction, and margin_percent is in percent: write 2.32 for 2.32 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100: the formula would still give a figure, and there is none (indirect_percent 0.0535 reads as a fraction, and indirect_percent is in percent: write 5.35 for 5.35 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (indirect_percent 0.537 reads as a fraction, and indirect_percent is in percent: write 53.7 for 53.7 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent: the formula would still give a figure, and there is none (margin_percent 0.0025 reads as a fraction, and margin_percent is in percent: write 0.25 for 0.25 percent.)",
+  "Do not use enterprise.material_cost_per_m3 / enterprise.direct_cost_per_m3 / enterprise.selling_price_per_m3 when quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100: the formula would still give a figure, and there is none (margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price.)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.volume_m3",
+   "inputs": {
+    "length_m": 12.0,
+    "width_m": 6.0,
+    "thickness_m": 0.25,
+    "waste_percent": 5.0,
+    "quantity": 1.0
+   },
+   "expected": 18.9,
+   "tolerance": 1.89e-08
+  },
+  {
+   "formula": "enterprise.net_volume_m3",
+   "inputs": {
+    "length_m": 12.0,
+    "width_m": 6.0,
+    "thickness_m": 0.25,
+    "quantity": 1.0
+   },
+   "expected": 18.0,
+   "tolerance": 1.8000000000000002e-08
+  },
+  {
+   "formula": "enterprise.material_cost_per_m3",
+   "inputs": {
+    "cement_kg_m3": 400.0,
+    "cement_price_per_t": 300.0,
+    "aggregate_price_per_t": 40.0,
+    "water_price_per_m3": 5.0,
+    "microsilica_kg_m3": 12.0,
+    "microsilica_price_per_kg": 2.0,
+    "plasticizer_lit_m3": 5.0,
+    "plasticizer_price_per_lit": 3.0,
+    "aggregate_kg_m3": 1839.0,
+    "water_l_m3": 160.0
+   },
+   "expected": 233.36,
+   "tolerance": 2.3336000000000002e-07
+  },
+  {
+   "formula": "enterprise.direct_cost_per_m3",
+   "inputs": {
+    "cement_kg_m3": 400.0,
+    "cement_price_per_t": 300.0,
+    "aggregate_price_per_t": 40.0,
+    "water_price_per_m3": 5.0,
+    "microsilica_kg_m3": 12.0,
+    "microsilica_price_per_kg": 2.0,
+    "plasticizer_lit_m3": 5.0,
+    "plasticizer_price_per_lit": 3.0,
+    "plant_cost_per_m3": 20.0,
+    "labour_cost_per_m3": 35.0,
+    "erection_per_m3": 10.0,
+    "power_per_m3": 4.0,
+    "indirect_per_m3": 8.0,
+    "waste_percent": 3.0,
+    "aggregate_kg_m3": 1839.0,
+    "water_l_m3": 160.0
+   },
+   "expected": 317.36,
+   "tolerance": 3.1736000000000003e-07
+  },
+  {
+   "formula": "enterprise.selling_price_per_m3",
+   "inputs": {
+    "cement_kg_m3": 400.0,
+    "cement_price_per_t": 300.0,
+    "aggregate_price_per_t": 40.0,
+    "water_price_per_m3": 5.0,
+    "microsilica_kg_m3": 12.0,
+    "microsilica_price_per_kg": 2.0,
+    "plasticizer_lit_m3": 5.0,
+    "plasticizer_price_per_lit": 3.0,
+    "plant_cost_per_m3": 20.0,
+    "labour_cost_per_m3": 35.0,
+    "erection_per_m3": 10.0,
+    "power_per_m3": 4.0,
+    "indirect_per_m3": 8.0,
+    "indirect_percent": 18.0,
+    "margin_percent": 15.0,
+    "waste_percent": 3.0,
+    "aggregate_kg_m3": 1839.0,
+    "water_l_m3": 160.0
+   },
+   "expected": 440.57,
+   "tolerance": 4.4057000000000003e-07
+  },
+  {
+   "formula": "enterprise.cost_buildup_concrete_total_project_value",
+   "inputs": {
+    "quantity_m3": 18.9,
+    "cement_kg_m3": 400.0,
+    "cement_price_per_t": 300.0,
+    "aggregate_price_per_t": 40.0,
+    "water_price_per_m3": 5.0,
+    "microsilica_kg_m3": 12.0,
+    "microsilica_price_per_kg": 2.0,
+    "plasticizer_lit_m3": 5.0,
+    "plasticizer_price_per_lit": 3.0,
+    "plant_cost_per_m3": 20.0,
+    "labour_cost_per_m3": 35.0,
+    "erection_per_m3": 10.0,
+    "power_per_m3": 4.0,
+    "indirect_per_m3": 8.0,
+    "indirect_percent": 18.0,
+    "margin_percent": 15.0,
+    "waste_percent": 3.0,
+    "aggregate_kg_m3": 1839.0,
+    "water_l_m3": 160.0
+   },
+   "expected": 8327.0,
+   "tolerance": 8.327e-06
+  }
+ ],
+ "source": "the-shovel teaching pack chain slab_concrete_to_price"
+}

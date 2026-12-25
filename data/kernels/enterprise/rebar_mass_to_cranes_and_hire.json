@@ -1,0 +1,114 @@
+{
+ "name": "rebar_mass_to_cranes_and_hire",
+ "purpose": "Cranes and their monthly dry-hire cost to lift the reinforcement of one bar diameter fixed in a month: the bars' total length gives their mass in tonnes, which is the month's lift demand of the crane count, priced at the dry hire rate per crane per month.",
+ "when_to_use": "Cranes and their monthly dry-hire cost to lift the reinforcement of one bar diameter fixed in a month: the bars' total length gives their mass in tonnes, which is the month's lift demand of the crane count, priced at the dry hire rate per crane per month.",
+ "steps": [
+  "Step 1: Reinforcement weight: enterprise.unit_mass_kg_m, enterprise.rebar_weight_total_mass_kg, enterprise.total_mass_t, enterprise.total_length_m, enterprise.metres_run.",
+  "Step 2: Number of cranes needed: enterprise.lifts_per_hour_per_crane, enterprise.daily_tonnage_per_crane, enterprise.cranes_required, enterprise.total_monthly_cost. Takes total_lift_demand_tons from step 1 (total_mass_t).",
+  "Not for this: When lifts other than this reinforcement share the cranes: their demand is not counted.",
+  "Not for this: The capacity, utilisation, shifts, hours, cycle time and working days are the caller's; none is assumed.",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (rebar_weight needs bar_diameter_mm (mm) and either total_length_m (m), length_per_bar_m with quantity, or total_weight_kg (kg) with mode=weight_to_length.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (length_per_bar_m needs quantity, the number of bars.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (give one mass, not 3: total_weight_kg, total_mass_kg, total_mass_t were all given.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when length_per_bar_m <= 0: the formula would still give a figure, and there is none (length of one bar must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_length_m <= 0: the formula would still give a figure, and there is none (total length of all the bars must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_mass_kg <= 0: the formula would still give a figure, and there is none (total mass must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_mass_t <= 0: the formula would still give a figure, and there is none (total mass in tonnes must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_weight_kg <= 0: the formula would still give a figure, and there is none (total weight must be more than 0)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when crane_capacity_tons <= 0: the formula would still give a figure, and there is none (crane capacity must be more than 0)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when total_lift_demand_tons >= 0 and crane_capacity_tons <= 0 and crane_capacity_tons == crane_capacity_tons: the formula would still give a figure, and there is none (crane_capacity_tons must be more than 0 (given 0.0); a crane plan with 0 there lifts nothing)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when total_lift_demand_tons >= 0 and crane_capacity_tons > 0 and utilization_pct > 0 and shifts_per_day > 0 and hours_per_shift > 0 and cycle_time_minutes > 0 and working_days > 0 and utilization_pct > 0 and utilization_pct < 1 and utilization_pct == utilization_pct: the formula would still give a figure, and there is none (utilization_pct 0.00138 reads as a fraction, and utilization_pct is in percent: write 0.138 for 0.138 percent.)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when total_lift_demand_tons >= 0 and crane_capacity_tons > 0 and utilization_pct > 0 and shifts_per_day > 0 and hours_per_shift > 0 and cycle_time_minutes > 0 and working_days > 0 and utilization_pct > 0 and utilization_pct < 1 and utilization_pct == utilization_pct: the formula would still give a figure, and there is none (utilization_pct 0.0425 reads as a fraction, and utilization_pct is in percent: write 4.25 for 4.25 percent.)",
+  "Do not use enterprise.lifts_per_hour_per_crane / enterprise.daily_tonnage_per_crane / enterprise.cranes_required when utilization_pct <= 0: the formula would still give a figure, and there is none (crane utilisation, percent must be more than 0)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.unit_mass_kg_m",
+   "inputs": {
+    "bar_diameter_mm": 16.0,
+    "density_kg_m3": 7850.0
+   },
+   "expected": 1.5783,
+   "tolerance": 1.5783000000000002e-09
+  },
+  {
+   "formula": "enterprise.rebar_weight_total_mass_kg",
+   "inputs": {
+    "bar_diameter_mm": 16.0,
+    "total_length_m": 2500000.0,
+    "density_kg_m3": 7850.0
+   },
+   "expected": 3945840.37,
+   "tolerance": 0.00394584037
+  },
+  {
+   "formula": "enterprise.total_mass_t",
+   "inputs": {
+    "bar_diameter_mm": 16.0,
+    "total_length_m": 2500000.0,
+    "density_kg_m3": 7850.0
+   },
+   "expected": 3945.8404,
+   "tolerance": 3.9458404e-06
+  },
+  {
+   "formula": "enterprise.total_length_m",
+   "inputs": {
+    "total_length_m": 2500000.0
+   },
+   "expected": 2500000.0,
+   "tolerance": 0.0025
+  },
+  {
+   "formula": "enterprise.lifts_per_hour_per_crane",
+   "inputs": {
+    "cycle_time_minutes": 20.0
+   },
+   "expected": 3.0,
+   "tolerance": 3.0000000000000004e-09
+  },
+  {
+   "formula": "enterprise.daily_tonnage_per_crane",
+   "inputs": {
+    "crane_capacity_tons": 3.0,
+    "utilization_pct": 65.0,
+    "shifts_per_day": 2.0,
+    "hours_per_shift": 9.5,
+    "cycle_time_minutes": 20.0
+   },
+   "expected": 111.2,
+   "tolerance": 1.1120000000000002e-07
+  },
+  {
+   "formula": "enterprise.cranes_required",
+   "inputs": {
+    "total_lift_demand_tons": 3945.8404,
+    "crane_capacity_tons": 3.0,
+    "utilization_pct": 65.0,
+    "shifts_per_day": 2.0,
+    "hours_per_shift": 9.5,
+    "cycle_time_minutes": 20.0,
+    "working_days": 26.0
+   },
+   "expected": 2.0,
+   "tolerance": 2e-09
+  },
+  {
+   "formula": "enterprise.total_monthly_cost",
+   "inputs": {
+    "total_lift_demand_tons": 3945.8404,
+    "crane_capacity_tons": 3.0,
+    "utilization_pct": 65.0,
+    "shifts_per_day": 2.0,
+    "hours_per_shift": 9.5,
+    "cycle_time_minutes": 20.0,
+    "working_days": 26.0,
+    "dry_hire_rate_per_month": 45000.0
+   },
+   "expected": 90000.0,
+   "tolerance": 9e-05
+  }
+ ],
+ "source": "the-shovel teaching pack chain rebar_mass_to_cranes_and_hire"
+}

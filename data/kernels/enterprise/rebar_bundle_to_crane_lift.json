@@ -1,0 +1,51 @@
+{
+ "name": "rebar_bundle_to_crane_lift",
+ "purpose": "Lift of a bundle of reinforcing bars: the bundle's mass from the bar diameter, length and count, then that mass as the load against the crane's net capacity and utilisation limit.",
+ "when_to_use": "Lift of a bundle of reinforcing bars: the bundle's mass from the bar diameter, length and count, then that mass as the load against the crane's net capacity and utilisation limit.",
+ "steps": [
+  "Step 1: Reinforcement weight: enterprise.unit_mass_kg_m, enterprise.rebar_weight_total_mass_kg, enterprise.total_mass_t, enterprise.total_length_m, enterprise.metres_run.",
+  "Step 2: Crane lift capacity and utilisation: enterprise.net_capacity_t, enterprise.utilization_percent, enterprise.max_utilization_percent. Takes load_t from step 1 (total_mass_t).",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (rebar_weight needs bar_diameter_mm (mm) and either total_length_m (m), length_per_bar_m with quantity, or total_weight_kg (kg) with mode=weight_to_length.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (length_per_bar_m needs quantity, the number of bars.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when always: the formula would still give a figure, and there is none (give one mass, not 3: total_weight_kg, total_mass_kg, total_mass_t were all given.)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when length_per_bar_m <= 0: the formula would still give a figure, and there is none (length of one bar must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_length_m <= 0: the formula would still give a figure, and there is none (total length of all the bars must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_mass_kg <= 0: the formula would still give a figure, and there is none (total mass must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_mass_t <= 0: the formula would still give a figure, and there is none (total mass in tonnes must be more than 0)",
+  "Do not use enterprise.unit_mass_kg_m / enterprise.rebar_weight_total_mass_kg / enterprise.total_mass_t when total_weight_kg <= 0: the formula would still give a figure, and there is none (total weight must be more than 0)",
+  "Do not use enterprise.net_capacity_t / enterprise.utilization_percent / enterprise.max_utilization_percent when chart_capacity_t <= 0: the formula would still give a figure, and there is none (chart_capacity_t must be > 0.)",
+  "Do not use enterprise.net_capacity_t / enterprise.utilization_percent / enterprise.max_utilization_percent when chart_capacity_t > 0 and deductions_t >= 0 and load_t >= 0 and (chart_capacity_t - deductions_t) <= 0: the formula would still give a figure, and there is none (deductions_t must be less than chart_capacity_t (net capacity would be <= 0).)",
+  "The figures in the examples are examples, never a project's."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.unit_mass_kg_m",
+   "inputs": {
+    "bar_diameter_mm": 25.0,
+    "density_kg_m3": 7850.0
+   },
+   "expected": 3.8534,
+   "tolerance": 3.853400000000001e-09
+  },
+  {
+   "formula": "enterprise.net_capacity_t",
+   "inputs": {
+    "chart_capacity_t": 12.0,
+    "deductions_t": 1.5
+   },
+   "expected": 10.5,
+   "tolerance": 1.0500000000000001e-08
+  },
+  {
+   "formula": "enterprise.utilization_percent",
+   "inputs": {
+    "chart_capacity_t": 12.0,
+    "deductions_t": 1.5,
+    "load_t": 4.624
+   },
+   "expected": 44.04,
+   "tolerance": 4.404e-08
+  }
+ ],
+ "source": "the-shovel teaching pack chain rebar_bundle_to_crane_lift"
+}

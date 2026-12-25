@@ -1,0 +1,30 @@
+{
+ "name": "modulus_of_elasticity_concrete",
+ "purpose": "Modulus of elasticity of concrete from its strength. By default the metric-technical form 15000 x sqrt(f'c in kg/cm2), 1 N/mm2 being 10.197 kg/cm2, given in kg/cm2 with its MPa conversion: 30 N/mm2 gives 262354 kg/cm2 (25728 MPa) and 35 gives 283375 kg/cm2 (27790 MPa). ACI and ACI 318-19 give 4700 x sqrt(f'c) in MPa: 30 gives 25743 MPa and 35 gives 27806 MPa. There is no Eurocode form: eurocode and EC2 give the metric-technical 262354 kg/cm2. The value output is declared as currency; it is in the unit the unit output names.",
+ "when_to_use": "Modulus of elasticity of concrete from its strength.",
+ "steps": [
+  "Call enterprise.modulus_of_elasticity_concrete_value (fck_n_mm2 in N/mm2) gives modulus_of_elasticity_concrete_value in currency",
+  "Call enterprise.value_mpa (fck_n_mm2 in N/mm2) gives value_mpa in MPa",
+  "Not for this: When a Eurocode modulus is wanted: there is no Eurocode form, and a Eurocode request gets the metric-technical figure.",
+  "Not for this: The value output is read in the unit the unit output names."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.modulus_of_elasticity_concrete_value",
+   "inputs": {
+    "fck_n_mm2": 5.0
+   },
+   "expected": 107106.0,
+   "tolerance": 0.000107106
+  },
+  {
+   "formula": "enterprise.value_mpa",
+   "inputs": {
+    "fck_n_mm2": 5.0
+   },
+   "expected": 10504.0,
+   "tolerance": 1.0504000000000001e-05
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:modulus_of_elasticity_concrete (Concrete modulus of elasticity)"
+}

@@ -1,0 +1,35 @@
+{
+ "name": "live_load_reduction",
+ "purpose": "Reduced design live load on a member from its tributary area. ASCE 7-16 by default: L0 x (0.25 + 4.57 / sqrt(KLL x AT)), not below min_factor x L0, with KLL 4.0 and min_factor 0.5 when none is passed, and no reduction while KLL x AT is under 37.2 m2. 4.8 kN/m2 on 50 m2 gives factor 0.573 and 2.751 kN/m2; 5 kN/m2 on 400 m2 stops at the floor, 0.5 and 2.5 kN/m2, or 0.4 and 2.0 with min_factor 0.4. At the bound, 9 m2 (36 m2 with KLL) gives 4.8 unreduced and 9.3 m2 (37.2) gives 0.999 and 4.797. To Eurocode: alpha_A = 5/7 x psi0 + 10 / A, at most 1.0, psi0 0.7 when none is passed: 4.8 kN/m2 on 50 m2 gives 0.7 and 3.36, and on 20 m2 gives 1.0 and 4.8. Only the words ec, eurocode and en select the Eurocode: EC1 is refused in words, not computed to ASCE. An area of 0 to Eurocode ends in a division-by-zero error; to ASCE it gives 4.8 unreduced. The reduction for the number of storeys is not in it.",
+ "when_to_use": "Reduced design live load on a member from its tributary area.",
+ "steps": [
+  "Call enterprise.reduced_live_load_kn_m2 (base_live_load_kn_m2 in kN/m2, tributary_area_m2 in m2, kll in ratio, min_factor in fraction) gives reduced_live_load_kn_m2 in kN/m2",
+  "Call enterprise.reduction_factor (tributary_area_m2 in m2, kll in ratio, min_factor in fraction) gives reduction_factor in -",
+  "Not for this: When the reduction for the number of storeys is wanted: it is not in it.",
+  "Not for this: When the tributary area is 0 and Eurocode is selected: it ends in a division by zero."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.reduced_live_load_kn_m2",
+   "inputs": {
+    "base_live_load_kn_m2": 0.0,
+    "tributary_area_m2": 3240.0,
+    "kll": 2.2,
+    "min_factor": 0.187
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.reduction_factor",
+   "inputs": {
+    "tributary_area_m2": 100000.0,
+    "kll": 2.93,
+    "min_factor": 0.0524
+   },
+   "expected": 0.258,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:live_load_reduction (Live load reduction)"
+}

@@ -1,0 +1,32 @@
+{
+ "name": "material_wastage_percent",
+ "purpose": "Wastage percent of one reconciled item: the theoretical production (from the material used) less the agreed production, over the agreed production, times 100. The allowance it is judged against is the project's own and is not in the result.",
+ "when_to_use": "Wastage percent of one reconciled item: the theoretical production (from the material used) less the agreed production, over the agreed production, times 100.",
+ "steps": [
+  "Call enterprise.material_wastage_percent_wastage_percent (theoretical_production in count, agreed_production in count) gives material_wastage_percent_wastage_percent in %",
+  "Call enterprise.difference (theoretical_production in count, agreed_production in count) gives difference in count",
+  "Do not use enterprise.material_wastage_percent_wastage_percent / enterprise.difference when agreed_production <= 0: the formula would still give a figure, and there is none (agreed (measured) production must be more than 0)",
+  "Do not use enterprise.material_wastage_percent_wastage_percent / enterprise.difference when agreed_production == 0: the formula would still give a figure, and there is none (ZeroDivisionError: float division by zero)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.material_wastage_percent_wastage_percent",
+   "inputs": {
+    "theoretical_production": 0.0,
+    "agreed_production": 48800.0
+   },
+   "expected": -100.0,
+   "tolerance": 1.0000000000000001e-07
+  },
+  {
+   "formula": "enterprise.difference",
+   "inputs": {
+    "theoretical_production": 53.4,
+    "agreed_production": 995000.0
+   },
+   "expected": -994946.6,
+   "tolerance": 0.0009949466
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:material_wastage_percent (Material wastage percent of a reconciled item)"
+}

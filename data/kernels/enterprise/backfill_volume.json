@@ -1,0 +1,34 @@
+{
+ "name": "backfill_volume",
+ "purpose": "Backfill needed around a structure: the excavated volume less the structure's volume, and the loose volume to bring in once swell is allowed for (void times swell_factor, 1.15 for 15 percent). The swell factor is never assumed: without it the void is given and the loose volume is not. A factor below 1, or a structure larger than the excavation, is refused by name.",
+ "when_to_use": "Backfill needed around a structure: the excavated volume less the structure's volume, and the loose volume to bring in once swell is allowed for (void times swell_factor, 1.15 for 15 percent).",
+ "steps": [
+  "Call enterprise.void_volume_m3 (excavation_bank_m3 in m3, structure_volume_m3 in m3) gives void_volume_m3 in m3",
+  "Call enterprise.loose_backfill_needed_m3 (excavation_bank_m3 in m3, structure_volume_m3 in m3, swell_factor in factor) gives loose_backfill_needed_m3 in m3",
+  "Do not use enterprise.void_volume_m3 / enterprise.loose_backfill_needed_m3 when excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 != 0 and (excavation_bank_m3 - structure_volume_m3) < 0 and structure_volume_m3 == structure_volume_m3 and excavation_bank_m3 == excavation_bank_m3: the formula would still give a figure, and there is none (structure_volume_m3 11800.0 is larger than excavation_bank_m3 10400.0: the structure cannot be larger than the excavation it stands in. Check both volumes.)",
+  "Do not use enterprise.void_volume_m3 / enterprise.loose_backfill_needed_m3 when excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 != 0 and (excavation_bank_m3 - structure_volume_m3) < 0 and structure_volume_m3 == structure_volume_m3 and excavation_bank_m3 == excavation_bank_m3: the formula would still give a figure, and there is none (structure_volume_m3 232000.0 is larger than excavation_bank_m3 12800.0: the structure cannot be larger than the excavation it stands in. Check both volumes.)",
+  "Do not use enterprise.void_volume_m3 / enterprise.loose_backfill_needed_m3 when excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 == 0: the formula would still give a figure, and there is none (excavation_bank_m3 is 0: backfill needs the excavated bank volume, more than 0, and the structure volume.)"
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.void_volume_m3",
+   "inputs": {
+    "excavation_bank_m3": 357.0,
+    "structure_volume_m3": 357.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.loose_backfill_needed_m3",
+   "inputs": {
+    "excavation_bank_m3": 14.8,
+    "structure_volume_m3": 14.8,
+    "swell_factor": 1.31
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:backfill_volume (Backfill volume)"
+}

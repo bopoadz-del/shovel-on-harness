@@ -1,0 +1,45 @@
+{
+ "name": "rebar_by_area",
+ "purpose": "Bar length and mass of straight reinforcement over a slab or wall area from bar spacing and diameter, one way or both ways as the caller states. The mass uses steel density 7850 kg/m3, a physical constant listed under the defaults used. No laps, hooks or cover deductions are added.",
+ "when_to_use": "Bar length and mass of straight reinforcement over a slab or wall area from bar spacing and diameter, one way or both ways as the caller states.",
+ "steps": [
+  "Call enterprise.bars_per_m (spacing_mm in mm) gives bars_per_m in m",
+  "Call enterprise.total_bar_length_m (area_m2 in m2, spacing_mm in mm, both_ways in 1 yes, 0 no) gives total_bar_length_m in m",
+  "Call enterprise.rebar_by_area_total_mass_kg (area_m2 in m2, spacing_mm in mm, bar_diameter_mm in mm, both_ways in 1 yes, 0 no, density_kg_m3 in kg/m3) gives rebar_by_area_total_mass_kg in kg",
+  "Not for this: When laps, hooks, cover or openings matter: it counts straight bars over the full area only.",
+  "Not for this: Whether the mesh runs both ways is required, not assumed."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.bars_per_m",
+   "inputs": {
+    "spacing_mm": 2000.0
+   },
+   "expected": 0.5,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_bar_length_m",
+   "inputs": {
+    "area_m2": 0.0,
+    "spacing_mm": 205.0,
+    "both_ways": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.rebar_by_area_total_mass_kg",
+   "inputs": {
+    "area_m2": 0.0,
+    "spacing_mm": 205.0,
+    "bar_diameter_mm": 57.4,
+    "both_ways": 0.0,
+    "density_kg_m3": 12300.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:rebar_by_area (Reinforcement mass by area)"
+}
