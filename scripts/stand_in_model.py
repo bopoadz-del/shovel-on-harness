@@ -12,7 +12,11 @@ import argparse
 import json
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import company  # noqa: E402
 
 
 def figure(x: float) -> str:
@@ -31,7 +35,9 @@ def reply(data: dict, by_question: dict[str, list[dict]], units: dict[str, dict[
     done = [json.loads(m["content"]) for m in messages[asked:] if m["role"] == "tool"]
     if len(done) < len(route):
         step = route[len(done)]
-        if "file" in step:
+        if "kernel" in step:
+            call = {"name": "load_kernel", "arguments": {"name": step["kernel"]}}
+        elif "file" in step:
             call = {"name": "grep", "arguments": {"pattern": re.escape(step["find"])}}
         else:
             name = step["formula"].split(".", 1)[1]
@@ -55,7 +61,7 @@ def serve(data: Path, port: int) -> ThreadingHTTPServer:
     questions = json.loads((data / "questions.json").read_text())["questions"]
     routes = json.loads((data / "routes.json").read_text())
     by_question = {q["question"]: routes[q["id"]] for q in questions}
-    units = {f["name"]: {i["name"]: i["unit"] for i in f["inputs"]} for f in json.loads((data / "formulas.json").read_text())}
+    units = {f["name"]: {i["name"]: i["unit"] for i in f["inputs"]} for f in company.formulas(data)}
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:

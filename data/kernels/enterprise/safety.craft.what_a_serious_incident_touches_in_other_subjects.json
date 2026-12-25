@@ -1,0 +1,23 @@
+{
+ "name": "safety.craft.what_a_serious_incident_touches_in_other_subjects",
+ "purpose": "What a serious incident touches in other subjects.",
+ "when_to_use": "What a serious incident touches in other subjects.",
+ "steps": [
+  "What a serious incident touches in other subjects.",
+  "A serious incident stops the affected work until it is made safe; who may stop and restart work is the project's own procedure, read from its documents.",
+  "An incident rate is worked from the hours the project records (enterprise.rate)."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.rate",
+   "inputs": {
+    "cases": 0.0,
+    "hours_worked": 52300.0,
+    "base_hours": 156000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack craft note safety.craft.what_a_serious_incident_touches_in_other_subjects; the platform's own cross-subject rules and job sequences, approved by the platform owner"
+}

@@ -419,16 +419,6 @@
    "effective_lift_weight_t",
    "utilization_pct"
   ],
-  "productivity_manpower_duration": [
-   "productivity",
-   "required_manpower",
-   "manhours_required",
-   "daily_required_production",
-   "duration",
-   "productivity_manpower_duration_total_cost",
-   "crew_cost_per_day",
-   "manhours"
-  ],
   "productivity_rate": [
    "rate_per_hour",
    "rate_per_worker_hour",
@@ -965,16 +955,6 @@
    "effective_lift_weight_t": "effective_lift_weight_t",
    "utilization_pct": "utilization_pct"
   },
-  "productivity_manpower_duration": {
-   "productivity": "productivity",
-   "required_manpower": "required_manpower",
-   "manhours_required": "manhours_required",
-   "daily_required_production": "daily_required_production",
-   "duration": "duration",
-   "total_cost": "productivity_manpower_duration_total_cost",
-   "crew_cost_per_day": "crew_cost_per_day",
-   "manhours": "manhours"
-  },
   "productivity_rate": {
    "rate_per_hour": "rate_per_hour",
    "rate_per_worker_hour": "rate_per_worker_hour",
@@ -1098,12 +1078,12 @@
   {
    "id": "formula:arithmetic_step",
    "kind": "calculator",
-   "reason": "takes operator (text): a harness formula takes numbers only"
+   "reason": "takes operator (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:beam_governing_moment",
    "kind": "calculator",
-   "reason": "gives no figure worked out from its numeric inputs"
+   "reason": "waits for the fix: the owner corrected this calculator and the fix is not on the Shovel's main yet"
   },
   {
    "id": "formula:beam_reactions",
@@ -1113,7 +1093,7 @@
   {
    "id": "formula:bid_weighted_totals",
    "kind": "calculator",
-   "reason": "takes bidders (table), weights (table): a harness formula takes numbers only"
+   "reason": "takes bidders (table), weights (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:bim_clash_tolerance",
@@ -1123,12 +1103,12 @@
   {
    "id": "formula:bolt_shear_capacity",
    "kind": "calculator",
-   "reason": "takes bolt_area_mm2 (text): a harness formula takes numbers only"
+   "reason": "takes bolt_area_mm2 (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:calendar_date_step",
    "kind": "calculator",
-   "reason": "takes start_date (text): a harness formula takes numbers only"
+   "reason": "takes start_date (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:case_rate_per_hours_worked",
@@ -1138,17 +1118,17 @@
   {
    "id": "formula:cash_flow",
    "kind": "calculator",
-   "reason": "takes monthly_value (series), monthly_cost (series): a harness formula takes numbers only"
+   "reason": "takes monthly_value (series), monthly_cost (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:check_review_timeline",
    "kind": "calculator",
-   "reason": "takes distribution_date (text), workshop_date (text), procedure_text (text): a harness formula takes numbers only"
+   "reason": "takes distribution_date (text), workshop_date (text), procedure_text (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:concrete_maturity_strength",
    "kind": "calculator",
-   "reason": "takes temperature_history_c (series), time_intervals_hours (series): a harness formula takes numbers only"
+   "reason": "takes temperature_history_c (series), time_intervals_hours (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:concrete_mix_slip_form",
@@ -1158,17 +1138,17 @@
   {
    "id": "formula:cost_plus_additions",
    "kind": "calculator",
-   "reason": "takes rates_percent (series), basis (text): a harness formula takes numbers only"
+   "reason": "takes rates_percent (series), basis (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:cpm_network",
    "kind": "calculator",
-   "reason": "takes activities (table): a harness formula takes numbers only"
+   "reason": "takes activities (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:crew_days_from_rate_row",
    "kind": "calculator",
-   "reason": "takes work_item (text), quantity_unit (text): a harness formula takes numbers only"
+   "reason": "takes work_item (text), quantity_unit (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:critical_path_float",
@@ -1178,37 +1158,37 @@
   {
    "id": "formula:electrical_installation_sequence",
    "kind": "calculator",
-   "reason": "takes stage_output_rates (table): a harness formula takes numbers only"
+   "reason": "takes stage_output_rates (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:enforce_critical_rules",
    "kind": "calculator",
-   "reason": "takes document_text (text), procedure_text (text): a harness formula takes numbers only"
+   "reason": "takes document_text (text), procedure_text (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:evaluate_tender",
    "kind": "calculator",
-   "reason": "takes tenderers (table), weights (table): a harness formula takes numbers only"
+   "reason": "takes tenderers (table), weights (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:fineness_modulus",
    "kind": "calculator",
-   "reason": "takes sieve_retained_percentages (series): a harness formula takes numbers only"
+   "reason": "takes sieve_retained_percentages (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:floor_cycle_progress",
    "kind": "calculator",
-   "reason": "takes completed_units (series), total_units (series), weights (series): a harness formula takes numbers only"
+   "reason": "takes completed_units (series), total_units (series), weights (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:formwork_striking_time",
    "kind": "calculator",
-   "reason": "the Shovel at 6ffec2d8 gives 8 for the corrected case \"strength result passes, no approval\"; the right answer is 12. Carried once the Shovel's calculator is corrected"
+   "reason": "waits for the fix: the owner corrected this calculator and the fix is not on the Shovel's main yet"
   },
   {
    "id": "formula:generate_doc_number",
    "kind": "calculator",
-   "reason": "takes doc_type (text): a harness formula takes numbers only"
+   "reason": "takes doc_type (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:guardrail_top_rail_height",
@@ -1223,7 +1203,7 @@
   {
    "id": "formula:manhours_scurve",
    "kind": "calculator",
-   "reason": "takes planned_mh (series), actual_mh (series): a harness formula takes numbers only"
+   "reason": "takes planned_mh (series), actual_mh (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:mobilization_cost_estimate (result breakdown_demobilization)",
@@ -1268,37 +1248,42 @@
   {
    "id": "formula:monte_carlo_cost_percentiles",
    "kind": "calculator",
-   "reason": "takes low (series), most_likely (series), high (series): a harness formula takes numbers only"
+   "reason": "takes low (series), most_likely (series), high (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:monte_carlo_percentiles",
    "kind": "calculator",
-   "reason": "takes low (series), most_likely (series), high (series): a harness formula takes numbers only"
+   "reason": "takes low (series), most_likely (series), high (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:next_ncr_status",
    "kind": "calculator",
-   "reason": "takes ncr_status (text): a harness formula takes numbers only"
+   "reason": "takes ncr_status (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:pe_unit_convert",
    "kind": "calculator",
-   "reason": "takes from_unit (text), to_unit (text): a harness formula takes numbers only"
+   "reason": "waits for the fix: the owner corrected this calculator and the fix is not on the Shovel's main yet"
   },
   {
    "id": "formula:plumbing_flow_programme",
    "kind": "calculator",
-   "reason": "takes stage_output_rates (table), fixed_stage_days (table): a harness formula takes numbers only"
+   "reason": "takes stage_output_rates (table), fixed_stage_days (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:productivity_benchmark",
    "kind": "calculator",
-   "reason": "takes work_item (text): a harness formula takes numbers only"
+   "reason": "takes work_item (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:productivity_manpower_duration",
+   "kind": "calculator",
+   "reason": "waits for the fix: the owner corrected this calculator and the fix is not on the Shovel's main yet"
   },
   {
    "id": "formula:rate_sources_side_by_side",
    "kind": "calculator",
-   "reason": "takes sources (table): a harness formula takes numbers only"
+   "reason": "takes sources (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   },
   {
    "id": "formula:slope_fos_simple",
@@ -1328,7 +1313,7 @@
   {
    "id": "formula:validate_design_status",
    "kind": "calculator",
-   "reason": "takes design_status (text), procedure_text (text): a harness formula takes numbers only"
+   "reason": "takes design_status (text), procedure_text (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
   }
  ],
  "refusals": [
@@ -2956,91 +2941,6 @@
    "calculator": "precast_beam_erection_check",
    "when": "crane_capacity_t == 0",
    "says": "ZeroDivisionError: float division by zero"
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "always",
-   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day <= 0",
-   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day <= 0 and day_rate <= 0 and gang_cost_per_day <= 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
-   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day <= 0 and day_rate <= 0 and gang_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
-   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day <= 0 and day_rate > 0 and man_hours <= 0 and man_hours == man_hours",
-   "says": "The man-hours must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day <= 0 and day_rate > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) <= 0 and (quantity_executed / man_hours) == (quantity_executed / man_hours)",
-   "says": "The labour productivity must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day <= 0 and day_rate > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
-   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day > 0",
-   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day > 0 and man_hours <= 0 and man_hours == man_hours",
-   "says": "The man-hours must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) <= 0 and (quantity_executed / man_hours) == (quantity_executed / man_hours)",
-   "says": "The labour productivity must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours <= 0 and available_hours == available_hours",
-   "says": "The available hours must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production <= 0 and daily_production == daily_production",
-   "says": "The daily production must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
-   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "day_rate <= 0",
-   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "day_rate > 0",
-   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "gang_cost_per_day <= 0",
-   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
-  },
-  {
-   "calculator": "productivity_manpower_duration",
-   "when": "gang_cost_per_day > 0",
-   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
   },
   {
    "calculator": "productivity_rate",

@@ -8,6 +8,10 @@
   "Call enterprise.piping_supervisors (piping_dia_inch in in, dia_inch_per_supervisor in in) gives piping_supervisors in -",
   "Call enterprise.electrical_supervisors (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, cable_km_per_supervisor in km) gives electrical_supervisors in -",
   "Call enterprise.general_supervisors (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, area_m2 in m2, area_m2_per_supervisor in m2) gives general_supervisors in -",
+  "Call enterprise.total_supervisors (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, area_m2 in m2, concrete_m3_per_supervisor in m3, steel_t_per_supervisor in t, dia_inch_per_supervisor in in, cable_km_per_supervisor in km, area_m2_per_supervisor in m2, supervisors_per_hse_officer in count, staff_per_document_controller in count) gives total_supervisors in -",
+  "Call enterprise.hse_officers (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, area_m2 in m2, concrete_m3_per_supervisor in m3, steel_t_per_supervisor in t, dia_inch_per_supervisor in in, cable_km_per_supervisor in km, area_m2_per_supervisor in m2, supervisors_per_hse_officer in count, staff_per_document_controller in count) gives hse_officers in -",
+  "Call enterprise.document_controllers (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, area_m2 in m2, concrete_m3_per_supervisor in m3, steel_t_per_supervisor in t, dia_inch_per_supervisor in in, cable_km_per_supervisor in km, area_m2_per_supervisor in m2, supervisors_per_hse_officer in count, staff_per_document_controller in count) gives document_controllers in -",
+  "Call enterprise.total_supervision_staff (concrete_m3 in m3, structural_steel_t in t, piping_dia_inch in in, electrical_cable_km in km, area_m2 in m2, concrete_m3_per_supervisor in m3, steel_t_per_supervisor in t, dia_inch_per_supervisor in in, cable_km_per_supervisor in km, area_m2_per_supervisor in m2, supervisors_per_hse_officer in count, staff_per_document_controller in count) gives total_supervision_staff in -",
   "Not for this: Without a discipline's quantity per supervisor, the supervisors per HSE officer or the staff per document controller, it asks for them and assumes none.",
   "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when always: the formula would still give a figure, and there is none (no quantity given: give at least one discipline's quantity)",
   "Do not use enterprise.civil_supervisors / enterprise.structural_supervisors / enterprise.piping_supervisors when area_m2 > 0 and area_m2 > 0: the formula would still give a figure, and there is none (project supervision ratios not given)",
@@ -68,6 +72,82 @@
    },
    "expected": 0.0,
    "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_supervisors",
+   "inputs": {
+    "concrete_m3": 1030.0,
+    "structural_steel_t": 82000.0,
+    "piping_dia_inch": 0.0,
+    "electrical_cable_km": 0.0,
+    "area_m2": 0.0,
+    "concrete_m3_per_supervisor": 11800.0,
+    "steel_t_per_supervisor": 1000000.0,
+    "dia_inch_per_supervisor": 102.0,
+    "cable_km_per_supervisor": 5.58,
+    "area_m2_per_supervisor": 30.3,
+    "supervisors_per_hse_officer": 34.2,
+    "staff_per_document_controller": 1.0
+   },
+   "expected": 2.0,
+   "tolerance": 2e-09
+  },
+  {
+   "formula": "enterprise.hse_officers",
+   "inputs": {
+    "concrete_m3": 6960.0,
+    "structural_steel_t": 266.0,
+    "piping_dia_inch": 1650.0,
+    "electrical_cable_km": 7.86,
+    "area_m2": 193.0,
+    "concrete_m3_per_supervisor": 6300.0,
+    "steel_t_per_supervisor": 103.0,
+    "dia_inch_per_supervisor": 886.0,
+    "cable_km_per_supervisor": 2320.0,
+    "area_m2_per_supervisor": 99.3,
+    "supervisors_per_hse_officer": 37.2,
+    "staff_per_document_controller": 146.0
+   },
+   "expected": 1.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.document_controllers",
+   "inputs": {
+    "concrete_m3": 6960.0,
+    "structural_steel_t": 266.0,
+    "piping_dia_inch": 1650.0,
+    "electrical_cable_km": 7.86,
+    "area_m2": 193.0,
+    "concrete_m3_per_supervisor": 6300.0,
+    "steel_t_per_supervisor": 103.0,
+    "dia_inch_per_supervisor": 886.0,
+    "cable_km_per_supervisor": 2320.0,
+    "area_m2_per_supervisor": 99.3,
+    "supervisors_per_hse_officer": 37.2,
+    "staff_per_document_controller": 146.0
+   },
+   "expected": 1.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.total_supervision_staff",
+   "inputs": {
+    "concrete_m3": 36.3,
+    "structural_steel_t": 0.0,
+    "piping_dia_inch": 6970.0,
+    "electrical_cable_km": 10.9,
+    "area_m2": 0.0,
+    "concrete_m3_per_supervisor": 5010.0,
+    "steel_t_per_supervisor": 1380.0,
+    "dia_inch_per_supervisor": 7610.0,
+    "cable_km_per_supervisor": 22500.0,
+    "area_m2_per_supervisor": 1.0,
+    "supervisors_per_hse_officer": 282.0,
+    "staff_per_document_controller": 188.0
+   },
+   "expected": 5.0,
+   "tolerance": 5e-09
   }
  ],
  "source": "the-shovel teaching pack entry formula:supervision_ratio (Supervision manpower)"

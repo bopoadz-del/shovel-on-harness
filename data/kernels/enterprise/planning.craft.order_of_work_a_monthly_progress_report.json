@@ -47,6 +47,16 @@
    },
    "expected": 0.0,
    "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.rate",
+   "inputs": {
+    "cases": 0.0,
+    "hours_worked": 52300.0,
+    "base_hours": 156000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
   }
  ],
  "source": "the-shovel teaching pack craft note planning.craft.order_of_work_a_monthly_progress_report; the platform's own cross-subject rules and job sequences, approved by the platform owner"

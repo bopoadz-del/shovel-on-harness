@@ -1,0 +1,51 @@
+{
+ "name": "slope_fos_simple",
+ "purpose": "Factor of safety of a dry infinite slope: tan(friction angle) / tan(slope angle), plus, when both a cohesion and a depth are passed, cohesion / (unit weight x depth x sin(slope) x cos(slope)), the unit weight 18 kN/m3 when none is passed. 30 degrees of friction on a 20 degree slope gives 1.586 and on a 30 degree slope 1.0; with 10 kPa of cohesion at 2 m depth, 2.451 (cohesive term 0.864). A cohesion with no depth adds nothing. A 90 degree slope gives 0.0. Pass a slope angle above 0: at 0 the formula fails on a division by zero instead of asking. No water pressure is in it.",
+ "when_to_use": "Factor of safety of a dry infinite slope: tan(friction angle) / tan(slope angle), plus, when both a cohesion and a depth are passed, cohesion / (unit weight x depth x sin(slope) x cos(slope)), the unit weight 18 kN/m3 when none is passed. 30 degrees of friction on a 20 degree slope gives 1.586 and on a 30 degree slope 1.0; with 10 kPa of cohesion at 2 m depth, 2.451 (cohesive term 0.864).",
+ "steps": [
+  "Call enterprise.factor_of_safety (friction_angle_deg in deg, slope_angle_deg in deg, cohesion_kpa in kPa, unit_weight_kn_m3 in kN/m3, depth_m in m) gives factor_of_safety in -",
+  "Call enterprise.frictional_term (friction_angle_deg in deg, slope_angle_deg in deg, cohesion_kpa in kPa, unit_weight_kn_m3 in kN/m3, depth_m in m) gives frictional_term in -",
+  "Call enterprise.cohesive_term (friction_angle_deg in deg, slope_angle_deg in deg, cohesion_kpa in kPa, unit_weight_kn_m3 in kN/m3, depth_m in m) gives cohesive_term in -",
+  "Not for this: When water pressure, a non-infinite slope or a circular failure surface matters: none is in it.",
+  "Not for this: When the slope angle is 0: it must be above 0."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.factor_of_safety",
+   "inputs": {
+    "friction_angle_deg": 0.0,
+    "slope_angle_deg": 3.44,
+    "cohesion_kpa": 0.0105,
+    "unit_weight_kn_m3": 15.1,
+    "depth_m": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.frictional_term",
+   "inputs": {
+    "friction_angle_deg": 0.0132,
+    "slope_angle_deg": 90.0,
+    "cohesion_kpa": 233.0,
+    "unit_weight_kn_m3": 30.0,
+    "depth_m": 0.731
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "formula": "enterprise.cohesive_term",
+   "inputs": {
+    "friction_angle_deg": 0.107,
+    "slope_angle_deg": 68.6,
+    "cohesion_kpa": 0.0303,
+    "unit_weight_kn_m3": 8.17,
+    "depth_m": 0.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:slope_fos_simple (Slope factor of safety)"
+}

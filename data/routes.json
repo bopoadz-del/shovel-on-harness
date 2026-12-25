@@ -1,26 +1,4 @@
 {
- "chain-crew_plan_to_productivity": [
-  {
-   "formula": "enterprise.man_hours",
-   "inputs": {
-    "quantity": 1350.0,
-    "rate_per_crew_day": 16.0,
-    "hours_per_day": 9.0,
-    "crew_size": 4.0
-   },
-   "fed_by": {}
-  },
-  {
-   "formula": "enterprise.productivity",
-   "inputs": {
-    "quantity_executed": 1350.0,
-    "man_hours": 3037.5
-   },
-   "fed_by": {
-    "man_hours": "enterprise.man_hours"
-   }
-  }
- ],
  "chain-measured_quantity_to_productivity_line": [
   {
    "formula": "enterprise.bank_volume_m3",
@@ -141,28 +119,6 @@
    "fed_by": {
     "excavation_bank_m3": "enterprise.bank_volume_m3",
     "structure_volume_m3": "enterprise.net_volume_m3"
-   }
-  }
- ],
- "chain-programme_to_crew_productivity": [
-  {
-   "formula": "enterprise.man_hours",
-   "inputs": {
-    "quantity": 34000.0,
-    "rate_per_crew_day": 55.0,
-    "hours_per_day": 8.0,
-    "crew_size": 6.0
-   },
-   "fed_by": {}
-  },
-  {
-   "formula": "enterprise.productivity",
-   "inputs": {
-    "quantity_executed": 34000.0,
-    "man_hours": 29672.7
-   },
-   "fed_by": {
-    "man_hours": "enterprise.man_hours"
    }
   }
  ],
@@ -920,6 +876,102 @@
    "formula": "enterprise.thermal_equilibrium_time",
    "inputs": {
     "X": 0.103
+   },
+   "fed_by": {}
+  }
+ ],
+ "program-bim_clash_tolerance": [
+  {
+   "kernel": "bim_clash_tolerance"
+  },
+  {
+   "formula": "enterprise.clash_tolerance_mm",
+   "inputs": {
+    "lod": 500.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "program-case_rate_per_hours_worked": [
+  {
+   "kernel": "case_rate_per_hours_worked"
+  },
+  {
+   "formula": "enterprise.rate",
+   "inputs": {
+    "cases": 0.0,
+    "hours_worked": 52300.0,
+    "base_hours": 156000.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "program-mobilization_cost_estimate": [
+  {
+   "kernel": "mobilization_cost_estimate"
+  },
+  {
+   "formula": "enterprise.breakdown_offices",
+   "inputs": {
+    "num_personnel": 1.0,
+    "duration_months": 6.0,
+    "include_offices": 0.0,
+    "include_camp": 1.0,
+    "include_transport": 0.0,
+    "include_safety_medical": 1.0,
+    "include_it": 0.0,
+    "include_warehouse_equipment": 1.0,
+    "include_demobilization": 0.0,
+    "remote_area_factor": 1.0,
+    "office_rate_per_person_month": 0.0,
+    "camp_rate_per_person_month": 5920.0,
+    "transport_rate_per_person_month": 3560.0,
+    "safety_medical_rate_per_person_month": 133000.0,
+    "it_rate_per_person_month": 57.0,
+    "office_setup_cost": 79000.0,
+    "camp_setup_cost": 1760.0,
+    "safety_setup_cost": 2520.0,
+    "warehouse_equipment_cost": 2020.0,
+    "demobilization_cost": 48400.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "program-slope_fos_simple": [
+  {
+   "kernel": "slope_fos_simple"
+  },
+  {
+   "formula": "enterprise.factor_of_safety",
+   "inputs": {
+    "friction_angle_deg": 0.0,
+    "slope_angle_deg": 3.44,
+    "cohesion_kpa": 0.0105,
+    "unit_weight_kn_m3": 15.1,
+    "depth_m": 0.0
+   },
+   "fed_by": {}
+  }
+ ],
+ "program-supervision_ratio": [
+  {
+   "kernel": "supervision_ratio"
+  },
+  {
+   "formula": "enterprise.total_supervisors",
+   "inputs": {
+    "concrete_m3": 1030.0,
+    "structural_steel_t": 82000.0,
+    "piping_dia_inch": 0.0,
+    "electrical_cable_km": 0.0,
+    "area_m2": 0.0,
+    "concrete_m3_per_supervisor": 11800.0,
+    "steel_t_per_supervisor": 1000000.0,
+    "dia_inch_per_supervisor": 102.0,
+    "cable_km_per_supervisor": 5.58,
+    "area_m2_per_supervisor": 30.3,
+    "supervisors_per_hse_officer": 34.2,
+    "staff_per_document_controller": 1.0
    },
    "fed_by": {}
   }

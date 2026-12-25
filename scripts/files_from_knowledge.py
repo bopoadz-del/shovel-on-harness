@@ -91,7 +91,7 @@ def main() -> int:
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args()
     shovel, out = args.shovel.resolve(), args.out
-    commit = git(shovel, "rev-parse", "--short", "HEAD")
+    commit = git(shovel, "rev-parse", "--short=8", "HEAD")
     approved: dict[str, str] = {}  # knowledge id -> the department whose pack approves it
     for pack in sorted((shovel / "catalogue_packs").glob("*.json")):
         data = json.loads(pack.read_text())

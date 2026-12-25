@@ -1,0 +1,21 @@
+{
+ "name": "bim_clash_tolerance",
+ "purpose": "Typical hard-clash tolerance for a model's level of development, from a fixed table (200: 50 mm, 300: 25 mm, 350: 12 mm, 400: 6 mm, 500: 3 mm; 100: none defined). Level 350 is the labelled default; pass a level from the table: 250 is refused, 600 is refused with a question, and 350.7 is asked for again as a whole number. A BIM execution plan convention, not a standard: the project's plan governs.",
+ "when_to_use": "Typical hard-clash tolerance for a model's level of development, from a fixed table (200: 50 mm, 300: 25 mm, 350: 12 mm, 400: 6 mm, 500: 3 mm; 100: none defined).",
+ "steps": [
+  "Call enterprise.clash_tolerance_mm (lod in count) gives clash_tolerance_mm in mm",
+  "Not for this: When the project's own BEP tolerance is known: it is a typical convention by level of development, not a standard, and the project's plan governs.",
+  "Not for this: When a level outside the table is asked for: it is refused, not rounded to a neighbour."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.clash_tolerance_mm",
+   "inputs": {
+    "lod": 500.0
+   },
+   "expected": 3.0,
+   "tolerance": 3.0000000000000004e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:bim_clash_tolerance (BIM clash tolerance)"
+}

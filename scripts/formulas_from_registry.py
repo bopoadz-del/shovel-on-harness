@@ -151,17 +151,13 @@ def words(cond: tuple) -> str:
     return sym.emit(cond)[1:-1] if cond[0] in ("cmp", "and", "or") else sym.emit(cond)
 
 
-def derive(spec: Any, params: dict[str, Any], prefix: str, commit: str) -> tuple[list[dict], list[dict], dict]:
-    """(formulas, refusals, facts) of one calculator; raises NotCarried with the reason."""
-    fn = inspect.unwrap(spec.fn)
+WAITS_FOR_INPUTS = "waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+
+
+def input_sets(spec: Any, params: dict[str, Any]) -> list[list[str]]:
+    """The sets of numeric inputs a calculator is tried on, the plainest first."""
     kinds = {n: p.kind for n, p in params.items()}
-    required = [n for n, p in params.items() if p.required]
-    stuck = [f"{n} ({kinds[n]})" for n in required if kinds[n] not in NUMERIC]
-    if stuck:
-        raise NotCarried(f"takes {', '.join(stuck)}: a harness formula takes numbers only")
     numeric = [n for n, p in params.items() if kinds[n] in NUMERIC]
-    if not numeric:
-        raise NotCarried("takes no number: it gives fixed values, which a formula does not hold")
     with_default = [n for n in numeric if not params[n].required and params[n].default is not None]
     plain_first = [n for n in numeric if params[n].required or n in with_default]
     first = list(plain_first)
@@ -172,7 +168,21 @@ def derive(spec: Any, params: dict[str, Any], prefix: str, commit: str) -> tuple
     # then each further input on its own, then all of them: a result only some inputs give is still found
     sets = [first, plain_first] + [[n for n in numeric if n in first or n == extra] for extra in numeric if extra not in first]
     sets.append(numeric)
-    sets = [s for i, s in enumerate(sets) if s and s not in sets[:i]]
+    return [s for i, s in enumerate(sets) if s and s not in sets[:i]]
+
+
+def derive(spec: Any, params: dict[str, Any], prefix: str, commit: str) -> tuple[list[dict], list[dict], dict]:
+    """(formulas, refusals, facts) of one calculator; raises NotCarried with the reason."""
+    fn = inspect.unwrap(spec.fn)
+    kinds = {n: p.kind for n, p in params.items()}
+    required = [n for n, p in params.items() if p.required]
+    stuck = [f"{n} ({kinds[n]})" for n in required if kinds[n] not in NUMERIC]
+    if stuck:
+        raise NotCarried(f"takes {', '.join(stuck)}: {WAITS_FOR_INPUTS}")
+    numeric = [n for n, p in params.items() if kinds[n] in NUMERIC]
+    if not numeric:
+        raise NotCarried("takes no number: it gives fixed values, which a formula does not hold")
+    sets = input_sets(spec, params)
     seed = int(hashlib.sha256(spec.name.encode()).hexdigest()[:12], 16)
     results: dict[str, tuple[tuple, list[str], list[tuple[dict, float]]]] = {}
     refusals: dict[tuple[str, str], dict] = {}
@@ -452,23 +462,43 @@ def admit(found: list[dict]) -> tuple[list[dict], list[tuple[dict, str]]]:
     return kept, refused
 
 
+def waits_for_the_fix(cases: Path, shovel: Path, specs: list) -> dict[str, str]:
+    """The calculators the owner corrected, while the Shovel commit read does not carry the fixes: name -> reason."""
+    data = json.loads(cases.read_text())
+    fix = data.get("fix_commit")
+    if fix and subprocess.run(["git", "-C", str(shovel), "merge-base", "--is-ancestor", fix, "HEAD"]).returncode == 0:
+        return {}
+    by_title = {s.display_name: s.name for s in specs}
+    out: dict[str, str] = {}
+    for case in data["cases"]:
+        name = by_title[case["calculator"]]
+        out[name] = "waits for the fix: the owner corrected this calculator" + (
+            f" and the fix ({fix}) is not in the Shovel commit read" if fix else " and the fix is not on the Shovel's main yet"
+        )
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--shovel", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--cases", type=Path, help="corrected answers (data/corrected_cases.json)")
+    ap.add_argument("--cases", type=Path, help="the calculators the owner corrected (data/corrected_cases.json)")
     args = ap.parse_args()
     shovel = args.shovel.resolve()
     sys.path.insert(0, str(shovel))
     from app.lib import formula_registry as fr
 
-    commit = subprocess.run(["git", "-C", str(shovel), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(["git", "-C", str(shovel), "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True).stdout.strip()
     specs = fr.all_specs()
     found: list[dict] = []
     not_carried: list[dict] = []
     refusals: list[dict] = []
     facts: dict[str, dict] = {}
+    waiting = waits_for_the_fix(args.cases, shovel, specs) if args.cases else {}
     for spec in specs:
+        if spec.name in waiting:
+            not_carried.append({"id": f"formula:{spec.name}", "kind": "calculator", "reason": waiting[spec.name]})
+            continue
         try:
             formulas, refuse, fact = derive(spec, fr.parameters(spec), "app", commit)
             found += formulas
@@ -488,25 +518,6 @@ def main() -> int:
 
     name_all(found)
     kept, refused = admit(found)
-    if args.cases:  # answers the owner corrected: a formula that gives the old answer is not carried
-        defaults = {s.name: {n: p.default for n, p in fr.parameters(s).items()} for s in specs}
-        check = FormulaRegistry()
-        check.load([{**d, "author": "the-shovel"} for d in kept], seed=True)
-        for case in json.loads(args.cases.read_text())["cases"]:
-            f = next((f for f in found if f["calculator"] == case["calculator"] and f["output"] == case["result"]), None)
-            d = next((d for d in kept if f and d["name"] == f["name"]), None)
-            if d is None:
-                continue
-            inputs = {i["name"]: case.get("inputs", {}).get(i["name"], defaults[case["calculator"]].get(i["name"])) for i in d["inputs"]}
-            got = check.evaluate(check.get("enterprise." + d["name"]), inputs)
-            if not math.isclose(got, case["right_answer"], rel_tol=1e-9, abs_tol=1e-9):
-                why = (f"the Shovel at {commit} gives {got:g} for the corrected case \"{case['case']}\"; the right answer is "
-                       f"{case['right_answer']:g}. Carried once the Shovel's calculator is corrected")
-                dependants = {x["name"] for x in kept if f"enterprise.{d['name']}(" in x["expression"]} | {d["name"]}
-                for g in found:
-                    if g.get("name") in dependants and not any(g is r for r, _ in refused):
-                        refused.append((g, why if g is f else f"calls enterprise.{d['name']}, which is not carried: " + why))
-                kept = [x for x in kept if x["name"] not in dependants]
     gone = {id(f) for f, _ in refused}
     kept_found = [f for f in found if id(f) not in gone]
     kept_names = {d["name"] for d in kept}

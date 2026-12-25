@@ -6,6 +6,7 @@
 ARG PACK_IMAGE
 FROM ${PACK_IMAGE}
 COPY --chown=10001:10001 data/files /opt/company-data/files
-COPY --chown=10001:10001 data/permissions.json data/formulas.json /opt/company-data/
+COPY --chown=10001:10001 data/permissions.json data/formulas.json data/calculator_formulas.json /opt/company-data/
+COPY --chown=10001:10001 data/calculators /opt/company-data/calculators
 COPY --chown=10001:10001 data/kernels /opt/company-data/kernels
 RUN python scripts/release_gate.py

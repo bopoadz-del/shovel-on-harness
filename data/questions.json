@@ -2,15 +2,6 @@
  "schema_version": 1,
  "questions": [
   {
-   "id": "chain-crew_plan_to_productivity",
-   "question": "The productivity per man-hour a crew plan implies: size the crews, then divide the quantity by the plan's man-hours. Given quantity 1350 count, rate_per_crew_day 16 count/d, hours_per_day 9 h/d, crew_size 4 count; quantity_executed 1350 count: what is productivity?",
-   "expect": {
-    "figures": [
-     "0.444444"
-    ]
-   }
-  },
-  {
    "id": "chain-measured_quantity_to_productivity_line",
    "question": "A labour productivity line from a measured quantity: measure the quantity done to date, then set the hours booked against the allowance that quantity earns at the budget man-hours for one unit. Given length_m 40 m, width_m 3 m, depth_m 1.5 m; hours_this_period 50 man-hour, hours_to_date_previous 70 man-hour, budget_manhours_per_unit 0.6 man-hour: what is productivity_factor_to_date?",
    "expect": {
@@ -52,15 +43,6 @@
    "expect": {
     "figures": [
      "31.05"
-    ]
-   }
-  },
-  {
-   "id": "chain-programme_to_crew_productivity",
-   "question": "The crew plan a programme window implies: run the plumbing programme for the stated floors with the given stage rates and fixed days to get its window in working days, size the crews to deliver the stated quantity inside that window at the given crew-day rate, then read the productivity per man-hour that crew plan implies. Given quantity 34000 count, rate_per_crew_day 55 count/d, hours_per_day 8 h/d, crew_size 6 count; quantity_executed 34000 count: what is productivity?",
-   "expect": {
-    "figures": [
-     "1.14583"
     ]
    }
   },
@@ -484,6 +466,51 @@
    "expect": {
     "figures": [
      "0.792139"
+    ]
+   }
+  },
+  {
+   "id": "program-bim_clash_tolerance",
+   "question": "Follow the kernel bim_clash_tolerance. With lod 500 count: what is clash_tolerance_mm?",
+   "expect": {
+    "figures": [
+     "3"
+    ]
+   }
+  },
+  {
+   "id": "program-case_rate_per_hours_worked",
+   "question": "Follow the kernel case_rate_per_hours_worked. With cases 0 count, hours_worked 52300 man-hour, base_hours 156000 man-hour: what is rate?",
+   "expect": {
+    "figures": [
+     "0"
+    ]
+   }
+  },
+  {
+   "id": "program-mobilization_cost_estimate",
+   "question": "Follow the kernel mobilization_cost_estimate. With num_personnel 1 count, duration_months 6 month, include_offices 0 1 yes, 0 no, include_camp 1 1 yes, 0 no, include_transport 0 1 yes, 0 no, include_safety_medical 1 1 yes, 0 no, include_it 0 1 yes, 0 no, include_warehouse_equipment 1 1 yes, 0 no, include_demobilization 0 1 yes, 0 no, remote_area_factor 1 factor, office_rate_per_person_month 0 currency/month, camp_rate_per_person_month 5920 currency/month, transport_rate_per_person_month 3560 currency/month, safety_medical_rate_per_person_month 133000 currency/month, it_rate_per_person_month 57 currency/month, office_setup_cost 79000 currency, camp_setup_cost 1760 currency, safety_setup_cost 2520 currency, warehouse_equipment_cost 2020 currency, demobilization_cost 48400 currency: what is breakdown_offices?",
+   "expect": {
+    "figures": [
+     "0"
+    ]
+   }
+  },
+  {
+   "id": "program-slope_fos_simple",
+   "question": "Follow the kernel slope_fos_simple. With friction_angle_deg 0 deg, slope_angle_deg 3.44 deg, cohesion_kpa 0.0105 kPa, unit_weight_kn_m3 15.1 kN/m3, depth_m 0 m: what is factor_of_safety?",
+   "expect": {
+    "figures": [
+     "0"
+    ]
+   }
+  },
+  {
+   "id": "program-supervision_ratio",
+   "question": "Follow the kernel supervision_ratio. With concrete_m3 1030 m3, structural_steel_t 82000 t, piping_dia_inch 0 in, electrical_cable_km 0 km, area_m2 0 m2, concrete_m3_per_supervisor 11800 m3, steel_t_per_supervisor 1000000 t, dia_inch_per_supervisor 102 in, cable_km_per_supervisor 5.58 km, area_m2_per_supervisor 30.3 m2, supervisors_per_hse_officer 34.2 count, staff_per_document_controller 1 count: what is total_supervisors?",
+   "expect": {
+    "figures": [
+     "2"
     ]
    }
   }

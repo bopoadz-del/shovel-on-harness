@@ -1,7 +1,8 @@
 """Write data/questions.json (the harness's question-set format) and data/routes.json (the route each must take).
 
 Every question is a chain of at least two steps. A chain question runs formulas, a later one on an earlier one's
-result; a file question opens the knowledge-base file that holds a method, then runs the formula for it. Inputs and
+result; a file question opens the knowledge-base file that holds a method, then runs the formula for it; a
+program question loads a kernel, then runs the checked calculator it teaches. Inputs and
 expected figures come from the chains and the formula tests, which are the Shovel's own; none is typed here.
 
     python scripts/questions_from_data.py --out data
@@ -14,7 +15,10 @@ import json
 import re
 from pathlib import Path
 
-from kharness.formulas import FormulaRegistry
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import company  # noqa: E402
 
 
 def figure(x: float) -> str:
@@ -25,9 +29,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True, type=Path)
     out = ap.parse_args().out
-    formulas = {f["name"]: f for f in json.loads((out / "formulas.json").read_text())}
-    registry = FormulaRegistry()
-    registry.load([{**f, "author": "the-shovel"} for f in formulas.values()], seed=True)
+    formulas = {f["name"]: f for f in company.formulas(out)}
+    registry = company.registry(out)
     chains = json.loads((out / "kernels_index.json").read_text())["chains"]
     files = json.loads((out / "files_index.json").read_text())["carried"]
     questions, routes = [], {}
@@ -70,9 +73,27 @@ def main() -> int:
         )
         routes[qid] = [{"file": path, "find": m.group(2)}, {"formula": f"enterprise.{name}", "inputs": test["inputs"], "fed_by": {}}]
 
+    kernels = json.loads((out / "kernels_index.json").read_text())["carried"]
+    programs = json.loads((out / "calculators_index.json").read_text())["carried"] if (out / "calculators_index.json").exists() else {}
+    for calc, results in sorted(programs.items()):
+        kernel = kernels.get(f"teaching formula:{calc}")
+        if not kernel:
+            continue
+        name = next(iter(results.values()))
+        test = formulas[name]["tests"][0]
+        qid = f"program-{calc}"
+        questions.append(
+            {
+                "id": qid,
+                "question": f"Follow the kernel {kernel}. With {units(name, test['inputs'])}: what is {name}?",
+                "expect": {"figures": [figure(test["expected"])]},
+            }
+        )
+        routes[qid] = [{"kernel": kernel}, {"formula": f"enterprise.{name}", "inputs": test["inputs"], "fed_by": {}}]
+
     (out / "questions.json").write_text(json.dumps({"schema_version": 1, "questions": questions}, indent=1) + "\n")
     (out / "routes.json").write_text(json.dumps(routes, indent=1) + "\n")
-    print(f"questions written: {len(questions)} ({sum(q['id'].startswith('chain-') for q in questions)} on formulas alone, {sum(q['id'].startswith('file-') for q in questions)} that open a file)")
+    print(f"questions written: {len(questions)} ({sum(q['id'].startswith('chain-') for q in questions)} on formulas alone, {sum(q['id'].startswith('file-') for q in questions)} that open a file, {sum(q['id'].startswith('program-') for q in questions)} that load a kernel and run a calculator)")
     return 0
 
 

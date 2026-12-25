@@ -1,0 +1,24 @@
+{
+ "name": "safety.s4",
+ "purpose": "Never: assigning a cause or fault.",
+ "when_to_use": "Never: assigning a cause or fault.",
+ "steps": [
+  "Never: assigning a cause or fault.",
+  "Never: a frequency rate without supplied hours, counts and base hours.",
+  "When the aim is a five-minute crew talk: that is s6.",
+  "When a cause or a fault is to be assigned: this records facts only."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.rate",
+   "inputs": {
+    "cases": 0.0,
+    "hours_worked": 52300.0,
+    "base_hours": 156000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack skill skill:safety.s4; "
+}

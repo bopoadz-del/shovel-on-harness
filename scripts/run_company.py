@@ -2,7 +2,8 @@
 
     kharness init <folder> --name <the company's name>      an empty company
     data/files, data/permissions.json                       its files
-    POST /api/admin/knowledge  data/formulas.json, data/kernels/enterprise/*.json  (publish)
+    data/calculators, kharness lock-calculators             its calculator files, locked
+    POST /api/admin/knowledge  the formula files, data/kernels/enterprise/*.json  (publish)
     every question of data/questions.json, through the stand-in model (scripts/stand_in_model.py)
 
 A question passes when its route is the one data/routes.json names, the expected figure is in the answer, every
@@ -28,6 +29,7 @@ from pathlib import Path
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import company as company_data  # noqa: E402
 import stand_in_model  # noqa: E402
 
 FIGURE = re.compile(r"(?<![\w.,-])\d{2,}(?:\.\d+)?(?![\w-])")
@@ -56,6 +58,7 @@ def main() -> int:
     config = company / "harness.json"
     shutil.copytree(data / "files", company / "data" / "files", dirs_exist_ok=True)
     shutil.copy(data / "permissions.json", company / "data" / "permissions.json")
+    company_data.lock_calculators(data, company)  # the calculator files on disk, locked, before the first start
     server = subprocess.Popen([*kharness, "serve", "--config", str(config), "--port", str(port), "--log-level", "warning"])
     failures: list[str] = []
     try:
@@ -66,7 +69,7 @@ def main() -> int:
                     break
             except httpx.HTTPError:
                 time.sleep(0.5)
-        paths = [data / "formulas.json", *sorted((data / "kernels" / "enterprise").glob("*.json"))]
+        paths = [*(data / n for n in company_data.FORMULA_FILES), *sorted((data / "kernels" / "enterprise").glob("*.json"))]
         files = [("files", (p.name, p.read_bytes(), "application/json")) for p in paths]
         loaded = httpx.post(base + "/api/admin/knowledge", headers=auth, files=files, data={"publish": "true"}, timeout=600)
         answer = loaded.json()
@@ -123,8 +126,9 @@ def main() -> int:
     for q in load_question_set(data / "questions.json"):
         r = h.ask_once(user, q["question"])
         problems = list(score_answer(q, r.answer, r.declined, r.removed, r.sources))
-        took = [("file", None) if t["tool"] == "grep" else ("formula", t["arguments"].get("name")) for t in r.trace if t["tool"] in ("grep", "call_formula")]
-        named = [("file", None) if "file" in s else ("formula", s["formula"]) for s in routes[q["id"]]]
+        kinds = {"grep": "file", "call_formula": "formula", "load_kernel": "kernel"}
+        took = [(kinds[t["tool"]], None if t["tool"] == "grep" else t["arguments"].get("name")) for t in r.trace if t["tool"] in kinds]
+        named = [("file", None) if "file" in s else ("kernel", s["kernel"]) if "kernel" in s else ("formula", s["formula"]) for s in routes[q["id"]]]
         if took != named:
             problems.append(f"route taken {took} is not the one named {named}")
         if not all(t["ok"] for t in r.trace):

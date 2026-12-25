@@ -20,7 +20,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from kharness.formulas import Formula, FormulaRegistry
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import company  # noqa: E402
+
 from kharness.kernels import KernelError, KernelStore, kernel_from_draft
 
 MAX_STEPS, MAX_EXAMPLES, MAX_TEXT = 50, 20, 2000
@@ -35,10 +37,14 @@ class Shelf:
     """What the company holds: its formulas by calculator, its files by knowledge id."""
 
     def __init__(self, out: Path) -> None:
-        self.formulas = {f["name"]: f for f in json.loads((out / "formulas.json").read_text())}
+        self.formulas = {f["name"]: f for f in company.formulas(out)}
         index = json.loads((out / "formulas_index.json").read_text())
         self.by_calculator: dict[str, list[str]] = index["carried"]
         self.results: dict[str, dict[str, str]] = index["results"]  # calculator -> its result -> the formula for it
+        if (out / "calculators_index.json").exists():  # the calculators carried as programs
+            for calc, results in json.loads((out / "calculators_index.json").read_text())["carried"].items():
+                self.by_calculator.setdefault(calc, []).extend(results.values())
+                self.results.setdefault(calc, {}).update(results)
         self.chains: dict[str, dict] = {}  # each carried chain as formula calls, a later one fed by an earlier one
         self.refusals: dict[str, list[dict]] = {}
         for r in index["refusals"]:
@@ -46,8 +52,7 @@ class Shelf:
         files = out / "files_index.json"
         self.files: dict[str, str] = json.loads(files.read_text())["carried"] if files.exists() else {}
         self.known = set(self.formulas) | {i["name"] for f in self.formulas.values() for i in f["inputs"]}
-        self.registry = FormulaRegistry()
-        self.registry.load([{**f, "author": "the-shovel"} for f in self.formulas.values()], seed=True)
+        self.registry = company.registry(out)
 
     def call(self, name: str) -> str:
         f = self.formulas[name]

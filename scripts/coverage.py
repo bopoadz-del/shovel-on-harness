@@ -11,12 +11,9 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 from collections import defaultdict
 from pathlib import Path
-
-from kharness.formulas import FormulaRegistry
 
 EXTRACT_ID = re.compile(r"ID `([^`]+)`")
 SECTIONS = ("formulas", "knowledge", "skills", "chains", "craft", "rag")
@@ -42,7 +39,11 @@ def main() -> int:
     ap.add_argument("--extract", nargs="*", default=[], type=Path, help="the extract's .md files")
     args = ap.parse_args()
     out = args.out
-    indexes = {n: json.loads((out / f"{n}_index.json").read_text()) for n in ("formulas", "files", "kernels")}
+    indexes = {n: json.loads((out / f"{n}_index.json").read_text()) for n in ("formulas", "calculators", "files", "kernels")}
+    tried = set(indexes["calculators"]["tried"])  # for these the calculators index has the last word
+    indexes["formulas"]["not_carried"] = [
+        i for i in indexes["formulas"]["not_carried"] if bare(i["id"]).split(" (result")[0] not in tried
+    ]
     carried, listed = set(), {}
     for index in indexes.values():
         carried |= {bare(i) for i in index["carried"]}
@@ -61,23 +62,12 @@ def main() -> int:
             wanted.setdefault(ident, f"extract {path.name}")
     missing = sorted(i for i in wanted if bare(i) not in carried and bare(i) not in listed)
 
-    formulas = json.loads((out / "formulas.json").read_text())
-    registry = FormulaRegistry()
-    registry.load([{**f, "author": "the-shovel"} for f in formulas], seed=True)
-    results = indexes["formulas"]["results"]
-    cases = json.loads((out / "corrected_cases.json").read_text())["cases"]
-    case_lines, wrong = [], 0
-    for case in cases:
-        name = results.get(case["calculator"], {}).get(case["result"])
-        if name is None:
-            case_lines.append(f"- {case['calculator']}, {case['case']}: not carried, so no answer is given here (right answer {case['right_answer']:g}).")
-            continue
-        f = next(f for f in formulas if f["name"] == name)
-        test = f["tests"][0]["inputs"]
-        got = registry.evaluate(registry.get("enterprise." + name), {i["name"]: case.get("inputs", {}).get(i["name"], test[i["name"]]) for i in f["inputs"]})
-        ok = math.isclose(got, case["right_answer"], rel_tol=1e-9, abs_tol=1e-9)
-        wrong += not ok
-        case_lines.append(f"- {case['calculator']}, {case['case']}: enterprise.{name} gives {got:g}; right answer {case['right_answer']:g}: {'passes' if ok else 'WRONG'}.")
+    corrected = json.loads((out / "corrected_cases.json").read_text())
+    waiting = {bare(i["id"]) for i in indexes["formulas"]["not_carried"] if i["reason"].startswith("waits for the fix")}
+    state = "not on the Shovel's main yet" if not corrected.get("fix_commit") else f"commit {corrected['fix_commit']}"
+    case_lines = [f"The fix: {state}. Calculators waiting for it: {', '.join(sorted(waiting)) or 'none'}.", ""]
+    case_lines += [f"- {c['calculator']}, {c['case']}: the Shovel gave {c['shovel_gave']}; right answer {c['right_answer']}." for c in corrected["cases"]]
+    wrong = 0
 
     by_reason: dict[str, list[str]] = defaultdict(list)
     for index in indexes.values():
@@ -87,7 +77,7 @@ def main() -> int:
     lines = [
         "# Not carried",
         "",
-        "Written by scripts/coverage.py from the three indexes in this folder. Nothing here is typed by hand.",
+        "Written by scripts/coverage.py from the indexes in this folder. Nothing here is typed by hand.",
         "",
         f"Ids checked: {len(wanted)}. Carried or listed here: {len(wanted) - len(missing)}. Unaccounted: {len(missing)}.",
         f"Extract files read: {', '.join(p.name for p in args.extract) or 'none (they were not on disk; ids come from the teaching packs)'}.",

@@ -1,0 +1,5584 @@
+[
+ {
+  "name": "clash_tolerance_mm",
+  "namespace": "enterprise",
+  "quantity": "clash_tolerance_mm",
+  "unit": "mm",
+  "inputs": [
+   {
+    "name": "lod",
+    "unit": "count",
+    "min": 100,
+    "max": 500
+   }
+  ],
+  "calculator": {
+   "file": "calculators/bim_clash_tolerance.py",
+   "function": "calculate",
+   "result": "clash_tolerance_mm"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 500.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "lod": 400.0
+    },
+    "expected": 6.0,
+    "tolerance": 6.000000000000001e-09
+   }
+  ],
+  "source": "the-shovel bim_clash_tolerance @6ffec2d8"
+ },
+ {
+  "name": "rate",
+  "namespace": "enterprise",
+  "quantity": "rate",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "cases",
+    "unit": "count",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "hours_worked",
+    "unit": "man-hour",
+    "min": 0,
+    "max": 100000000000.0
+   },
+   {
+    "name": "base_hours",
+    "unit": "man-hour",
+    "min": 0,
+    "max": 1000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/case_rate_per_hours_worked.py",
+   "function": "calculate",
+   "result": "rate"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "cases": 0.0,
+     "hours_worked": 52300.0,
+     "base_hours": 156000.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "cases": 0.0,
+     "hours_worked": 25000.0,
+     "base_hours": 25000.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "cases": 118.0,
+     "hours_worked": 48900.0,
+     "base_hours": 23.1
+    },
+    "expected": 0.05574,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "cases": 11000.0,
+     "hours_worked": 129000.0,
+     "base_hours": 380.0
+    },
+    "expected": 32.403,
+    "tolerance": 3.2403e-08
+   },
+   {
+    "inputs": {
+     "cases": 56700.0,
+     "hours_worked": 172000.0,
+     "base_hours": 1070.0
+    },
+    "expected": 352.727,
+    "tolerance": 3.52727e-07
+   },
+   {
+    "inputs": {
+     "cases": 154.0,
+     "hours_worked": 16300.0,
+     "base_hours": 142000.0
+    },
+    "expected": 1341.595,
+    "tolerance": 1.341595e-06
+   },
+   {
+    "inputs": {
+     "cases": 832.0,
+     "hours_worked": 23.8,
+     "base_hours": 195.0
+    },
+    "expected": 6816.807,
+    "tolerance": 6.8168070000000005e-06
+   },
+   {
+    "inputs": {
+     "cases": 245000.0,
+     "hours_worked": 88.6,
+     "base_hours": 10.6
+    },
+    "expected": 29311.512,
+    "tolerance": 2.9311512e-05
+   },
+   {
+    "inputs": {
+     "cases": 218000.0,
+     "hours_worked": 671.0,
+     "base_hours": 338.0
+    },
+    "expected": 109812.221,
+    "tolerance": 0.00010981222100000001
+   },
+   {
+    "inputs": {
+     "cases": 6170.0,
+     "hours_worked": 89.7,
+     "base_hours": 8180.0
+    },
+    "expected": 562659.978,
+    "tolerance": 0.0005626599780000001
+   },
+   {
+    "inputs": {
+     "cases": 337000.0,
+     "hours_worked": 27.3,
+     "base_hours": 276.0
+    },
+    "expected": 3407032.967,
+    "tolerance": 0.0034070329670000004
+   },
+   {
+    "inputs": {
+     "cases": 262000.0,
+     "hours_worked": 19.2,
+     "base_hours": 228000.0
+    },
+    "expected": 3111250000.0,
+    "tolerance": 3.11125
+   }
+  ],
+  "source": "the-shovel case_rate_per_hours_worked @6ffec2d8"
+ },
+ {
+  "name": "breakdown_offices",
+  "namespace": "enterprise",
+  "quantity": "breakdown_offices",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "breakdown_offices"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 6.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 5920.0,
+     "transport_rate_per_person_month": 3560.0,
+     "safety_medical_rate_per_person_month": 133000.0,
+     "it_rate_per_person_month": 57.0,
+     "office_setup_cost": 79000.0,
+     "camp_setup_cost": 1760.0,
+     "safety_setup_cost": 2520.0,
+     "warehouse_equipment_cost": 2020.0,
+     "demobilization_cost": 48400.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 7.0,
+     "duration_months": 159.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 7480.0,
+     "camp_rate_per_person_month": 114000.0,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 34.1,
+     "it_rate_per_person_month": 39.7,
+     "office_setup_cost": 40000.0,
+     "camp_setup_cost": 2390.0,
+     "safety_setup_cost": 19000.0,
+     "warehouse_equipment_cost": 38200.0,
+     "demobilization_cost": 758000.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 19.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.69,
+     "office_rate_per_person_month": 23100.0,
+     "camp_rate_per_person_month": 136.0,
+     "transport_rate_per_person_month": 770.0,
+     "safety_medical_rate_per_person_month": 449.0,
+     "it_rate_per_person_month": 130.0,
+     "office_setup_cost": 411000.0,
+     "camp_setup_cost": 24.7,
+     "safety_setup_cost": 37200.0,
+     "warehouse_equipment_cost": 23.8,
+     "demobilization_cost": 804.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 94000.0,
+     "duration_months": 232.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.23,
+     "office_rate_per_person_month": 5150.0,
+     "camp_rate_per_person_month": 11000.0,
+     "transport_rate_per_person_month": 745.0,
+     "safety_medical_rate_per_person_month": 801.0,
+     "it_rate_per_person_month": 742.0,
+     "office_setup_cost": 1090.0,
+     "camp_setup_cost": 204000.0,
+     "safety_setup_cost": 1580.0,
+     "warehouse_equipment_cost": 621.0,
+     "demobilization_cost": 1910.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 16.0,
+     "duration_months": 218.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.37,
+     "office_rate_per_person_month": 3110.0,
+     "camp_rate_per_person_month": 19.3,
+     "transport_rate_per_person_month": 29800.0,
+     "safety_medical_rate_per_person_month": 410000.0,
+     "it_rate_per_person_month": 15.1,
+     "office_setup_cost": 742.0,
+     "camp_setup_cost": 608.0,
+     "safety_setup_cost": 60.0,
+     "warehouse_equipment_cost": 62.6,
+     "demobilization_cost": 49100.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 18.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.43,
+     "office_rate_per_person_month": 367000.0,
+     "camp_rate_per_person_month": 35.7,
+     "transport_rate_per_person_month": 35.0,
+     "safety_medical_rate_per_person_month": 2060.0,
+     "it_rate_per_person_month": 27.7,
+     "office_setup_cost": 27400.0,
+     "camp_setup_cost": 1240.0,
+     "safety_setup_cost": 1570.0,
+     "warehouse_equipment_cost": 1090.0,
+     "demobilization_cost": 100.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 27.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 1080.0,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 462000.0,
+     "it_rate_per_person_month": 29.5,
+     "office_setup_cost": 187.0,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 99.8,
+     "warehouse_equipment_cost": 283.0,
+     "demobilization_cost": 330000.0
+    },
+    "expected": 561.0,
+    "tolerance": 5.61e-07
+   },
+   {
+    "inputs": {
+     "num_personnel": 201.0,
+     "duration_months": 180.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.87,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 178000.0,
+     "transport_rate_per_person_month": 10.9,
+     "safety_medical_rate_per_person_month": 17700.0,
+     "it_rate_per_person_month": 4340.0,
+     "office_setup_cost": 25700.0,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 29.6,
+     "warehouse_equipment_cost": 954000.0,
+     "demobilization_cost": 3640.0
+    },
+    "expected": 48059.0,
+    "tolerance": 4.8059e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 418.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.16,
+     "office_rate_per_person_month": 1230.0,
+     "camp_rate_per_person_month": 563000.0,
+     "transport_rate_per_person_month": 182000.0,
+     "safety_medical_rate_per_person_month": 22.2,
+     "it_rate_per_person_month": 804000.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 353000.0,
+     "warehouse_equipment_cost": 14000.0,
+     "demobilization_cost": 69.6
+    },
+    "expected": 596402.0,
+    "tolerance": 0.000596402
+   },
+   {
+    "inputs": {
+     "num_personnel": 20.0,
+     "duration_months": 92.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.66,
+     "office_rate_per_person_month": 3820.0,
+     "camp_rate_per_person_month": 333000.0,
+     "transport_rate_per_person_month": 484000.0,
+     "safety_medical_rate_per_person_month": 742000.0,
+     "it_rate_per_person_month": 72600.0,
+     "office_setup_cost": 15.8,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 22.5,
+     "warehouse_equipment_cost": 0.0,
+     "demobilization_cost": 11400.0
+    },
+    "expected": 18696650.0,
+    "tolerance": 0.018696650000000002
+   },
+   {
+    "inputs": {
+     "num_personnel": 5230.0,
+     "duration_months": 8.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.45,
+     "office_rate_per_person_month": 7040.0,
+     "camp_rate_per_person_month": 153000.0,
+     "transport_rate_per_person_month": 50600.0,
+     "safety_medical_rate_per_person_month": 5800.0,
+     "it_rate_per_person_month": 1980.0,
+     "office_setup_cost": 19300.0,
+     "camp_setup_cost": 21800.0,
+     "safety_setup_cost": 478.0,
+     "warehouse_equipment_cost": 30.3,
+     "demobilization_cost": 30.3
+    },
+    "expected": 427130705.0,
+    "tolerance": 0.427130705
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 139.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 825000.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 12200.0,
+     "safety_medical_rate_per_person_month": 73.3,
+     "it_rate_per_person_month": 961000.0,
+     "office_setup_cost": 249000.0,
+     "camp_setup_cost": 1240.0,
+     "safety_setup_cost": 99700.0,
+     "warehouse_equipment_cost": 249000.0,
+     "demobilization_cost": 69200.0
+    },
+    "expected": 34402500747000.0,
+    "tolerance": 34402.500747000006
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "breakdown_transport",
+  "namespace": "enterprise",
+  "quantity": "breakdown_transport",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "breakdown_transport"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 52.0,
+     "duration_months": 4.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.03,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 293.0,
+     "safety_medical_rate_per_person_month": 205.0,
+     "it_rate_per_person_month": 125000.0,
+     "office_setup_cost": 51600.0,
+     "camp_setup_cost": 51600.0,
+     "safety_setup_cost": 16.6,
+     "warehouse_equipment_cost": 342000.0,
+     "demobilization_cost": 341.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 156.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.77,
+     "office_rate_per_person_month": 2250.0,
+     "camp_rate_per_person_month": 26.5,
+     "transport_rate_per_person_month": 312.0,
+     "safety_medical_rate_per_person_month": 1590.0,
+     "it_rate_per_person_month": 7080.0,
+     "office_setup_cost": 5780.0,
+     "camp_setup_cost": 41.0,
+     "safety_setup_cost": 41.0,
+     "warehouse_equipment_cost": 499000.0,
+     "demobilization_cost": 3070.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 83800.0,
+     "duration_months": 165.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 73900.0,
+     "transport_rate_per_person_month": 586000.0,
+     "safety_medical_rate_per_person_month": 224000.0,
+     "it_rate_per_person_month": 13100.0,
+     "office_setup_cost": 624.0,
+     "camp_setup_cost": 7510.0,
+     "safety_setup_cost": 243000.0,
+     "warehouse_equipment_cost": 43.8,
+     "demobilization_cost": 78.7
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 19.0,
+     "duration_months": 2.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.16,
+     "office_rate_per_person_month": 20.2,
+     "camp_rate_per_person_month": 15000.0,
+     "transport_rate_per_person_month": 520.0,
+     "safety_medical_rate_per_person_month": 679000.0,
+     "it_rate_per_person_month": 1280.0,
+     "office_setup_cost": 895000.0,
+     "camp_setup_cost": 9930.0,
+     "safety_setup_cost": 895000.0,
+     "warehouse_equipment_cost": 7060.0,
+     "demobilization_cost": 35.4
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 32.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.36,
+     "office_rate_per_person_month": 448000.0,
+     "camp_rate_per_person_month": 1200.0,
+     "transport_rate_per_person_month": 12400.0,
+     "safety_medical_rate_per_person_month": 3520.0,
+     "it_rate_per_person_month": 82400.0,
+     "office_setup_cost": 340000.0,
+     "camp_setup_cost": 10.7,
+     "safety_setup_cost": 201000.0,
+     "warehouse_equipment_cost": 9540.0,
+     "demobilization_cost": 10.7
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 31100.0,
+     "duration_months": 2.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 49.0,
+     "camp_rate_per_person_month": 102.0,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 5390.0,
+     "it_rate_per_person_month": 50.0,
+     "office_setup_cost": 4170.0,
+     "camp_setup_cost": 2690.0,
+     "safety_setup_cost": 70000.0,
+     "warehouse_equipment_cost": 0.0,
+     "demobilization_cost": 63.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 6.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.56,
+     "office_rate_per_person_month": 510.0,
+     "camp_rate_per_person_month": 5420.0,
+     "transport_rate_per_person_month": 207.0,
+     "safety_medical_rate_per_person_month": 5420.0,
+     "it_rate_per_person_month": 5710.0,
+     "office_setup_cost": 30.1,
+     "camp_setup_cost": 324.0,
+     "safety_setup_cost": 22.2,
+     "warehouse_equipment_cost": 79.7,
+     "demobilization_cost": 79.7
+    },
+    "expected": 1938.0,
+    "tolerance": 1.938e-06
+   },
+   {
+    "inputs": {
+     "num_personnel": 10.0,
+     "duration_months": 64.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.69,
+     "office_rate_per_person_month": 160.0,
+     "camp_rate_per_person_month": 1340.0,
+     "transport_rate_per_person_month": 57.5,
+     "safety_medical_rate_per_person_month": 382000.0,
+     "it_rate_per_person_month": 350000.0,
+     "office_setup_cost": 14.1,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 2570.0,
+     "warehouse_equipment_cost": 226.0,
+     "demobilization_cost": 518000.0
+    },
+    "expected": 98992.0,
+    "tolerance": 9.8992e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 685.0,
+     "duration_months": 4.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 98100.0,
+     "camp_rate_per_person_month": 6840.0,
+     "transport_rate_per_person_month": 1130.0,
+     "safety_medical_rate_per_person_month": 12800.0,
+     "it_rate_per_person_month": 41.0,
+     "office_setup_cost": 21400.0,
+     "camp_setup_cost": 56.4,
+     "safety_setup_cost": 9590.0,
+     "warehouse_equipment_cost": 17.9,
+     "demobilization_cost": 150000.0
+    },
+    "expected": 3096200.0,
+    "tolerance": 0.0030962000000000003
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 240.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.95,
+     "office_rate_per_person_month": 1170.0,
+     "camp_rate_per_person_month": 25500.0,
+     "transport_rate_per_person_month": 111000.0,
+     "safety_medical_rate_per_person_month": 11100.0,
+     "it_rate_per_person_month": 18800.0,
+     "office_setup_cost": 9410.0,
+     "camp_setup_cost": 171000.0,
+     "safety_setup_cost": 67900.0,
+     "warehouse_equipment_cost": 0.0,
+     "demobilization_cost": 38200.0
+    },
+    "expected": 51948000.0,
+    "tolerance": 0.051948
+   },
+   {
+    "inputs": {
+     "num_personnel": 554.0,
+     "duration_months": 26.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.05,
+     "office_rate_per_person_month": 18.9,
+     "camp_rate_per_person_month": 4630.0,
+     "transport_rate_per_person_month": 97100.0,
+     "safety_medical_rate_per_person_month": 297.0,
+     "it_rate_per_person_month": 110.0,
+     "office_setup_cost": 45.6,
+     "camp_setup_cost": 146000.0,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 4100.0,
+     "demobilization_cost": 8750.0
+    },
+    "expected": 1468559820.0,
+    "tolerance": 1.46855982
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 42.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.18,
+     "office_rate_per_person_month": 445.0,
+     "camp_rate_per_person_month": 428000.0,
+     "transport_rate_per_person_month": 225000.0,
+     "safety_medical_rate_per_person_month": 266000.0,
+     "it_rate_per_person_month": 8940.0,
+     "office_setup_cost": 3230.0,
+     "camp_setup_cost": 6950.0,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 41800.0,
+     "demobilization_cost": 243.0
+    },
+    "expected": 2060100000000.0,
+    "tolerance": 2060.1
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "breakdown_it",
+  "namespace": "enterprise",
+  "quantity": "breakdown_it",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "breakdown_it"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 52.0,
+     "duration_months": 4.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.03,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 293.0,
+     "safety_medical_rate_per_person_month": 205.0,
+     "it_rate_per_person_month": 125000.0,
+     "office_setup_cost": 51600.0,
+     "camp_setup_cost": 51600.0,
+     "safety_setup_cost": 16.6,
+     "warehouse_equipment_cost": 342000.0,
+     "demobilization_cost": 341.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 19.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 63.6,
+     "camp_rate_per_person_month": 422.0,
+     "transport_rate_per_person_month": 37000.0,
+     "safety_medical_rate_per_person_month": 1670.0,
+     "it_rate_per_person_month": 10100.0,
+     "office_setup_cost": 28.6,
+     "camp_setup_cost": 13.2,
+     "safety_setup_cost": 15.7,
+     "warehouse_equipment_cost": 18000.0,
+     "demobilization_cost": 513.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.75,
+     "office_rate_per_person_month": 2820.0,
+     "camp_rate_per_person_month": 235.0,
+     "transport_rate_per_person_month": 54.4,
+     "safety_medical_rate_per_person_month": 322000.0,
+     "it_rate_per_person_month": 6320.0,
+     "office_setup_cost": 158.0,
+     "camp_setup_cost": 158.0,
+     "safety_setup_cost": 18.7,
+     "warehouse_equipment_cost": 75.2,
+     "demobilization_cost": 18.2
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 45700.0,
+     "duration_months": 3.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 1500.0,
+     "transport_rate_per_person_month": 601.0,
+     "safety_medical_rate_per_person_month": 950000.0,
+     "it_rate_per_person_month": 962000.0,
+     "office_setup_cost": 10100.0,
+     "camp_setup_cost": 19.4,
+     "safety_setup_cost": 36400.0,
+     "warehouse_equipment_cost": 154.0,
+     "demobilization_cost": 154.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 78700.0,
+     "duration_months": 2.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.73,
+     "office_rate_per_person_month": 58100.0,
+     "camp_rate_per_person_month": 21.0,
+     "transport_rate_per_person_month": 58100.0,
+     "safety_medical_rate_per_person_month": 62100.0,
+     "it_rate_per_person_month": 153000.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 92.6,
+     "safety_setup_cost": 7950.0,
+     "warehouse_equipment_cost": 497.0,
+     "demobilization_cost": 2640.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 8.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 18.7,
+     "camp_rate_per_person_month": 9350.0,
+     "transport_rate_per_person_month": 638.0,
+     "safety_medical_rate_per_person_month": 2460.0,
+     "it_rate_per_person_month": 25800.0,
+     "office_setup_cost": 263000.0,
+     "camp_setup_cost": 39.7,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 52500.0,
+     "demobilization_cost": 365000.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 4.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.57,
+     "office_rate_per_person_month": 25100.0,
+     "camp_rate_per_person_month": 27.6,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 279.0,
+     "it_rate_per_person_month": 17.2,
+     "office_setup_cost": 270000.0,
+     "camp_setup_cost": 46000.0,
+     "safety_setup_cost": 947.0,
+     "warehouse_equipment_cost": 0.0,
+     "demobilization_cost": 523000.0
+    },
+    "expected": 108.0,
+    "tolerance": 1.08e-07
+   },
+   {
+    "inputs": {
+     "num_personnel": 16.0,
+     "duration_months": 218.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.37,
+     "office_rate_per_person_month": 3110.0,
+     "camp_rate_per_person_month": 19.3,
+     "transport_rate_per_person_month": 29800.0,
+     "safety_medical_rate_per_person_month": 410000.0,
+     "it_rate_per_person_month": 15.1,
+     "office_setup_cost": 742.0,
+     "camp_setup_cost": 608.0,
+     "safety_setup_cost": 60.0,
+     "warehouse_equipment_cost": 62.6,
+     "demobilization_cost": 49100.0
+    },
+    "expected": 72156.0,
+    "tolerance": 7.2156e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 11.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.63,
+     "office_rate_per_person_month": 47200.0,
+     "camp_rate_per_person_month": 7400.0,
+     "transport_rate_per_person_month": 24400.0,
+     "safety_medical_rate_per_person_month": 665000.0,
+     "it_rate_per_person_month": 174000.0,
+     "office_setup_cost": 249000.0,
+     "camp_setup_cost": 150000.0,
+     "safety_setup_cost": 45.4,
+     "warehouse_equipment_cost": 401.0,
+     "demobilization_cost": 65000.0
+    },
+    "expected": 3119820.0,
+    "tolerance": 0.00311982
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 240.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.6,
+     "office_rate_per_person_month": 108000.0,
+     "camp_rate_per_person_month": 5920.0,
+     "transport_rate_per_person_month": 6190.0,
+     "safety_medical_rate_per_person_month": 5920.0,
+     "it_rate_per_person_month": 103000.0,
+     "office_setup_cost": 2260.0,
+     "camp_setup_cost": 73.7,
+     "safety_setup_cost": 160.0,
+     "warehouse_equipment_cost": 936.0,
+     "demobilization_cost": 633000.0
+    },
+    "expected": 39552000.0,
+    "tolerance": 0.039552000000000004
+   },
+   {
+    "inputs": {
+     "num_personnel": 3330.0,
+     "duration_months": 48.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.01,
+     "office_rate_per_person_month": 9540.0,
+     "camp_rate_per_person_month": 782.0,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 713000.0,
+     "it_rate_per_person_month": 3920.0,
+     "office_setup_cost": 491.0,
+     "camp_setup_cost": 491.0,
+     "safety_setup_cost": 1030.0,
+     "warehouse_equipment_cost": 326000.0,
+     "demobilization_cost": 13900.0
+    },
+    "expected": 1259411328.0,
+    "tolerance": 1.259411328
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 154.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.11,
+     "office_rate_per_person_month": 11600.0,
+     "camp_rate_per_person_month": 17600.0,
+     "transport_rate_per_person_month": 117000.0,
+     "safety_medical_rate_per_person_month": 140.0,
+     "it_rate_per_person_month": 79900.0,
+     "office_setup_cost": 225.0,
+     "camp_setup_cost": 41100.0,
+     "safety_setup_cost": 10.9,
+     "warehouse_equipment_cost": 9480.0,
+     "demobilization_cost": 10.9
+    },
+    "expected": 1365810600000.0,
+    "tolerance": 1365.8106
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "breakdown_demobilization",
+  "namespace": "enterprise",
+  "quantity": "breakdown_demobilization",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "breakdown_demobilization"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 52.0,
+     "duration_months": 4.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.03,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 293.0,
+     "safety_medical_rate_per_person_month": 205.0,
+     "it_rate_per_person_month": 125000.0,
+     "office_setup_cost": 51600.0,
+     "camp_setup_cost": 51600.0,
+     "safety_setup_cost": 16.6,
+     "warehouse_equipment_cost": 342000.0,
+     "demobilization_cost": 341.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 4.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.36,
+     "office_rate_per_person_month": 22.3,
+     "camp_rate_per_person_month": 623.0,
+     "transport_rate_per_person_month": 167000.0,
+     "safety_medical_rate_per_person_month": 40.5,
+     "it_rate_per_person_month": 73200.0,
+     "office_setup_cost": 133000.0,
+     "camp_setup_cost": 38.6,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 103.0,
+     "demobilization_cost": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 14.0,
+     "duration_months": 18.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.1,
+     "office_rate_per_person_month": 80400.0,
+     "camp_rate_per_person_month": 1210.0,
+     "transport_rate_per_person_month": 4930.0,
+     "safety_medical_rate_per_person_month": 1140.0,
+     "it_rate_per_person_month": 23.4,
+     "office_setup_cost": 190.0,
+     "camp_setup_cost": 190.0,
+     "safety_setup_cost": 190.0,
+     "warehouse_equipment_cost": 0.0,
+     "demobilization_cost": 19.6
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 18.0,
+     "duration_months": 40.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.02,
+     "office_rate_per_person_month": 12.0,
+     "camp_rate_per_person_month": 12.3,
+     "transport_rate_per_person_month": 1520.0,
+     "safety_medical_rate_per_person_month": 6900.0,
+     "it_rate_per_person_month": 136.0,
+     "office_setup_cost": 4610.0,
+     "camp_setup_cost": 41.0,
+     "safety_setup_cost": 94.9,
+     "warehouse_equipment_cost": 155000.0,
+     "demobilization_cost": 155000.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 8990.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.04,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 31.7,
+     "transport_rate_per_person_month": 31.7,
+     "safety_medical_rate_per_person_month": 350.0,
+     "it_rate_per_person_month": 388.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 37.6,
+     "safety_setup_cost": 41700.0,
+     "warehouse_equipment_cost": 6770.0,
+     "demobilization_cost": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 73400.0,
+     "duration_months": 14.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.42,
+     "office_rate_per_person_month": 10.6,
+     "camp_rate_per_person_month": 33.2,
+     "transport_rate_per_person_month": 14.0,
+     "safety_medical_rate_per_person_month": 360.0,
+     "it_rate_per_person_month": 84.2,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 267.0,
+     "warehouse_equipment_cost": 15.5,
+     "demobilization_cost": 5830.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 135.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 267.0,
+     "camp_rate_per_person_month": 1500.0,
+     "transport_rate_per_person_month": 132.0,
+     "safety_medical_rate_per_person_month": 691000.0,
+     "it_rate_per_person_month": 40.4,
+     "office_setup_cost": 389.0,
+     "camp_setup_cost": 13800.0,
+     "safety_setup_cost": 303000.0,
+     "warehouse_equipment_cost": 58800.0,
+     "demobilization_cost": 451000.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 13.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.3,
+     "office_rate_per_person_month": 24700.0,
+     "camp_rate_per_person_month": 13400.0,
+     "transport_rate_per_person_month": 3600.0,
+     "safety_medical_rate_per_person_month": 20.8,
+     "it_rate_per_person_month": 17300.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 36.2,
+     "safety_setup_cost": 38.8,
+     "warehouse_equipment_cost": 0.0,
+     "demobilization_cost": 36.2
+    },
+    "expected": 47.0,
+    "tolerance": 4.7000000000000004e-08
+   },
+   {
+    "inputs": {
+     "num_personnel": 109.0,
+     "duration_months": 3.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.45,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 17.8,
+     "transport_rate_per_person_month": 17.8,
+     "safety_medical_rate_per_person_month": 590.0,
+     "it_rate_per_person_month": 280000.0,
+     "office_setup_cost": 12100.0,
+     "camp_setup_cost": 8830.0,
+     "safety_setup_cost": 2940.0,
+     "warehouse_equipment_cost": 10.3,
+     "demobilization_cost": 340.0
+    },
+    "expected": 493.0,
+    "tolerance": 4.93e-07
+   },
+   {
+    "inputs": {
+     "num_personnel": 56.0,
+     "duration_months": 3.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 313000.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 11.4,
+     "it_rate_per_person_month": 912000.0,
+     "office_setup_cost": 76.5,
+     "camp_setup_cost": 76.5,
+     "safety_setup_cost": 85000.0,
+     "warehouse_equipment_cost": 427.0,
+     "demobilization_cost": 4560.0
+    },
+    "expected": 13680.0,
+    "tolerance": 1.3680000000000001e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.25,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 25900.0,
+     "transport_rate_per_person_month": 6630.0,
+     "safety_medical_rate_per_person_month": 25.9,
+     "it_rate_per_person_month": 10.1,
+     "office_setup_cost": 81200.0,
+     "camp_setup_cost": 81200.0,
+     "safety_setup_cost": 672.0,
+     "warehouse_equipment_cost": 10800.0,
+     "demobilization_cost": 81200.0
+    },
+    "expected": 182700.0,
+    "tolerance": 0.00018270000000000002
+   },
+   {
+    "inputs": {
+     "num_personnel": 39.0,
+     "duration_months": 21.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.51,
+     "office_rate_per_person_month": 41.2,
+     "camp_rate_per_person_month": 2310.0,
+     "transport_rate_per_person_month": 52200.0,
+     "safety_medical_rate_per_person_month": 294.0,
+     "it_rate_per_person_month": 26.9,
+     "office_setup_cost": 816000.0,
+     "camp_setup_cost": 83.7,
+     "safety_setup_cost": 427.0,
+     "warehouse_equipment_cost": 12.0,
+     "demobilization_cost": 871000.0
+    },
+    "expected": 2186210.0,
+    "tolerance": 0.00218621
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "recurring_monthly",
+  "namespace": "enterprise",
+  "quantity": "recurring_monthly",
+  "unit": "currency",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "recurring_monthly"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 92500.0,
+     "duration_months": 240.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 182.0,
+     "camp_rate_per_person_month": 667000.0,
+     "transport_rate_per_person_month": 74.6,
+     "safety_medical_rate_per_person_month": 26400.0,
+     "it_rate_per_person_month": 2790.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 2590.0,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 492.0,
+     "demobilization_cost": 767.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 16.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.76,
+     "office_rate_per_person_month": 112.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 112.0,
+     "safety_medical_rate_per_person_month": 16500.0,
+     "it_rate_per_person_month": 380000.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 454.0,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 6650.0,
+     "demobilization_cost": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 83.0,
+     "duration_months": 68.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.19,
+     "office_rate_per_person_month": 183000.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 13.8,
+     "safety_medical_rate_per_person_month": 13.8,
+     "it_rate_per_person_month": 130.0,
+     "office_setup_cost": 47800.0,
+     "camp_setup_cost": 29.0,
+     "safety_setup_cost": 178000.0,
+     "warehouse_equipment_cost": 321000.0,
+     "demobilization_cost": 214000.0
+    },
+    "expected": 2508.0,
+    "tolerance": 2.508e-06
+   },
+   {
+    "inputs": {
+     "num_personnel": 230.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.45,
+     "office_rate_per_person_month": 77.9,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 361.0,
+     "safety_medical_rate_per_person_month": 4540.0,
+     "it_rate_per_person_month": 28400.0,
+     "office_setup_cost": 48300.0,
+     "camp_setup_cost": 110.0,
+     "safety_setup_cost": 35.1,
+     "warehouse_equipment_cost": 4470.0,
+     "demobilization_cost": 514000.0
+    },
+    "expected": 25980.0,
+    "tolerance": 2.5980000000000002e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 2.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.23,
+     "office_rate_per_person_month": 24000.0,
+     "camp_rate_per_person_month": 37500.0,
+     "transport_rate_per_person_month": 3240.0,
+     "safety_medical_rate_per_person_month": 82.5,
+     "it_rate_per_person_month": 812.0,
+     "office_setup_cost": 21.8,
+     "camp_setup_cost": 209000.0,
+     "safety_setup_cost": 131.0,
+     "warehouse_equipment_cost": 1610.0,
+     "demobilization_cost": 1030.0
+    },
+    "expected": 159463.0,
+    "tolerance": 0.00015946300000000001
+   },
+   {
+    "inputs": {
+     "num_personnel": 419.0,
+     "duration_months": 21.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.44,
+     "office_rate_per_person_month": 1430.0,
+     "camp_rate_per_person_month": 92.3,
+     "transport_rate_per_person_month": 322.0,
+     "safety_medical_rate_per_person_month": 1430.0,
+     "it_rate_per_person_month": 27800.0,
+     "office_setup_cost": 746000.0,
+     "camp_setup_cost": 746000.0,
+     "safety_setup_cost": 12800.0,
+     "warehouse_equipment_cost": 3590.0,
+     "demobilization_cost": 49.6
+    },
+    "expected": 862805.0,
+    "tolerance": 0.000862805
+   },
+   {
+    "inputs": {
+     "num_personnel": 6.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.13,
+     "office_rate_per_person_month": 6320.0,
+     "camp_rate_per_person_month": 31.4,
+     "transport_rate_per_person_month": 13.2,
+     "safety_medical_rate_per_person_month": 549000.0,
+     "it_rate_per_person_month": 1290.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 54600.0,
+     "safety_setup_cost": 26900.0,
+     "warehouse_equipment_cost": 9180.0,
+     "demobilization_cost": 52.8
+    },
+    "expected": 3722309.0,
+    "tolerance": 0.003722309
+   },
+   {
+    "inputs": {
+     "num_personnel": 2440.0,
+     "duration_months": 31.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.44,
+     "office_rate_per_person_month": 805.0,
+     "camp_rate_per_person_month": 817.0,
+     "transport_rate_per_person_month": 1250.0,
+     "safety_medical_rate_per_person_month": 62300.0,
+     "it_rate_per_person_month": 876000.0,
+     "office_setup_cost": 106000.0,
+     "camp_setup_cost": 1040.0,
+     "safety_setup_cost": 104000.0,
+     "warehouse_equipment_cost": 844.0,
+     "demobilization_cost": 553000.0
+    },
+    "expected": 12234648.0,
+    "tolerance": 0.012234648
+   },
+   {
+    "inputs": {
+     "num_personnel": 3290.0,
+     "duration_months": 240.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.04,
+     "office_rate_per_person_month": 776000.0,
+     "camp_rate_per_person_month": 14000.0,
+     "transport_rate_per_person_month": 647.0,
+     "safety_medical_rate_per_person_month": 563.0,
+     "it_rate_per_person_month": 563.0,
+     "office_setup_cost": 355.0,
+     "camp_setup_cost": 3170.0,
+     "safety_setup_cost": 355.0,
+     "warehouse_equipment_cost": 33.9,
+     "demobilization_cost": 606.0
+    },
+    "expected": 47902400.0,
+    "tolerance": 0.047902400000000005
+   },
+   {
+    "inputs": {
+     "num_personnel": 78800.0,
+     "duration_months": 97.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 364000.0,
+     "camp_rate_per_person_month": 5910.0,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 42.8,
+     "it_rate_per_person_month": 0.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 101000.0,
+     "safety_setup_cost": 144.0,
+     "warehouse_equipment_cost": 91.9,
+     "demobilization_cost": 533000.0
+    },
+    "expected": 469080640.0,
+    "tolerance": 0.46908064000000005
+   },
+   {
+    "inputs": {
+     "num_personnel": 4290.0,
+     "duration_months": 72.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.32,
+     "office_rate_per_person_month": 12.0,
+     "camp_rate_per_person_month": 199000.0,
+     "transport_rate_per_person_month": 577.0,
+     "safety_medical_rate_per_person_month": 23300.0,
+     "it_rate_per_person_month": 70.8,
+     "office_setup_cost": 3360.0,
+     "camp_setup_cost": 554.0,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 3360.0,
+     "demobilization_cost": 22200.0
+    },
+    "expected": 2212507440.0,
+    "tolerance": 2.21250744
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 139.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 825000.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 12200.0,
+     "safety_medical_rate_per_person_month": 73.3,
+     "it_rate_per_person_month": 961000.0,
+     "office_setup_cost": 249000.0,
+     "camp_setup_cost": 1240.0,
+     "safety_setup_cost": 99700.0,
+     "warehouse_equipment_cost": 249000.0,
+     "demobilization_cost": 69200.0
+    },
+    "expected": 251160000000.0,
+    "tolerance": 251.16000000000003
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "total_recurring",
+  "namespace": "enterprise",
+  "quantity": "total_recurring",
+  "unit": "currency",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "total_recurring"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 92500.0,
+     "duration_months": 240.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 182.0,
+     "camp_rate_per_person_month": 667000.0,
+     "transport_rate_per_person_month": 74.6,
+     "safety_medical_rate_per_person_month": 26400.0,
+     "it_rate_per_person_month": 2790.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 2590.0,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 492.0,
+     "demobilization_cost": 767.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 16.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.76,
+     "office_rate_per_person_month": 112.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 112.0,
+     "safety_medical_rate_per_person_month": 16500.0,
+     "it_rate_per_person_month": 380000.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 454.0,
+     "safety_setup_cost": 0.0,
+     "warehouse_equipment_cost": 6650.0,
+     "demobilization_cost": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.48,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 77.2,
+     "transport_rate_per_person_month": 14400.0,
+     "safety_medical_rate_per_person_month": 3540.0,
+     "it_rate_per_person_month": 2170.0,
+     "office_setup_cost": 181000.0,
+     "camp_setup_cost": 181000.0,
+     "safety_setup_cost": 26.9,
+     "warehouse_equipment_cost": 160.0,
+     "demobilization_cost": 19.5
+    },
+    "expected": 21426.0,
+    "tolerance": 2.1426e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 3.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.75,
+     "office_rate_per_person_month": 12100.0,
+     "camp_rate_per_person_month": 400000.0,
+     "transport_rate_per_person_month": 2980.0,
+     "safety_medical_rate_per_person_month": 23500.0,
+     "it_rate_per_person_month": 501000.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 238000.0,
+     "warehouse_equipment_cost": 40.5,
+     "demobilization_cost": 21500.0
+    },
+    "expected": 202545.0,
+    "tolerance": 0.00020254500000000002
+   },
+   {
+    "inputs": {
+     "num_personnel": 4110.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.25,
+     "office_rate_per_person_month": 24.4,
+     "camp_rate_per_person_month": 657.0,
+     "transport_rate_per_person_month": 34.5,
+     "safety_medical_rate_per_person_month": 407.0,
+     "it_rate_per_person_month": 1370.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 13.3,
+     "safety_setup_cost": 27.8,
+     "warehouse_equipment_cost": 10.4,
+     "demobilization_cost": 13.3
+    },
+    "expected": 2216318.0,
+    "tolerance": 0.002216318
+   },
+   {
+    "inputs": {
+     "num_personnel": 31.0,
+     "duration_months": 136.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.73,
+     "office_rate_per_person_month": 169.0,
+     "camp_rate_per_person_month": 81.8,
+     "transport_rate_per_person_month": 192.0,
+     "safety_medical_rate_per_person_month": 591.0,
+     "it_rate_per_person_month": 198000.0,
+     "office_setup_cost": 337000.0,
+     "camp_setup_cost": 10100.0,
+     "safety_setup_cost": 10300.0,
+     "warehouse_equipment_cost": 32.5,
+     "demobilization_cost": 302000.0
+    },
+    "expected": 7540206.0,
+    "tolerance": 0.007540206000000001
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.04,
+     "office_rate_per_person_month": 64.8,
+     "camp_rate_per_person_month": 912.0,
+     "transport_rate_per_person_month": 1230.0,
+     "safety_medical_rate_per_person_month": 371.0,
+     "it_rate_per_person_month": 123000.0,
+     "office_setup_cost": 23700.0,
+     "camp_setup_cost": 704.0,
+     "safety_setup_cost": 55400.0,
+     "warehouse_equipment_cost": 1760.0,
+     "demobilization_cost": 0.0
+    },
+    "expected": 38584000.0,
+    "tolerance": 0.038584
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 118.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.95,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 613000.0,
+     "transport_rate_per_person_month": 508.0,
+     "safety_medical_rate_per_person_month": 232.0,
+     "it_rate_per_person_month": 6980.0,
+     "office_setup_cost": 799.0,
+     "camp_setup_cost": 34400.0,
+     "safety_setup_cost": 29.2,
+     "warehouse_equipment_cost": 17800.0,
+     "demobilization_cost": 203000.0
+    },
+    "expected": 213385300.0,
+    "tolerance": 0.2133853
+   },
+   {
+    "inputs": {
+     "num_personnel": 57.0,
+     "duration_months": 151.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 71900.0,
+     "camp_rate_per_person_month": 12300.0,
+     "transport_rate_per_person_month": 49.1,
+     "safety_medical_rate_per_person_month": 54800.0,
+     "it_rate_per_person_month": 90.5,
+     "office_setup_cost": 33200.0,
+     "camp_setup_cost": 33200.0,
+     "safety_setup_cost": 761.0,
+     "warehouse_equipment_cost": 17.9,
+     "demobilization_cost": 4260.0
+    },
+    "expected": 618843300.0,
+    "tolerance": 0.6188433
+   },
+   {
+    "inputs": {
+     "num_personnel": 34500.0,
+     "duration_months": 1.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.47,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 1230.0,
+     "transport_rate_per_person_month": 46100.0,
+     "safety_medical_rate_per_person_month": 22.1,
+     "it_rate_per_person_month": 6860.0,
+     "office_setup_cost": 1630.0,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 619000.0,
+     "warehouse_equipment_cost": 133.0,
+     "demobilization_cost": 283000.0
+    },
+    "expected": 4035109202.0,
+    "tolerance": 4.035109202
+   },
+   {
+    "inputs": {
+     "num_personnel": 78700.0,
+     "duration_months": 2.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.73,
+     "office_rate_per_person_month": 58100.0,
+     "camp_rate_per_person_month": 21.0,
+     "transport_rate_per_person_month": 58100.0,
+     "safety_medical_rate_per_person_month": 62100.0,
+     "it_rate_per_person_month": 153000.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 92.6,
+     "safety_setup_cost": 7950.0,
+     "warehouse_equipment_cost": 497.0,
+     "demobilization_cost": 2640.0
+    },
+    "expected": 48551446600.0,
+    "tolerance": 48.551446600000006
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 139.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 825000.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 12200.0,
+     "safety_medical_rate_per_person_month": 73.3,
+     "it_rate_per_person_month": 961000.0,
+     "office_setup_cost": 249000.0,
+     "camp_setup_cost": 1240.0,
+     "safety_setup_cost": 99700.0,
+     "warehouse_equipment_cost": 249000.0,
+     "demobilization_cost": 69200.0
+    },
+    "expected": 34911240000000.0,
+    "tolerance": 34911.240000000005
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "total_fixed",
+  "namespace": "enterprise",
+  "quantity": "total_fixed",
+  "unit": "currency",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "total_fixed"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 626.0,
+     "duration_months": 128.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.42,
+     "office_rate_per_person_month": 192000.0,
+     "camp_rate_per_person_month": 62600.0,
+     "transport_rate_per_person_month": 2650.0,
+     "safety_medical_rate_per_person_month": 139000.0,
+     "it_rate_per_person_month": 11400.0,
+     "office_setup_cost": 35.7,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 317.0,
+     "warehouse_equipment_cost": 271.0,
+     "demobilization_cost": 256.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 6850.0,
+     "duration_months": 46.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 144000.0,
+     "camp_rate_per_person_month": 1600.0,
+     "transport_rate_per_person_month": 11.7,
+     "safety_medical_rate_per_person_month": 110000.0,
+     "it_rate_per_person_month": 4010.0,
+     "office_setup_cost": 891.0,
+     "camp_setup_cost": 891.0,
+     "safety_setup_cost": 891.0,
+     "warehouse_equipment_cost": 32400.0,
+     "demobilization_cost": 5120.0
+    },
+    "expected": 891.0,
+    "tolerance": 8.91e-07
+   },
+   {
+    "inputs": {
+     "num_personnel": 18.0,
+     "duration_months": 26.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.01,
+     "office_rate_per_person_month": 211.0,
+     "camp_rate_per_person_month": 211.0,
+     "transport_rate_per_person_month": 19700.0,
+     "safety_medical_rate_per_person_month": 650000.0,
+     "it_rate_per_person_month": 87.1,
+     "office_setup_cost": 981.0,
+     "camp_setup_cost": 981.0,
+     "safety_setup_cost": 951.0,
+     "warehouse_equipment_cost": 4130.0,
+     "demobilization_cost": 27.3
+    },
+    "expected": 6180.0,
+    "tolerance": 6.18e-06
+   },
+   {
+    "inputs": {
+     "num_personnel": 72.0,
+     "duration_months": 29.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.14,
+     "office_rate_per_person_month": 58700.0,
+     "camp_rate_per_person_month": 2020.0,
+     "transport_rate_per_person_month": 309.0,
+     "safety_medical_rate_per_person_month": 79.9,
+     "it_rate_per_person_month": 87.7,
+     "office_setup_cost": 3580.0,
+     "camp_setup_cost": 3580.0,
+     "safety_setup_cost": 4500.0,
+     "warehouse_equipment_cost": 22400.0,
+     "demobilization_cost": 22400.0
+    },
+    "expected": 34747.0,
+    "tolerance": 3.4747000000000005e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 2.0,
+     "include_offices": 0.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.59,
+     "office_rate_per_person_month": 0.0,
+     "camp_rate_per_person_month": 17.9,
+     "transport_rate_per_person_month": 72200.0,
+     "safety_medical_rate_per_person_month": 16100.0,
+     "it_rate_per_person_month": 14.7,
+     "office_setup_cost": 24.6,
+     "camp_setup_cost": 685.0,
+     "safety_setup_cost": 55000.0,
+     "warehouse_equipment_cost": 0.0,
+     "demobilization_cost": 2490.0
+    },
+    "expected": 92545.0,
+    "tolerance": 9.2545e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 2.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.03,
+     "office_rate_per_person_month": 4500.0,
+     "camp_rate_per_person_month": 1050.0,
+     "transport_rate_per_person_month": 549.0,
+     "safety_medical_rate_per_person_month": 301.0,
+     "it_rate_per_person_month": 60.4,
+     "office_setup_cost": 1200.0,
+     "camp_setup_cost": 1200.0,
+     "safety_setup_cost": 397.0,
+     "warehouse_equipment_cost": 711.0,
+     "demobilization_cost": 104000.0
+    },
+    "expected": 218241.0,
+    "tolerance": 0.000218241
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 7.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.93,
+     "office_rate_per_person_month": 7120.0,
+     "camp_rate_per_person_month": 238000.0,
+     "transport_rate_per_person_month": 81.4,
+     "safety_medical_rate_per_person_month": 3330.0,
+     "it_rate_per_person_month": 1210.0,
+     "office_setup_cost": 1530.0,
+     "camp_setup_cost": 15800.0,
+     "safety_setup_cost": 26800.0,
+     "warehouse_equipment_cost": 24600.0,
+     "demobilization_cost": 154000.0
+    },
+    "expected": 412769.0,
+    "tolerance": 0.000412769
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 10.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.35,
+     "office_rate_per_person_month": 845.0,
+     "camp_rate_per_person_month": 845.0,
+     "transport_rate_per_person_month": 13200.0,
+     "safety_medical_rate_per_person_month": 0.0,
+     "it_rate_per_person_month": 20100.0,
+     "office_setup_cost": 567000.0,
+     "camp_setup_cost": 24.5,
+     "safety_setup_cost": 16.0,
+     "warehouse_equipment_cost": 52.5,
+     "demobilization_cost": 21800.0
+    },
+    "expected": 1066301.0,
+    "tolerance": 0.001066301
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 6.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.11,
+     "office_rate_per_person_month": 14800.0,
+     "camp_rate_per_person_month": 32900.0,
+     "transport_rate_per_person_month": 189.0,
+     "safety_medical_rate_per_person_month": 4670.0,
+     "it_rate_per_person_month": 290000.0,
+     "office_setup_cost": 529000.0,
+     "camp_setup_cost": 24.0,
+     "safety_setup_cost": 24.0,
+     "warehouse_equipment_cost": 14.8,
+     "demobilization_cost": 108.0
+    },
+    "expected": 3671659.0,
+    "tolerance": 0.0036716590000000003
+   },
+   {
+    "inputs": {
+     "num_personnel": 1.0,
+     "duration_months": 240.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.6,
+     "office_rate_per_person_month": 108000.0,
+     "camp_rate_per_person_month": 5920.0,
+     "transport_rate_per_person_month": 6190.0,
+     "safety_medical_rate_per_person_month": 5920.0,
+     "it_rate_per_person_month": 103000.0,
+     "office_setup_cost": 2260.0,
+     "camp_setup_cost": 73.7,
+     "safety_setup_cost": 160.0,
+     "warehouse_equipment_cost": 936.0,
+     "demobilization_cost": 633000.0
+    },
+    "expected": 40569914.0,
+    "tolerance": 0.040569914000000006
+   },
+   {
+    "inputs": {
+     "num_personnel": 3330.0,
+     "duration_months": 48.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.01,
+     "office_rate_per_person_month": 9540.0,
+     "camp_rate_per_person_month": 782.0,
+     "transport_rate_per_person_month": 0.0,
+     "safety_medical_rate_per_person_month": 713000.0,
+     "it_rate_per_person_month": 3920.0,
+     "office_setup_cost": 491.0,
+     "camp_setup_cost": 491.0,
+     "safety_setup_cost": 1030.0,
+     "warehouse_equipment_cost": 326000.0,
+     "demobilization_cost": 13900.0
+    },
+    "expected": 1259442324.0,
+    "tolerance": 1.2594423240000001
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 154.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.11,
+     "office_rate_per_person_month": 11600.0,
+     "camp_rate_per_person_month": 17600.0,
+     "transport_rate_per_person_month": 117000.0,
+     "safety_medical_rate_per_person_month": 140.0,
+     "it_rate_per_person_month": 79900.0,
+     "office_setup_cost": 225.0,
+     "camp_setup_cost": 41100.0,
+     "safety_setup_cost": 10.9,
+     "warehouse_equipment_cost": 9480.0,
+     "demobilization_cost": 10.9
+    },
+    "expected": 1365810600012.0,
+    "tolerance": 1365.8106000120001
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "grand_total",
+  "namespace": "enterprise",
+  "quantity": "grand_total",
+  "unit": "currency",
+  "inputs": [
+   {
+    "name": "num_personnel",
+    "unit": "count",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "duration_months",
+    "unit": "month",
+    "min": 1,
+    "max": 240
+   },
+   {
+    "name": "include_offices",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_camp",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_transport",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_safety_medical",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_it",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_warehouse_equipment",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "include_demobilization",
+    "unit": "1 yes, 0 no",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "name": "remote_area_factor",
+    "unit": "factor",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "name": "office_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "camp_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "transport_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "safety_medical_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "it_rate_per_person_month",
+    "unit": "currency/month",
+    "min": 0,
+    "max": 10000000.0
+   },
+   {
+    "name": "office_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "camp_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "safety_setup_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "warehouse_equipment_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   },
+   {
+    "name": "demobilization_cost",
+    "unit": "currency",
+    "min": 0,
+    "max": 10000000000.0
+   }
+  ],
+  "calculator": {
+   "file": "calculators/mobilization_cost_estimate.py",
+   "function": "calculate",
+   "result": "grand_total"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "num_personnel": 178.0,
+     "duration_months": 240.0,
+     "include_offices": 0.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 2.16,
+     "office_rate_per_person_month": 185.0,
+     "camp_rate_per_person_month": 129000.0,
+     "transport_rate_per_person_month": 52000.0,
+     "safety_medical_rate_per_person_month": 862000.0,
+     "it_rate_per_person_month": 52000.0,
+     "office_setup_cost": 28100.0,
+     "camp_setup_cost": 28100.0,
+     "safety_setup_cost": 12.7,
+     "warehouse_equipment_cost": 24100.0,
+     "demobilization_cost": 4850.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "num_personnel": 6.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.56,
+     "office_rate_per_person_month": 510.0,
+     "camp_rate_per_person_month": 5420.0,
+     "transport_rate_per_person_month": 207.0,
+     "safety_medical_rate_per_person_month": 5420.0,
+     "it_rate_per_person_month": 5710.0,
+     "office_setup_cost": 30.1,
+     "camp_setup_cost": 324.0,
+     "safety_setup_cost": 22.2,
+     "warehouse_equipment_cost": 79.7,
+     "demobilization_cost": 79.7
+    },
+    "expected": 57995.0,
+    "tolerance": 5.7995e-05
+   },
+   {
+    "inputs": {
+     "num_personnel": 2.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.23,
+     "office_rate_per_person_month": 24000.0,
+     "camp_rate_per_person_month": 37500.0,
+     "transport_rate_per_person_month": 3240.0,
+     "safety_medical_rate_per_person_month": 82.5,
+     "it_rate_per_person_month": 812.0,
+     "office_setup_cost": 21.8,
+     "camp_setup_cost": 209000.0,
+     "safety_setup_cost": 131.0,
+     "warehouse_equipment_cost": 1610.0,
+     "demobilization_cost": 1030.0
+    },
+    "expected": 420699.0,
+    "tolerance": 0.000420699
+   },
+   {
+    "inputs": {
+     "num_personnel": 3.0,
+     "duration_months": 2.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.43,
+     "office_rate_per_person_month": 563.0,
+     "camp_rate_per_person_month": 43600.0,
+     "transport_rate_per_person_month": 41.2,
+     "safety_medical_rate_per_person_month": 138000.0,
+     "it_rate_per_person_month": 8230.0,
+     "office_setup_cost": 9240.0,
+     "camp_setup_cost": 9240.0,
+     "safety_setup_cost": 9240.0,
+     "warehouse_equipment_cost": 6770.0,
+     "demobilization_cost": 12.8
+    },
+    "expected": 1612298.0,
+    "tolerance": 0.001612298
+   },
+   {
+    "inputs": {
+     "num_personnel": 916.0,
+     "duration_months": 195.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.65,
+     "office_rate_per_person_month": 16.8,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 168.0,
+     "safety_medical_rate_per_person_month": 56700.0,
+     "it_rate_per_person_month": 3950.0,
+     "office_setup_cost": 223.0,
+     "camp_setup_cost": 83900.0,
+     "safety_setup_cost": 137000.0,
+     "warehouse_equipment_cost": 97.7,
+     "demobilization_cost": 169000.0
+    },
+    "expected": 5230726.0,
+    "tolerance": 0.005230726000000001
+   },
+   {
+    "inputs": {
+     "num_personnel": 419.0,
+     "duration_months": 21.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 0.0,
+     "remote_area_factor": 1.44,
+     "office_rate_per_person_month": 1430.0,
+     "camp_rate_per_person_month": 92.3,
+     "transport_rate_per_person_month": 322.0,
+     "safety_medical_rate_per_person_month": 1430.0,
+     "it_rate_per_person_month": 27800.0,
+     "office_setup_cost": 746000.0,
+     "camp_setup_cost": 746000.0,
+     "safety_setup_cost": 12800.0,
+     "warehouse_equipment_cost": 3590.0,
+     "demobilization_cost": 49.6
+    },
+    "expected": 19198310.0,
+    "tolerance": 0.01919831
+   },
+   {
+    "inputs": {
+     "num_personnel": 2.0,
+     "duration_months": 180.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.0,
+     "office_rate_per_person_month": 41500.0,
+     "camp_rate_per_person_month": 412000.0,
+     "transport_rate_per_person_month": 3330.0,
+     "safety_medical_rate_per_person_month": 0.0,
+     "it_rate_per_person_month": 189000.0,
+     "office_setup_cost": 120000.0,
+     "camp_setup_cost": 1420.0,
+     "safety_setup_cost": 602000.0,
+     "warehouse_equipment_cost": 267000.0,
+     "demobilization_cost": 0.0
+    },
+    "expected": 85167800.0,
+    "tolerance": 0.0851678
+   },
+   {
+    "inputs": {
+     "num_personnel": 418.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.16,
+     "office_rate_per_person_month": 1230.0,
+     "camp_rate_per_person_month": 563000.0,
+     "transport_rate_per_person_month": 182000.0,
+     "safety_medical_rate_per_person_month": 22.2,
+     "it_rate_per_person_month": 804000.0,
+     "office_setup_cost": 0.0,
+     "camp_setup_cost": 0.0,
+     "safety_setup_cost": 353000.0,
+     "warehouse_equipment_cost": 14000.0,
+     "demobilization_cost": 69.6
+    },
+    "expected": 479108407.0,
+    "tolerance": 0.479108407
+   },
+   {
+    "inputs": {
+     "num_personnel": 51800.0,
+     "duration_months": 1.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 2.28,
+     "office_rate_per_person_month": 11700.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 56.0,
+     "safety_medical_rate_per_person_month": 5780.0,
+     "it_rate_per_person_month": 30.6,
+     "office_setup_cost": 27400.0,
+     "camp_setup_cost": 13.8,
+     "safety_setup_cost": 518000.0,
+     "warehouse_equipment_cost": 27400.0,
+     "demobilization_cost": 751000.0
+    },
+    "expected": 1393819390.0,
+    "tolerance": 1.39381939
+   },
+   {
+    "inputs": {
+     "num_personnel": 701.0,
+     "duration_months": 14.0,
+     "include_offices": 1.0,
+     "include_camp": 1.0,
+     "include_transport": 0.0,
+     "include_safety_medical": 1.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 205000.0,
+     "camp_rate_per_person_month": 1140.0,
+     "transport_rate_per_person_month": 69.8,
+     "safety_medical_rate_per_person_month": 116000.0,
+     "it_rate_per_person_month": 1140.0,
+     "office_setup_cost": 10.1,
+     "camp_setup_cost": 522.0,
+     "safety_setup_cost": 13.8,
+     "warehouse_equipment_cost": 424.0,
+     "demobilization_cost": 522.0
+    },
+    "expected": 9518014236.0,
+    "tolerance": 9.518014236
+   },
+   {
+    "inputs": {
+     "num_personnel": 3240.0,
+     "duration_months": 14.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 1.0,
+     "include_warehouse_equipment": 1.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 1.46,
+     "office_rate_per_person_month": 883000.0,
+     "camp_rate_per_person_month": 10.5,
+     "transport_rate_per_person_month": 883000.0,
+     "safety_medical_rate_per_person_month": 10.5,
+     "it_rate_per_person_month": 274.0,
+     "office_setup_cost": 238000.0,
+     "camp_setup_cost": 853.0,
+     "safety_setup_cost": 361.0,
+     "warehouse_equipment_cost": 594.0,
+     "demobilization_cost": 20.2
+    },
+    "expected": 116972903791.0,
+    "tolerance": 116.97290379100001
+   },
+   {
+    "inputs": {
+     "num_personnel": 100000.0,
+     "duration_months": 139.0,
+     "include_offices": 1.0,
+     "include_camp": 0.0,
+     "include_transport": 1.0,
+     "include_safety_medical": 0.0,
+     "include_it": 0.0,
+     "include_warehouse_equipment": 0.0,
+     "include_demobilization": 1.0,
+     "remote_area_factor": 3.0,
+     "office_rate_per_person_month": 825000.0,
+     "camp_rate_per_person_month": 0.0,
+     "transport_rate_per_person_month": 12200.0,
+     "safety_medical_rate_per_person_month": 73.3,
+     "it_rate_per_person_month": 961000.0,
+     "office_setup_cost": 249000.0,
+     "camp_setup_cost": 1240.0,
+     "safety_setup_cost": 99700.0,
+     "warehouse_equipment_cost": 249000.0,
+     "demobilization_cost": 69200.0
+    },
+    "expected": 34911240954600.0,
+    "tolerance": 34911.240954600005
+   }
+  ],
+  "source": "the-shovel mobilization_cost_estimate @6ffec2d8"
+ },
+ {
+  "name": "factor_of_safety",
+  "namespace": "enterprise",
+  "quantity": "factor_of_safety",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "friction_angle_deg",
+    "unit": "deg",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "name": "slope_angle_deg",
+    "unit": "deg",
+    "min": 0,
+    "max": 90
+   },
+   {
+    "name": "cohesion_kpa",
+    "unit": "kPa",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "name": "unit_weight_kn_m3",
+    "unit": "kN/m3",
+    "min": 5,
+    "max": 30
+   },
+   {
+    "name": "depth_m",
+    "unit": "m",
+    "min": 0,
+    "max": 500
+   }
+  ],
+  "calculator": {
+   "file": "calculators/slope_fos_simple.py",
+   "function": "calculate",
+   "result": "factor_of_safety"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0,
+     "slope_angle_deg": 3.44,
+     "cohesion_kpa": 0.0105,
+     "unit_weight_kn_m3": 15.1,
+     "depth_m": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0166,
+     "slope_angle_deg": 7.54,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 6.53,
+     "depth_m": 0.0337
+    },
+    "expected": 0.002,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0,
+     "slope_angle_deg": 9.38,
+     "cohesion_kpa": 0.124,
+     "unit_weight_kn_m3": 26.7,
+     "depth_m": 0.236
+    },
+    "expected": 0.122,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0311,
+     "slope_angle_deg": 0.0311,
+     "cohesion_kpa": 175.0,
+     "unit_weight_kn_m3": 5.0,
+     "depth_m": 0.0
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0071,
+     "slope_angle_deg": 0.00196,
+     "cohesion_kpa": 679.0,
+     "unit_weight_kn_m3": 22.3,
+     "depth_m": 0.0
+    },
+    "expected": 3.622,
+    "tolerance": 3.622e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 13.9,
+     "slope_angle_deg": 9.15,
+     "cohesion_kpa": 0.116,
+     "unit_weight_kn_m3": 8.48,
+     "depth_m": 0.00711
+    },
+    "expected": 13.791,
+    "tolerance": 1.3791000000000001e-08
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 5.63,
+     "slope_angle_deg": 9.41,
+     "cohesion_kpa": 390.0,
+     "unit_weight_kn_m3": 24.2,
+     "depth_m": 2.44
+    },
+    "expected": 41.543,
+    "tolerance": 4.1543000000000003e-08
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 3.81,
+     "slope_angle_deg": 0.0266,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 19.5,
+     "depth_m": 500.0
+    },
+    "expected": 143.445,
+    "tolerance": 1.43445e-07
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 42.3,
+     "slope_angle_deg": 0.0848,
+     "cohesion_kpa": 260.0,
+     "unit_weight_kn_m3": 6.06,
+     "depth_m": 194.0
+    },
+    "expected": 764.227,
+    "tolerance": 7.64227e-07
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.00525,
+     "slope_angle_deg": 0.0195,
+     "cohesion_kpa": 1000.0,
+     "unit_weight_kn_m3": 5.01,
+     "depth_m": 196.0
+    },
+    "expected": 2992.494,
+    "tolerance": 2.9924940000000004e-06
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 60.0,
+     "slope_angle_deg": 0.00299,
+     "cohesion_kpa": 319.0,
+     "unit_weight_kn_m3": 29.7,
+     "depth_m": 0.0
+    },
+    "expected": 33190.368,
+    "tolerance": 3.3190368000000006e-05
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0397,
+     "slope_angle_deg": 90.0,
+     "cohesion_kpa": 8.63,
+     "unit_weight_kn_m3": 16.6,
+     "depth_m": 83.2
+    },
+    "expected": 102046596688250.14,
+    "tolerance": 102046.59668825015
+   }
+  ],
+  "source": "the-shovel slope_fos_simple @6ffec2d8"
+ },
+ {
+  "name": "frictional_term",
+  "namespace": "enterprise",
+  "quantity": "frictional_term",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "friction_angle_deg",
+    "unit": "deg",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "name": "slope_angle_deg",
+    "unit": "deg",
+    "min": 0,
+    "max": 90
+   },
+   {
+    "name": "cohesion_kpa",
+    "unit": "kPa",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "name": "unit_weight_kn_m3",
+    "unit": "kN/m3",
+    "min": 5,
+    "max": 30
+   },
+   {
+    "name": "depth_m",
+    "unit": "m",
+    "min": 0,
+    "max": 500
+   }
+  ],
+  "calculator": {
+   "file": "calculators/slope_fos_simple.py",
+   "function": "calculate",
+   "result": "frictional_term"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0132,
+     "slope_angle_deg": 90.0,
+     "cohesion_kpa": 233.0,
+     "unit_weight_kn_m3": 30.0,
+     "depth_m": 0.731
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0,
+     "slope_angle_deg": 90.0,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 14.1,
+     "depth_m": 24.5
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 4.42,
+     "slope_angle_deg": 90.0,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 11.0,
+     "depth_m": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0166,
+     "slope_angle_deg": 7.54,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 6.53,
+     "depth_m": 0.0337
+    },
+    "expected": 0.002,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.023,
+     "slope_angle_deg": 0.495,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 17.1,
+     "depth_m": 128.0
+    },
+    "expected": 0.046,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 10.3,
+     "slope_angle_deg": 35.9,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 6.77,
+     "depth_m": 0.0125
+    },
+    "expected": 0.251,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0647,
+     "slope_angle_deg": 0.0647,
+     "cohesion_kpa": 619.0,
+     "unit_weight_kn_m3": 10.4,
+     "depth_m": 1.06
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 13.9,
+     "slope_angle_deg": 9.15,
+     "cohesion_kpa": 0.116,
+     "unit_weight_kn_m3": 8.48,
+     "depth_m": 0.00711
+    },
+    "expected": 1.536,
+    "tolerance": 1.536e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.456,
+     "slope_angle_deg": 0.0681,
+     "cohesion_kpa": 30.2,
+     "unit_weight_kn_m3": 30.0,
+     "depth_m": 0.696
+    },
+    "expected": 6.696,
+    "tolerance": 6.696e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.319,
+     "slope_angle_deg": 0.0121,
+     "cohesion_kpa": 2.82,
+     "unit_weight_kn_m3": 5.0,
+     "depth_m": 500.0
+    },
+    "expected": 26.364,
+    "tolerance": 2.6364000000000004e-08
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 14.6,
+     "slope_angle_deg": 0.0571,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 5.0,
+     "depth_m": 0.0333
+    },
+    "expected": 261.374,
+    "tolerance": 2.61374e-07
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 60.0,
+     "slope_angle_deg": 0.00104,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 8.67,
+     "depth_m": 3.17
+    },
+    "expected": 95422.309,
+    "tolerance": 9.5422309e-05
+   }
+  ],
+  "source": "the-shovel slope_fos_simple @6ffec2d8"
+ },
+ {
+  "name": "cohesive_term",
+  "namespace": "enterprise",
+  "quantity": "cohesive_term",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "friction_angle_deg",
+    "unit": "deg",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "name": "slope_angle_deg",
+    "unit": "deg",
+    "min": 0,
+    "max": 90
+   },
+   {
+    "name": "cohesion_kpa",
+    "unit": "kPa",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "name": "unit_weight_kn_m3",
+    "unit": "kN/m3",
+    "min": 5,
+    "max": 30
+   },
+   {
+    "name": "depth_m",
+    "unit": "m",
+    "min": 0,
+    "max": 500
+   }
+  ],
+  "calculator": {
+   "file": "calculators/slope_fos_simple.py",
+   "function": "calculate",
+   "result": "cohesive_term"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "friction_angle_deg": 0.107,
+     "slope_angle_deg": 68.6,
+     "cohesion_kpa": 0.0303,
+     "unit_weight_kn_m3": 8.17,
+     "depth_m": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0,
+     "slope_angle_deg": 0.337,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 8.46,
+     "depth_m": 1.43
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0413,
+     "slope_angle_deg": 0.17,
+     "cohesion_kpa": 0.0,
+     "unit_weight_kn_m3": 5.03,
+     "depth_m": 105.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0071,
+     "slope_angle_deg": 0.00196,
+     "cohesion_kpa": 679.0,
+     "unit_weight_kn_m3": 22.3,
+     "depth_m": 0.0
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.00645,
+     "slope_angle_deg": 3.26,
+     "cohesion_kpa": 0.88,
+     "unit_weight_kn_m3": 18.3,
+     "depth_m": 20.5
+    },
+    "expected": 0.041,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 3.49,
+     "slope_angle_deg": 78.4,
+     "cohesion_kpa": 1000.0,
+     "unit_weight_kn_m3": 22.6,
+     "depth_m": 172.0
+    },
+    "expected": 1.306,
+    "tolerance": 1.306e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0088,
+     "slope_angle_deg": 0.0119,
+     "cohesion_kpa": 0.0233,
+     "unit_weight_kn_m3": 21.2,
+     "depth_m": 0.758
+    },
+    "expected": 6.981,
+    "tolerance": 6.981000000000001e-09
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.232,
+     "slope_angle_deg": 0.0626,
+     "cohesion_kpa": 0.0322,
+     "unit_weight_kn_m3": 14.0,
+     "depth_m": 0.0428
+    },
+    "expected": 49.185,
+    "tolerance": 4.9185000000000007e-08
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0,
+     "slope_angle_deg": 0.0661,
+     "cohesion_kpa": 1.26,
+     "unit_weight_kn_m3": 5.0,
+     "depth_m": 1.17
+    },
+    "expected": 186.697,
+    "tolerance": 1.8669700000000002e-07
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.655,
+     "slope_angle_deg": 0.00142,
+     "cohesion_kpa": 0.0275,
+     "unit_weight_kn_m3": 15.8,
+     "depth_m": 0.038
+    },
+    "expected": 1848.104,
+    "tolerance": 1.8481040000000003e-06
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0276,
+     "slope_angle_deg": 0.00778,
+     "cohesion_kpa": 20.7,
+     "unit_weight_kn_m3": 7.18,
+     "depth_m": 0.933
+    },
+    "expected": 22756.596,
+    "tolerance": 2.2756596000000004e-05
+   },
+   {
+    "inputs": {
+     "friction_angle_deg": 0.0397,
+     "slope_angle_deg": 90.0,
+     "cohesion_kpa": 8.63,
+     "unit_weight_kn_m3": 16.6,
+     "depth_m": 83.2
+    },
+    "expected": 102046596688250.14,
+    "tolerance": 102046.59668825015
+   }
+  ],
+  "source": "the-shovel slope_fos_simple @6ffec2d8"
+ },
+ {
+  "name": "total_supervisors",
+  "namespace": "enterprise",
+  "quantity": "total_supervisors",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "concrete_m3",
+    "unit": "m3",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "structural_steel_t",
+    "unit": "t",
+    "min": 0,
+    "max": 1000000.0
+   },
+   {
+    "name": "piping_dia_inch",
+    "unit": "in",
+    "min": 0,
+    "max": 1000000000.0
+   },
+   {
+    "name": "electrical_cable_km",
+    "unit": "km",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "name": "area_m2",
+    "unit": "m2",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "concrete_m3_per_supervisor",
+    "unit": "m3",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "steel_t_per_supervisor",
+    "unit": "t",
+    "min": 1,
+    "max": 1000000.0
+   },
+   {
+    "name": "dia_inch_per_supervisor",
+    "unit": "in",
+    "min": 1,
+    "max": 1000000000.0
+   },
+   {
+    "name": "cable_km_per_supervisor",
+    "unit": "km",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "area_m2_per_supervisor",
+    "unit": "m2",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "supervisors_per_hse_officer",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   },
+   {
+    "name": "staff_per_document_controller",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   }
+  ],
+  "calculator": {
+   "file": "calculators/supervision_ratio.py",
+   "function": "calculate",
+   "result": "total_supervisors"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "concrete_m3": 1030.0,
+     "structural_steel_t": 82000.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 0.0,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 11800.0,
+     "steel_t_per_supervisor": 1000000.0,
+     "dia_inch_per_supervisor": 102.0,
+     "cable_km_per_supervisor": 5.58,
+     "area_m2_per_supervisor": 30.3,
+     "supervisors_per_hse_officer": 34.2,
+     "staff_per_document_controller": 1.0
+    },
+    "expected": 2.0,
+    "tolerance": 2e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 323.0,
+     "structural_steel_t": 34200.0,
+     "piping_dia_inch": 207.0,
+     "electrical_cable_km": 1.46,
+     "area_m2": 23.4,
+     "concrete_m3_per_supervisor": 82200.0,
+     "steel_t_per_supervisor": 435000.0,
+     "dia_inch_per_supervisor": 240000.0,
+     "cable_km_per_supervisor": 100000.0,
+     "area_m2_per_supervisor": 11000.0,
+     "supervisors_per_hse_officer": 2.5,
+     "staff_per_document_controller": 3.75
+    },
+    "expected": 5.0,
+    "tolerance": 5e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 0.0,
+     "structural_steel_t": 2280.0,
+     "piping_dia_inch": 56.8,
+     "electrical_cable_km": 10.4,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 6040.0,
+     "steel_t_per_supervisor": 12700.0,
+     "dia_inch_per_supervisor": 56.8,
+     "cable_km_per_supervisor": 1.0,
+     "area_m2_per_supervisor": 1200.0,
+     "supervisors_per_hse_officer": 6.43,
+     "staff_per_document_controller": 1000.0
+    },
+    "expected": 13.0,
+    "tolerance": 1.3e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 39200.0,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 486.0,
+     "electrical_cable_km": 0.0,
+     "area_m2": 7290.0,
+     "concrete_m3_per_supervisor": 1050.0,
+     "steel_t_per_supervisor": 24500.0,
+     "dia_inch_per_supervisor": 106000.0,
+     "cable_km_per_supervisor": 106.0,
+     "area_m2_per_supervisor": 516000.0,
+     "supervisors_per_hse_officer": 157.0,
+     "staff_per_document_controller": 201.0
+    },
+    "expected": 40.0,
+    "tolerance": 4e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 1760.0,
+     "structural_steel_t": 59.1,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 195.0,
+     "area_m2": 1630.0,
+     "concrete_m3_per_supervisor": 17.3,
+     "steel_t_per_supervisor": 142000.0,
+     "dia_inch_per_supervisor": 431000.0,
+     "cable_km_per_supervisor": 195.0,
+     "area_m2_per_supervisor": 518000.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 16.3
+    },
+    "expected": 105.0,
+    "tolerance": 1.05e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 1290.0,
+     "structural_steel_t": 223.0,
+     "piping_dia_inch": 24100.0,
+     "electrical_cable_km": 3320.0,
+     "area_m2": 322000.0,
+     "concrete_m3_per_supervisor": 6800.0,
+     "steel_t_per_supervisor": 10.2,
+     "dia_inch_per_supervisor": 107.0,
+     "cable_km_per_supervisor": 364.0,
+     "area_m2_per_supervisor": 924000.0,
+     "supervisors_per_hse_officer": 1.2,
+     "staff_per_document_controller": 279.0
+    },
+    "expected": 260.0,
+    "tolerance": 2.6e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 33.6,
+     "structural_steel_t": 1430.0,
+     "piping_dia_inch": 14300.0,
+     "electrical_cable_km": 293.0,
+     "area_m2": 107.0,
+     "concrete_m3_per_supervisor": 91.7,
+     "steel_t_per_supervisor": 32.3,
+     "dia_inch_per_supervisor": 25.0,
+     "cable_km_per_supervisor": 10.2,
+     "area_m2_per_supervisor": 322000.0,
+     "supervisors_per_hse_officer": 2.84,
+     "staff_per_document_controller": 24.0
+    },
+    "expected": 648.0,
+    "tolerance": 6.480000000000001e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 48400.0,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 1460.0,
+     "electrical_cable_km": 85.0,
+     "area_m2": 1440.0,
+     "concrete_m3_per_supervisor": 447000.0,
+     "steel_t_per_supervisor": 285000.0,
+     "dia_inch_per_supervisor": 254.0,
+     "cable_km_per_supervisor": 44.0,
+     "area_m2_per_supervisor": 1.0,
+     "supervisors_per_hse_officer": 38.2,
+     "staff_per_document_controller": 53.8
+    },
+    "expected": 1449.0,
+    "tolerance": 1.449e-06
+   },
+   {
+    "inputs": {
+     "concrete_m3": 903000.0,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 3750.0,
+     "electrical_cable_km": 3970.0,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 258.0,
+     "steel_t_per_supervisor": 2030.0,
+     "dia_inch_per_supervisor": 15500.0,
+     "cable_km_per_supervisor": 19500.0,
+     "area_m2_per_supervisor": 147.0,
+     "supervisors_per_hse_officer": 2.64,
+     "staff_per_document_controller": 217.0
+    },
+    "expected": 3502.0,
+    "tolerance": 3.502e-06
+   },
+   {
+    "inputs": {
+     "concrete_m3": 11700.0,
+     "structural_steel_t": 11800.0,
+     "piping_dia_inch": 4480.0,
+     "electrical_cable_km": 50.5,
+     "area_m2": 8080.0,
+     "concrete_m3_per_supervisor": 86300.0,
+     "steel_t_per_supervisor": 1.0,
+     "dia_inch_per_supervisor": 216000.0,
+     "cable_km_per_supervisor": 1.56,
+     "area_m2_per_supervisor": 2310.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 154.0
+    },
+    "expected": 11839.0,
+    "tolerance": 1.1839000000000001e-05
+   },
+   {
+    "inputs": {
+     "concrete_m3": 892000.0,
+     "structural_steel_t": 13800.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 106.0,
+     "area_m2": 46200.0,
+     "concrete_m3_per_supervisor": 493.0,
+     "steel_t_per_supervisor": 13800.0,
+     "dia_inch_per_supervisor": 42500.0,
+     "cable_km_per_supervisor": 1760.0,
+     "area_m2_per_supervisor": 1.0,
+     "supervisors_per_hse_officer": 3.47,
+     "staff_per_document_controller": 672.0
+    },
+    "expected": 48012.0,
+    "tolerance": 4.8012e-05
+   },
+   {
+    "inputs": {
+     "concrete_m3": 620.0,
+     "structural_steel_t": 1000000.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 32.7,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 77.3,
+     "steel_t_per_supervisor": 1.0,
+     "dia_inch_per_supervisor": 1760.0,
+     "cable_km_per_supervisor": 48800.0,
+     "area_m2_per_supervisor": 257000.0,
+     "supervisors_per_hse_officer": 293.0,
+     "staff_per_document_controller": 1.67
+    },
+    "expected": 1000010.0,
+    "tolerance": 0.00100001
+   }
+  ],
+  "source": "the-shovel supervision_ratio @6ffec2d8"
+ },
+ {
+  "name": "hse_officers",
+  "namespace": "enterprise",
+  "quantity": "hse_officers",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "concrete_m3",
+    "unit": "m3",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "structural_steel_t",
+    "unit": "t",
+    "min": 0,
+    "max": 1000000.0
+   },
+   {
+    "name": "piping_dia_inch",
+    "unit": "in",
+    "min": 0,
+    "max": 1000000000.0
+   },
+   {
+    "name": "electrical_cable_km",
+    "unit": "km",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "name": "area_m2",
+    "unit": "m2",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "concrete_m3_per_supervisor",
+    "unit": "m3",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "steel_t_per_supervisor",
+    "unit": "t",
+    "min": 1,
+    "max": 1000000.0
+   },
+   {
+    "name": "dia_inch_per_supervisor",
+    "unit": "in",
+    "min": 1,
+    "max": 1000000000.0
+   },
+   {
+    "name": "cable_km_per_supervisor",
+    "unit": "km",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "area_m2_per_supervisor",
+    "unit": "m2",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "supervisors_per_hse_officer",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   },
+   {
+    "name": "staff_per_document_controller",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   }
+  ],
+  "calculator": {
+   "file": "calculators/supervision_ratio.py",
+   "function": "calculate",
+   "result": "hse_officers"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "concrete_m3": 6960.0,
+     "structural_steel_t": 266.0,
+     "piping_dia_inch": 1650.0,
+     "electrical_cable_km": 7.86,
+     "area_m2": 193.0,
+     "concrete_m3_per_supervisor": 6300.0,
+     "steel_t_per_supervisor": 103.0,
+     "dia_inch_per_supervisor": 886.0,
+     "cable_km_per_supervisor": 2320.0,
+     "area_m2_per_supervisor": 99.3,
+     "supervisors_per_hse_officer": 37.2,
+     "staff_per_document_controller": 146.0
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 483.0,
+     "structural_steel_t": 905.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 21.3,
+     "area_m2": 30600.0,
+     "concrete_m3_per_supervisor": 647.0,
+     "steel_t_per_supervisor": 135.0,
+     "dia_inch_per_supervisor": 559000.0,
+     "cable_km_per_supervisor": 71300.0,
+     "area_m2_per_supervisor": 3460.0,
+     "supervisors_per_hse_officer": 28.3,
+     "staff_per_document_controller": 730.0
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 17.8,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 617.0,
+     "area_m2": 458.0,
+     "concrete_m3_per_supervisor": 31.2,
+     "steel_t_per_supervisor": 1.0,
+     "dia_inch_per_supervisor": 134.0,
+     "cable_km_per_supervisor": 7870.0,
+     "area_m2_per_supervisor": 255000.0,
+     "supervisors_per_hse_officer": 4.82,
+     "staff_per_document_controller": 4.82
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 28.5,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 6480.0,
+     "area_m2": 637.0,
+     "concrete_m3_per_supervisor": 857.0,
+     "steel_t_per_supervisor": 37.9,
+     "dia_inch_per_supervisor": 2730.0,
+     "cable_km_per_supervisor": 11200.0,
+     "area_m2_per_supervisor": 324000.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 1.0
+    },
+    "expected": 3.0,
+    "tolerance": 3.0000000000000004e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 62.1,
+     "structural_steel_t": 807000.0,
+     "piping_dia_inch": 46.0,
+     "electrical_cable_km": 18.4,
+     "area_m2": 23.5,
+     "concrete_m3_per_supervisor": 89.9,
+     "steel_t_per_supervisor": 807000.0,
+     "dia_inch_per_supervisor": 1650.0,
+     "cable_km_per_supervisor": 1910.0,
+     "area_m2_per_supervisor": 46700.0,
+     "supervisors_per_hse_officer": 1.11,
+     "staff_per_document_controller": 1.11
+    },
+    "expected": 5.0,
+    "tolerance": 5e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 36.2,
+     "structural_steel_t": 73500.0,
+     "piping_dia_inch": 16.7,
+     "electrical_cable_km": 0.0,
+     "area_m2": 2750.0,
+     "concrete_m3_per_supervisor": 162000.0,
+     "steel_t_per_supervisor": 613000.0,
+     "dia_inch_per_supervisor": 292000.0,
+     "cable_km_per_supervisor": 8740.0,
+     "area_m2_per_supervisor": 175.0,
+     "supervisors_per_hse_officer": 1.61,
+     "staff_per_document_controller": 38.3
+    },
+    "expected": 12.0,
+    "tolerance": 1.2000000000000002e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 54500.0,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 22300.0,
+     "electrical_cable_km": 33100.0,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 478000.0,
+     "steel_t_per_supervisor": 594.0,
+     "dia_inch_per_supervisor": 14.5,
+     "cable_km_per_supervisor": 14.7,
+     "area_m2_per_supervisor": 285.0,
+     "supervisors_per_hse_officer": 107.0,
+     "staff_per_document_controller": 1.12
+    },
+    "expected": 36.0,
+    "tolerance": 3.6000000000000005e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 0.0,
+     "structural_steel_t": 37300.0,
+     "piping_dia_inch": 2640.0,
+     "electrical_cable_km": 100000.0,
+     "area_m2": 1220.0,
+     "concrete_m3_per_supervisor": 11.3,
+     "steel_t_per_supervisor": 64.5,
+     "dia_inch_per_supervisor": 579.0,
+     "cable_km_per_supervisor": 8720.0,
+     "area_m2_per_supervisor": 49300.0,
+     "supervisors_per_hse_officer": 5.71,
+     "staff_per_document_controller": 25.9
+    },
+    "expected": 105.0,
+    "tolerance": 1.05e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 18400.0,
+     "structural_steel_t": 190000.0,
+     "piping_dia_inch": 6570.0,
+     "electrical_cable_km": 49.9,
+     "area_m2": 241.0,
+     "concrete_m3_per_supervisor": 88700.0,
+     "steel_t_per_supervisor": 5950.0,
+     "dia_inch_per_supervisor": 85600.0,
+     "cable_km_per_supervisor": 28.4,
+     "area_m2_per_supervisor": 1.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 1.0
+    },
+    "expected": 277.0,
+    "tolerance": 2.77e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 903000.0,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 3750.0,
+     "electrical_cable_km": 3970.0,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 258.0,
+     "steel_t_per_supervisor": 2030.0,
+     "dia_inch_per_supervisor": 15500.0,
+     "cable_km_per_supervisor": 19500.0,
+     "area_m2_per_supervisor": 147.0,
+     "supervisors_per_hse_officer": 2.64,
+     "staff_per_document_controller": 217.0
+    },
+    "expected": 1327.0,
+    "tolerance": 1.3270000000000002e-06
+   },
+   {
+    "inputs": {
+     "concrete_m3": 4810.0,
+     "structural_steel_t": 886.0,
+     "piping_dia_inch": 788000.0,
+     "electrical_cable_km": 0.0,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 46300.0,
+     "steel_t_per_supervisor": 38.9,
+     "dia_inch_per_supervisor": 83.8,
+     "cable_km_per_supervisor": 20.8,
+     "area_m2_per_supervisor": 310000.0,
+     "supervisors_per_hse_officer": 1.4,
+     "staff_per_document_controller": 642.0
+    },
+    "expected": 6735.0,
+    "tolerance": 6.735000000000001e-06
+   },
+   {
+    "inputs": {
+     "concrete_m3": 0.0,
+     "structural_steel_t": 957000.0,
+     "piping_dia_inch": 24.6,
+     "electrical_cable_km": 49100.0,
+     "area_m2": 30.2,
+     "concrete_m3_per_supervisor": 694000.0,
+     "steel_t_per_supervisor": 1.0,
+     "dia_inch_per_supervisor": 71300.0,
+     "cable_km_per_supervisor": 121.0,
+     "area_m2_per_supervisor": 238.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 3.32
+    },
+    "expected": 957408.0,
+    "tolerance": 0.0009574080000000001
+   }
+  ],
+  "source": "the-shovel supervision_ratio @6ffec2d8"
+ },
+ {
+  "name": "document_controllers",
+  "namespace": "enterprise",
+  "quantity": "document_controllers",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "concrete_m3",
+    "unit": "m3",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "structural_steel_t",
+    "unit": "t",
+    "min": 0,
+    "max": 1000000.0
+   },
+   {
+    "name": "piping_dia_inch",
+    "unit": "in",
+    "min": 0,
+    "max": 1000000000.0
+   },
+   {
+    "name": "electrical_cable_km",
+    "unit": "km",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "name": "area_m2",
+    "unit": "m2",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "concrete_m3_per_supervisor",
+    "unit": "m3",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "steel_t_per_supervisor",
+    "unit": "t",
+    "min": 1,
+    "max": 1000000.0
+   },
+   {
+    "name": "dia_inch_per_supervisor",
+    "unit": "in",
+    "min": 1,
+    "max": 1000000000.0
+   },
+   {
+    "name": "cable_km_per_supervisor",
+    "unit": "km",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "area_m2_per_supervisor",
+    "unit": "m2",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "supervisors_per_hse_officer",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   },
+   {
+    "name": "staff_per_document_controller",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   }
+  ],
+  "calculator": {
+   "file": "calculators/supervision_ratio.py",
+   "function": "calculate",
+   "result": "document_controllers"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "concrete_m3": 6960.0,
+     "structural_steel_t": 266.0,
+     "piping_dia_inch": 1650.0,
+     "electrical_cable_km": 7.86,
+     "area_m2": 193.0,
+     "concrete_m3_per_supervisor": 6300.0,
+     "steel_t_per_supervisor": 103.0,
+     "dia_inch_per_supervisor": 886.0,
+     "cable_km_per_supervisor": 2320.0,
+     "area_m2_per_supervisor": 99.3,
+     "supervisors_per_hse_officer": 37.2,
+     "staff_per_document_controller": 146.0
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 776.0,
+     "structural_steel_t": 467.0,
+     "piping_dia_inch": 3000.0,
+     "electrical_cable_km": 6990.0,
+     "area_m2": 66.3,
+     "concrete_m3_per_supervisor": 2340.0,
+     "steel_t_per_supervisor": 10400.0,
+     "dia_inch_per_supervisor": 2090.0,
+     "cable_km_per_supervisor": 6990.0,
+     "area_m2_per_supervisor": 3850.0,
+     "supervisors_per_hse_officer": 7.91,
+     "staff_per_document_controller": 11.0
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 56500.0,
+     "structural_steel_t": 3340.0,
+     "piping_dia_inch": 121.0,
+     "electrical_cable_km": 0.0,
+     "area_m2": 17.2,
+     "concrete_m3_per_supervisor": 300000.0,
+     "steel_t_per_supervisor": 5130.0,
+     "dia_inch_per_supervisor": 322000.0,
+     "cable_km_per_supervisor": 187.0,
+     "area_m2_per_supervisor": 21.6,
+     "supervisors_per_hse_officer": 2.45,
+     "staff_per_document_controller": 10.9
+    },
+    "expected": 1.0,
+    "tolerance": 1e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 323.0,
+     "structural_steel_t": 34200.0,
+     "piping_dia_inch": 207.0,
+     "electrical_cable_km": 1.46,
+     "area_m2": 23.4,
+     "concrete_m3_per_supervisor": 82200.0,
+     "steel_t_per_supervisor": 435000.0,
+     "dia_inch_per_supervisor": 240000.0,
+     "cable_km_per_supervisor": 100000.0,
+     "area_m2_per_supervisor": 11000.0,
+     "supervisors_per_hse_officer": 2.5,
+     "staff_per_document_controller": 3.75
+    },
+    "expected": 2.0,
+    "tolerance": 2e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 79900.0,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 1.34,
+     "area_m2": 123.0,
+     "concrete_m3_per_supervisor": 79900.0,
+     "steel_t_per_supervisor": 134000.0,
+     "dia_inch_per_supervisor": 909.0,
+     "cable_km_per_supervisor": 14700.0,
+     "area_m2_per_supervisor": 15.2,
+     "supervisors_per_hse_officer": 2.8,
+     "staff_per_document_controller": 2.81
+    },
+    "expected": 4.0,
+    "tolerance": 4e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 1760.0,
+     "structural_steel_t": 59.1,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 195.0,
+     "area_m2": 1630.0,
+     "concrete_m3_per_supervisor": 17.3,
+     "steel_t_per_supervisor": 142000.0,
+     "dia_inch_per_supervisor": 431000.0,
+     "cable_km_per_supervisor": 195.0,
+     "area_m2_per_supervisor": 518000.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 16.3
+    },
+    "expected": 7.0,
+    "tolerance": 7.000000000000001e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 218000.0,
+     "structural_steel_t": 42500.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 95.5,
+     "area_m2": 5540.0,
+     "concrete_m3_per_supervisor": 94800.0,
+     "steel_t_per_supervisor": 42500.0,
+     "dia_inch_per_supervisor": 50.2,
+     "cable_km_per_supervisor": 1.96,
+     "area_m2_per_supervisor": 109.0,
+     "supervisors_per_hse_officer": 148.0,
+     "staff_per_document_controller": 5.01
+    },
+    "expected": 21.0,
+    "tolerance": 2.1000000000000003e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 657.0,
+     "structural_steel_t": 31.5,
+     "piping_dia_inch": 3940.0,
+     "electrical_cable_km": 14.6,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 303.0,
+     "steel_t_per_supervisor": 398000.0,
+     "dia_inch_per_supervisor": 57.6,
+     "cable_km_per_supervisor": 43.7,
+     "area_m2_per_supervisor": 5820.0,
+     "supervisors_per_hse_officer": 8.34,
+     "staff_per_document_controller": 1.0
+    },
+    "expected": 74.0,
+    "tolerance": 7.4e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 46200.0,
+     "structural_steel_t": 957.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 17600.0,
+     "area_m2": 93500.0,
+     "concrete_m3_per_supervisor": 50100.0,
+     "steel_t_per_supervisor": 19.0,
+     "dia_inch_per_supervisor": 90400.0,
+     "cable_km_per_supervisor": 31900.0,
+     "area_m2_per_supervisor": 13.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 41.7
+    },
+    "expected": 174.0,
+    "tolerance": 1.7400000000000002e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 1600.0,
+     "structural_steel_t": 21700.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 97100.0,
+     "area_m2": 4040.0,
+     "concrete_m3_per_supervisor": 1.0,
+     "steel_t_per_supervisor": 1000000.0,
+     "dia_inch_per_supervisor": 85800.0,
+     "cable_km_per_supervisor": 1700.0,
+     "area_m2_per_supervisor": 4770.0,
+     "supervisors_per_hse_officer": 16.9,
+     "staff_per_document_controller": 2.23
+    },
+    "expected": 745.0,
+    "tolerance": 7.450000000000001e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 46.8,
+     "structural_steel_t": 688000.0,
+     "piping_dia_inch": 4680.0,
+     "electrical_cable_km": 6.92,
+     "area_m2": 592000.0,
+     "concrete_m3_per_supervisor": 225.0,
+     "steel_t_per_supervisor": 90200.0,
+     "dia_inch_per_supervisor": 1.0,
+     "cable_km_per_supervisor": 8.11,
+     "area_m2_per_supervisor": 30.4,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 3.34
+    },
+    "expected": 7235.0,
+    "tolerance": 7.235e-06
+   },
+   {
+    "inputs": {
+     "concrete_m3": 620.0,
+     "structural_steel_t": 1000000.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 32.7,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 77.3,
+     "steel_t_per_supervisor": 1.0,
+     "dia_inch_per_supervisor": 1760.0,
+     "cable_km_per_supervisor": 48800.0,
+     "area_m2_per_supervisor": 257000.0,
+     "supervisors_per_hse_officer": 293.0,
+     "staff_per_document_controller": 1.67
+    },
+    "expected": 598809.0,
+    "tolerance": 0.0005988090000000001
+   }
+  ],
+  "source": "the-shovel supervision_ratio @6ffec2d8"
+ },
+ {
+  "name": "total_supervision_staff",
+  "namespace": "enterprise",
+  "quantity": "total_supervision_staff",
+  "unit": "-",
+  "inputs": [
+   {
+    "name": "concrete_m3",
+    "unit": "m3",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "structural_steel_t",
+    "unit": "t",
+    "min": 0,
+    "max": 1000000.0
+   },
+   {
+    "name": "piping_dia_inch",
+    "unit": "in",
+    "min": 0,
+    "max": 1000000000.0
+   },
+   {
+    "name": "electrical_cable_km",
+    "unit": "km",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "name": "area_m2",
+    "unit": "m2",
+    "min": 0,
+    "max": 100000000.0
+   },
+   {
+    "name": "concrete_m3_per_supervisor",
+    "unit": "m3",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "steel_t_per_supervisor",
+    "unit": "t",
+    "min": 1,
+    "max": 1000000.0
+   },
+   {
+    "name": "dia_inch_per_supervisor",
+    "unit": "in",
+    "min": 1,
+    "max": 1000000000.0
+   },
+   {
+    "name": "cable_km_per_supervisor",
+    "unit": "km",
+    "min": 1,
+    "max": 100000
+   },
+   {
+    "name": "area_m2_per_supervisor",
+    "unit": "m2",
+    "min": 1,
+    "max": 100000000.0
+   },
+   {
+    "name": "supervisors_per_hse_officer",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   },
+   {
+    "name": "staff_per_document_controller",
+    "unit": "count",
+    "min": 1,
+    "max": 1000
+   }
+  ],
+  "calculator": {
+   "file": "calculators/supervision_ratio.py",
+   "function": "calculate",
+   "result": "total_supervision_staff"
+  },
+  "tests": [
+   {
+    "inputs": {
+     "concrete_m3": 36.3,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 6970.0,
+     "electrical_cable_km": 10.9,
+     "area_m2": 0.0,
+     "concrete_m3_per_supervisor": 5010.0,
+     "steel_t_per_supervisor": 1380.0,
+     "dia_inch_per_supervisor": 7610.0,
+     "cable_km_per_supervisor": 22500.0,
+     "area_m2_per_supervisor": 1.0,
+     "supervisors_per_hse_officer": 282.0,
+     "staff_per_document_controller": 188.0
+    },
+    "expected": 5.0,
+    "tolerance": 5e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 421000.0,
+     "structural_steel_t": 44.1,
+     "piping_dia_inch": 24.2,
+     "electrical_cable_km": 0.0,
+     "area_m2": 336.0,
+     "concrete_m3_per_supervisor": 421000.0,
+     "steel_t_per_supervisor": 67500.0,
+     "dia_inch_per_supervisor": 81.2,
+     "cable_km_per_supervisor": 7330.0,
+     "area_m2_per_supervisor": 189000.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 20.0
+    },
+    "expected": 9.0,
+    "tolerance": 9.000000000000001e-09
+   },
+   {
+    "inputs": {
+     "concrete_m3": 10.7,
+     "structural_steel_t": 144000.0,
+     "piping_dia_inch": 62100.0,
+     "electrical_cable_km": 0.0,
+     "area_m2": 3280.0,
+     "concrete_m3_per_supervisor": 6110.0,
+     "steel_t_per_supervisor": 32300.0,
+     "dia_inch_per_supervisor": 57700.0,
+     "cable_km_per_supervisor": 12800.0,
+     "area_m2_per_supervisor": 162000.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 229.0
+    },
+    "expected": 19.0,
+    "tolerance": 1.9e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 16.8,
+     "structural_steel_t": 164.0,
+     "piping_dia_inch": 583000.0,
+     "electrical_cable_km": 76500.0,
+     "area_m2": 19.3,
+     "concrete_m3_per_supervisor": 2560.0,
+     "steel_t_per_supervisor": 164.0,
+     "dia_inch_per_supervisor": 555000.0,
+     "cable_km_per_supervisor": 3610.0,
+     "area_m2_per_supervisor": 354000.0,
+     "supervisors_per_hse_officer": 1.28,
+     "staff_per_document_controller": 289.0
+    },
+    "expected": 50.0,
+    "tolerance": 5.0000000000000004e-08
+   },
+   {
+    "inputs": {
+     "concrete_m3": 123.0,
+     "structural_steel_t": 364000.0,
+     "piping_dia_inch": 206000.0,
+     "electrical_cable_km": 2.88,
+     "area_m2": 1410.0,
+     "concrete_m3_per_supervisor": 205.0,
+     "steel_t_per_supervisor": 2880.0,
+     "dia_inch_per_supervisor": 949000.0,
+     "cable_km_per_supervisor": 1.0,
+     "area_m2_per_supervisor": 1410.0,
+     "supervisors_per_hse_officer": 749.0,
+     "staff_per_document_controller": 749.0
+    },
+    "expected": 135.0,
+    "tolerance": 1.35e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 15.3,
+     "structural_steel_t": 0.0,
+     "piping_dia_inch": 5860.0,
+     "electrical_cable_km": 166.0,
+     "area_m2": 716000.0,
+     "concrete_m3_per_supervisor": 9770.0,
+     "steel_t_per_supervisor": 45.4,
+     "dia_inch_per_supervisor": 24.8,
+     "cable_km_per_supervisor": 614.0,
+     "area_m2_per_supervisor": 716000.0,
+     "supervisors_per_hse_officer": 2.58,
+     "staff_per_document_controller": 7.54
+    },
+    "expected": 366.0,
+    "tolerance": 3.66e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 4570.0,
+     "structural_steel_t": 17300.0,
+     "piping_dia_inch": 2140.0,
+     "electrical_cable_km": 350.0,
+     "area_m2": 4790.0,
+     "concrete_m3_per_supervisor": 11.3,
+     "steel_t_per_supervisor": 105000.0,
+     "dia_inch_per_supervisor": 376.0,
+     "cable_km_per_supervisor": 34900.0,
+     "area_m2_per_supervisor": 1040.0,
+     "supervisors_per_hse_officer": 441.0,
+     "staff_per_document_controller": 1.0
+    },
+    "expected": 837.0,
+    "tolerance": 8.370000000000001e-07
+   },
+   {
+    "inputs": {
+     "concrete_m3": 138000.0,
+     "structural_steel_t": 17.6,
+     "piping_dia_inch": 1490.0,
+     "electrical_cable_km": 4.24,
+     "area_m2": 655.0,
+     "concrete_m3_per_supervisor": 74.9,
+     "steel_t_per_supervisor": 1.0,
+     "dia_inch_per_supervisor": 1490.0,
+     "cable_km_per_supervisor": 1320.0,
+     "area_m2_per_supervisor": 3690.0,
+     "supervisors_per_hse_officer": 92.8,
+     "staff_per_document_controller": 6.67
+    },
+    "expected": 2165.0,
+    "tolerance": 2.165e-06
+   },
+   {
+    "inputs": {
+     "concrete_m3": 258000.0,
+     "structural_steel_t": 942.0,
+     "piping_dia_inch": 0.0,
+     "electrical_cable_km": 3240.0,
+     "area_m2": 1750.0,
+     "concrete_m3_per_supervisor": 250000.0,
+     "steel_t_per_supervisor": 510.0,
+     "dia_inch_per_supervisor": 21.9,
+     "cable_km_per_supervisor": 1.1,
+     "area_m2_per_supervisor": 79.3,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 189.0
+    },
+    "expected": 5962.0,
+    "tolerance": 5.962000000000001e-06
+   },
+   {
+    "inputs": {
+     "concrete_m3": 1820.0,
+     "structural_steel_t": 16600.0,
+     "piping_dia_inch": 19600.0,
+     "electrical_cable_km": 7.36,
+     "area_m2": 351.0,
+     "concrete_m3_per_supervisor": 55400.0,
+     "steel_t_per_supervisor": 106.0,
+     "dia_inch_per_supervisor": 1.0,
+     "cable_km_per_supervisor": 163.0,
+     "area_m2_per_supervisor": 33.0,
+     "supervisors_per_hse_officer": 151.0,
+     "staff_per_document_controller": 335.0
+    },
+    "expected": 19961.0,
+    "tolerance": 1.9961e-05
+   },
+   {
+    "inputs": {
+     "concrete_m3": 19100.0,
+     "structural_steel_t": 505000.0,
+     "piping_dia_inch": 1180.0,
+     "electrical_cable_km": 313.0,
+     "area_m2": 15900.0,
+     "concrete_m3_per_supervisor": 19100.0,
+     "steel_t_per_supervisor": 13.5,
+     "dia_inch_per_supervisor": 330.0,
+     "cable_km_per_supervisor": 313.0,
+     "area_m2_per_supervisor": 145.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 308.0
+    },
+    "expected": 75170.0,
+    "tolerance": 7.517e-05
+   },
+   {
+    "inputs": {
+     "concrete_m3": 0.0,
+     "structural_steel_t": 957000.0,
+     "piping_dia_inch": 24.6,
+     "electrical_cable_km": 49100.0,
+     "area_m2": 30.2,
+     "concrete_m3_per_supervisor": 694000.0,
+     "steel_t_per_supervisor": 1.0,
+     "dia_inch_per_supervisor": 71300.0,
+     "cable_km_per_supervisor": 121.0,
+     "area_m2_per_supervisor": 238.0,
+     "supervisors_per_hse_officer": 1.0,
+     "staff_per_document_controller": 3.32
+    },
+    "expected": 2203192.0,
+    "tolerance": 0.002203192
+   }
+  ],
+  "source": "the-shovel supervision_ratio @6ffec2d8"
+ }
+]

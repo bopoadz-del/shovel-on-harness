@@ -1,0 +1,23 @@
+{
+ "name": "case_rate_per_hours_worked",
+ "purpose": "Incident rate for a period: the number of cases times the base, divided by the hours worked, as cases per the base hours (for example per 200,000 hours, the US OSHA base, or per 1,000,000 hours, the ILO base). The base is a required input from the user or the document and is never assumed; hours worked or a base that is missing or not more than 0 is refused in words, and so is a count of cases that is below 0 or not a whole number. It does not count the cases or the hours from records: both are given.",
+ "when_to_use": "Incident rate for a period: the number of cases times the base, divided by the hours worked, as cases per the base hours (for example per 200,000 hours, the US OSHA base, or per 1,000,000 hours, the ILO base).",
+ "steps": [
+  "Call enterprise.rate (cases in count, hours_worked in man-hour, base_hours in man-hour) gives rate in -",
+  "Not for this: When the cases or the hours are to be counted from records: both are given, none is read.",
+  "Not for this: When the base hours are not known: the base is never assumed, ask for it."
+ ],
+ "examples": [
+  {
+   "formula": "enterprise.rate",
+   "inputs": {
+    "cases": 0.0,
+    "hours_worked": 52300.0,
+    "base_hours": 156000.0
+   },
+   "expected": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "source": "the-shovel teaching pack entry formula:case_rate_per_hours_worked (Incident rate per base hours worked)"
+}

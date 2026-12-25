@@ -1,0 +1,215 @@
+{
+ "shovel_commit": "6ffec2d8",
+ "tried": [
+  "arithmetic_step",
+  "beam_reactions",
+  "bid_weighted_totals",
+  "bim_clash_tolerance",
+  "bolt_shear_capacity",
+  "calendar_date_step",
+  "case_rate_per_hours_worked",
+  "cash_flow",
+  "check_review_timeline",
+  "concrete_maturity_strength",
+  "concrete_mix_slip_form",
+  "cost_plus_additions",
+  "cpm_network",
+  "crew_days_from_rate_row",
+  "critical_path_float",
+  "electrical_installation_sequence",
+  "enforce_critical_rules",
+  "evaluate_tender",
+  "fineness_modulus",
+  "floor_cycle_progress",
+  "generate_doc_number",
+  "guardrail_top_rail_height",
+  "leed_points_estimate",
+  "manhours_scurve",
+  "mobilization_cost_estimate",
+  "monte_carlo_cost_percentiles",
+  "monte_carlo_percentiles",
+  "next_ncr_status",
+  "plumbing_flow_programme",
+  "productivity_benchmark",
+  "rate_sources_side_by_side",
+  "slope_fos_simple",
+  "supervision_ratio",
+  "validate_design_status"
+ ],
+ "carried": {
+  "bim_clash_tolerance": {
+   "clash_tolerance_mm": "clash_tolerance_mm"
+  },
+  "case_rate_per_hours_worked": {
+   "rate": "rate"
+  },
+  "mobilization_cost_estimate": {
+   "breakdown_offices": "breakdown_offices",
+   "breakdown_transport": "breakdown_transport",
+   "breakdown_it": "breakdown_it",
+   "breakdown_demobilization": "breakdown_demobilization",
+   "recurring_monthly": "recurring_monthly",
+   "total_recurring": "total_recurring",
+   "total_fixed": "total_fixed",
+   "grand_total": "grand_total"
+  },
+  "slope_fos_simple": {
+   "factor_of_safety": "factor_of_safety",
+   "frictional_term": "frictional_term",
+   "cohesive_term": "cohesive_term"
+  },
+  "supervision_ratio": {
+   "total_supervisors": "total_supervisors",
+   "hse_officers": "hse_officers",
+   "document_controllers": "document_controllers",
+   "total_supervision_staff": "total_supervision_staff"
+  }
+ },
+ "not_carried": [
+  {
+   "id": "formula:arithmetic_step",
+   "kind": "calculator",
+   "reason": "takes operator (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:beam_reactions",
+   "kind": "calculator",
+   "reason": "gives no figure worked out from its numeric inputs"
+  },
+  {
+   "id": "formula:bid_weighted_totals",
+   "kind": "calculator",
+   "reason": "takes bidders (table), weights (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:bolt_shear_capacity",
+   "kind": "calculator",
+   "reason": "takes bolt_area_mm2 (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:calendar_date_step",
+   "kind": "calculator",
+   "reason": "takes start_date (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:cash_flow",
+   "kind": "calculator",
+   "reason": "takes monthly_value (series), monthly_cost (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:check_review_timeline",
+   "kind": "calculator",
+   "reason": "takes distribution_date (text), workshop_date (text), procedure_text (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:concrete_maturity_strength",
+   "kind": "calculator",
+   "reason": "takes temperature_history_c (series), time_intervals_hours (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:concrete_mix_slip_form",
+   "kind": "calculator",
+   "reason": "takes no input, so there is one input set and one answer: a formula needs five tests"
+  },
+  {
+   "id": "formula:cost_plus_additions",
+   "kind": "calculator",
+   "reason": "takes rates_percent (series), basis (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:cpm_network",
+   "kind": "calculator",
+   "reason": "takes activities (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:crew_days_from_rate_row",
+   "kind": "calculator",
+   "reason": "takes work_item (text), quantity_unit (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:critical_path_float",
+   "kind": "calculator",
+   "reason": "refuses every input set tried inside its declared ranges: the dates are inconsistent: the start float LS - ES = 0 - 2.25 = -2.25 but the finish float LF - EF = 7050 - 19.5 = 7030.5. One activity has one total float, so"
+  },
+  {
+   "id": "formula:electrical_installation_sequence",
+   "kind": "calculator",
+   "reason": "takes stage_output_rates (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:enforce_critical_rules",
+   "kind": "calculator",
+   "reason": "takes document_text (text), procedure_text (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:evaluate_tender",
+   "kind": "calculator",
+   "reason": "takes tenderers (table), weights (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:fineness_modulus",
+   "kind": "calculator",
+   "reason": "takes sieve_retained_percentages (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:floor_cycle_progress",
+   "kind": "calculator",
+   "reason": "takes completed_units (series), total_units (series), weights (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:generate_doc_number",
+   "kind": "calculator",
+   "reason": "takes doc_type (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:guardrail_top_rail_height",
+   "kind": "calculator",
+   "reason": "takes no input, so there is one input set and one answer: a formula needs five tests"
+  },
+  {
+   "id": "formula:leed_points_estimate",
+   "kind": "calculator",
+   "reason": "gives no figure worked out from its numeric inputs"
+  },
+  {
+   "id": "formula:manhours_scurve",
+   "kind": "calculator",
+   "reason": "takes planned_mh (series), actual_mh (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:monte_carlo_cost_percentiles",
+   "kind": "calculator",
+   "reason": "takes low (series), most_likely (series), high (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:monte_carlo_percentiles",
+   "kind": "calculator",
+   "reason": "takes low (series), most_likely (series), high (series): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:next_ncr_status",
+   "kind": "calculator",
+   "reason": "takes ncr_status (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:plumbing_flow_programme",
+   "kind": "calculator",
+   "reason": "takes stage_output_rates (table), fixed_stage_days (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:productivity_benchmark",
+   "kind": "calculator",
+   "reason": "takes work_item (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:rate_sources_side_by_side",
+   "kind": "calculator",
+   "reason": "takes sources (table): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  },
+  {
+   "id": "formula:validate_design_status",
+   "kind": "calculator",
+   "reason": "takes design_status (text), procedure_text (text): waits for harness 0.6.0, where a calculator may take a choice or a list; 0.5.0 takes numbers only"
+  }
+ ]
+}

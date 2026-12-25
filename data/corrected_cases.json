@@ -1,6 +1,14 @@
 {
- "source": "SHOVEL_3_FORMULAS.md (Drive FLEET_OPS/SHOVEL_EXTRACT_25DEC), the table \"Four calculators are corrected in this file\". A case with no inputs runs the calculator on its declared defaults.",
+ "source": "SHOVEL_3_FORMULAS.md (Drive FLEET_OPS/SHOVEL_EXTRACT_25DEC), the table of the four calculators the extract corrects. A calculator is named by its title, as in that table.",
+ "fix_commit": null,
+ "fix_commit_note": "the commit on the-shovel's main that carries the four fixes; null while it is not on main. Until the Shovel commit read is at or after it, these calculators are not carried.",
  "cases": [
-  {"calculator": "formwork_striking_time", "result": "recommended_hours", "case": "strength result passes, no approval", "shovel_gives": 8, "right_answer": 12}
+  {"calculator": "Beam governing bending moment", "case": "10 m simply supported, 10 kN/m from 2 m to 6 m", "shovel_gave": "64.0 kN.m", "right_answer": "76.8 kN.m at 4.4 m"},
+  {"calculator": "Beam governing bending moment", "case": "10 m simply supported, 10 kN/m entered as partial load 0-10 m", "shovel_gave": "0", "right_answer": "125 kN.m at 5 m"},
+  {"calculator": "Formwork striking time", "case": "no strength result, no approval", "shovel_gave": "8 hours, called test data", "right_answer": "12 hours, strength not proven"},
+  {"calculator": "Formwork striking time", "case": "strength result passes, no approval", "shovel_gave": "8 hours", "right_answer": "12 hours: only the Engineer's special approval lowers it to 8"},
+  {"calculator": "Quantity, productivity, manpower and duration", "case": "80 m3 at 8 m3 per man-day", "shovel_gave": "10 man-hours", "right_answer": "10 man-days"},
+  {"calculator": "Unit conversion", "case": "100 SAR to USD, no exchange rate", "shovel_gave": "100 USD", "right_answer": "refused: asks for the rate"},
+  {"calculator": "Unit conversion", "case": "10 crew-days, crew of 5, 8 hours a day", "shovel_gave": "80 man-hours", "right_answer": "400 man-hours"}
  ]
 }

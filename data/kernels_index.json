@@ -37,6 +37,7 @@
   "teaching formula:thermal_shrinkage_equivalence": "thermal_shrinkage_equivalence",
   "teaching formula:precast_beam_erection_check": "precast_beam_erection_check",
   "teaching formula:foundation_bearing_pressure": "foundation_bearing_pressure",
+  "teaching formula:slope_fos_simple": "slope_fos_simple",
   "teaching formula:dewatering_uplift_check": "dewatering_uplift_check",
   "teaching formula:dewatering_well_point_spacing": "dewatering_well_point_spacing",
   "teaching formula:concrete_mix_design_sg": "concrete_mix_design_sg",
@@ -58,7 +59,6 @@
   "support_reaction_to_pad_bearing": "support_reaction_to_pad_bearing",
   "design.craft.order_of_work_a_sustainability_assessment": "design.craft.order_of_work_a_sustainability_assessment",
   "teaching formula:crew_sizing": "crew_sizing",
-  "teaching formula:productivity_manpower_duration": "productivity_manpower_duration",
   "teaching formula:progress_kpi": "progress_kpi",
   "teaching formula:progress_quantity": "progress_quantity",
   "teaching formula:supervision_ratio": "supervision_ratio",
@@ -74,6 +74,7 @@
   "teaching formula:crane_planning": "crane_planning",
   "net_chart_capacity_to_cranes_needed": "net_chart_capacity_to_cranes_needed",
   "rebar_mass_to_cranes_and_hire": "rebar_mass_to_cranes_and_hire",
+  "teaching formula:bim_clash_tolerance": "bim_clash_tolerance",
   "teaching formula:compaction_control": "compaction_control",
   "teaching formula:concrete_curing_time": "concrete_curing_time",
   "teaching formula:concrete_cylinders": "concrete_cylinders",
@@ -100,12 +101,15 @@
   "slab_concrete_to_price": "slab_concrete_to_price",
   "slab_rebar_to_price": "slab_rebar_to_price",
   "slab_concrete_to_certificate_due": "slab_concrete_to_certificate_due",
+  "teaching formula:case_rate_per_hours_worked": "case_rate_per_hours_worked",
   "teaching formula:crane_lift_capacity": "crane_lift_capacity",
   "teaching formula:fall_arrest_force": "fall_arrest_force",
   "teaching formula:scaffold_load_capacity": "scaffold_load_capacity",
   "teaching formula:wind_load_on_formwork": "wind_load_on_formwork",
   "rebar_bundle_to_crane_lift": "rebar_bundle_to_crane_lift",
-  "ceiling_works_scaffold": "ceiling_works_scaffold"
+  "ceiling_works_scaffold": "ceiling_works_scaffold",
+  "skill:safety.s4": "safety.s4",
+  "safety.craft.what_a_serious_incident_touches_in_other_subjects": "safety.craft.what_a_serious_incident_touches_in_other_subjects"
  },
  "not_carried": [
   {
@@ -529,11 +533,6 @@
    "reason": "its calculator is not carried as a formula (see the formulas list)"
   },
   {
-   "id": "teaching formula:slope_fos_simple",
-   "kind": "calculator teaching",
-   "reason": "its calculator is not carried as a formula (see the formulas list)"
-  },
-  {
    "id": "teaching formula:concrete_mix_slip_form",
    "kind": "calculator teaching",
    "reason": "its calculator is not carried as a formula (see the formulas list)"
@@ -620,6 +619,11 @@
   },
   {
    "id": "teaching formula:productivity_benchmark",
+   "kind": "calculator teaching",
+   "reason": "its calculator is not carried as a formula (see the formulas list)"
+  },
+  {
+   "id": "teaching formula:productivity_manpower_duration",
    "kind": "calculator teaching",
    "reason": "its calculator is not carried as a formula (see the formulas list)"
   },
@@ -899,11 +903,6 @@
    "reason": "the Shovel's own instructions to its departments: its machinery, not a teaching with an id"
   },
   {
-   "id": "teaching formula:bim_clash_tolerance",
-   "kind": "calculator teaching",
-   "reason": "its calculator is not carried as a formula (see the formulas list)"
-  },
-  {
    "id": "teaching formula:check_review_timeline",
    "kind": "calculator teaching",
    "reason": "not approved in the Shovel"
@@ -1114,11 +1113,6 @@
    "reason": "the Shovel's own instructions to its departments: its machinery, not a teaching with an id"
   },
   {
-   "id": "teaching formula:case_rate_per_hours_worked",
-   "kind": "calculator teaching",
-   "reason": "its calculator is not carried as a formula (see the formulas list)"
-  },
-  {
    "id": "teaching formula:fall_clearance",
    "kind": "calculator teaching",
    "reason": "not approved in the Shovel"
@@ -1129,11 +1123,6 @@
    "reason": "its calculator is not carried as a formula (see the formulas list)"
   },
   {
-   "id": "skill:safety.s4",
-   "kind": "skill",
-   "reason": "names no calculator that is carried as a formula; a harness kernel must hold a worked example the harness can run"
-  },
-  {
    "id": "skill:safety.s5",
    "kind": "skill",
    "reason": "names no calculator that is carried as a formula; a harness kernel must hold a worked example the harness can run"
@@ -1141,11 +1130,6 @@
   {
    "id": "skill:safety.s6",
    "kind": "skill",
-   "reason": "names no calculator that is carried as a formula; a harness kernel must hold a worked example the harness can run"
-  },
-  {
-   "id": "safety.craft.what_a_serious_incident_touches_in_other_subjects",
-   "kind": "craft note",
    "reason": "names no calculator that is carried as a formula; a harness kernel must hold a worked example the harness can run"
   },
   {
@@ -1190,7 +1174,6 @@
   "teaching formula:masonry_wall_capacity": 2,
   "design.craft.order_of_work_a_sustainability_assessment": 2,
   "teaching formula:crew_sizing": 1,
-  "teaching formula:productivity_manpower_duration": 1,
   "teaching formula:progress_kpi": 1,
   "teaching formula:progress_quantity": 1,
   "teaching formula:supervision_ratio": 1,
@@ -1215,7 +1198,9 @@
   "teaching formula:rebar_by_area": 1,
   "teaching formula:rebar_weight": 1,
   "teaching formula:crane_lift_capacity": 2,
-  "teaching formula:wind_load_on_formwork": 1
+  "teaching formula:wind_load_on_formwork": 1,
+  "skill:safety.s4": 1,
+  "safety.craft.what_a_serious_incident_touches_in_other_subjects": 1
  },
  "chains": {
   "pit_dig_place_backfill": {
@@ -1838,17 +1823,6 @@
       "rate_per_crew_day": 16.0
      },
      "fed_by": {}
-    },
-    {
-     "step": 2,
-     "formula": "productivity",
-     "inputs": {
-      "quantity_executed": 1350.0,
-      "man_hours": 3037.5
-     },
-     "fed_by": {
-      "man_hours": "man_hours"
-     }
     }
    ]
   },
@@ -1914,17 +1888,6 @@
       "rate_per_crew_day": 55.0
      },
      "fed_by": {}
-    },
-    {
-     "step": 3,
-     "formula": "productivity",
-     "inputs": {
-      "quantity_executed": 34000.0,
-      "man_hours": 29672.7
-     },
-     "fed_by": {
-      "man_hours": "man_hours"
-     }
     }
    ]
   },
