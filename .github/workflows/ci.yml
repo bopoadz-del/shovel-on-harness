@@ -1,0 +1,80 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read versions.json
+        id: v
+        run: |
+          {
+            echo "python=$(jq -r .python versions.json)"
+            echo "shovel_repo=$(jq -r .the_shovel.repository versions.json)"
+            echo "shovel_commit=$(jq -r .the_shovel.commit versions.json)"
+            echo "harness_repo=$(jq -r .harness.repository versions.json)"
+            echo "harness_commit=$(jq -r .harness.commit versions.json)"
+            echo "harness_version=$(jq -r .harness.version versions.json)"
+            echo "store_repo=$(jq -r .store.repository versions.json)"
+            echo "store_commit=$(jq -r .store.commit versions.json)"
+            echo "store_pack=$(jq -r .store.pack versions.json)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.v.outputs.shovel_repo }}
+          ref: ${{ steps.v.outputs.shovel_commit }}
+          path: _shovel
+          fetch-depth: 0  # each file's date is its last commit's
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.v.outputs.harness_repo }}
+          ref: ${{ steps.v.outputs.harness_commit }}
+          path: _harness
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.v.outputs.store_repo }}
+          ref: ${{ steps.v.outputs.store_commit }}
+          path: _store
+          sparse-checkout: ${{ steps.v.outputs.store_pack }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ steps.v.outputs.python }}
+      - name: Install the Shovel's packages and the harness
+        run: |
+          pip install -r _shovel/requirements.txt
+          pip install ./_harness pytest
+          test "$(python -c 'import kharness; print(kharness.__version__)')" = "${{ steps.v.outputs.harness_version }}"
+      - name: Script tests
+        run: SHOVEL=_shovel python -m pytest tests -q
+      - name: data/ is what the scripts make from the pinned Shovel
+        run: |
+          sh scripts/regenerate.sh "$PWD/_shovel" python
+          git status --short -- data
+          git diff --exit-code -- data
+          test -z "$(git status --short -- data)"
+      - name: The company runs on the stand-in model
+        run: python scripts/run_company.py --data data --name "CI company" --work "$RUNNER_TEMP/company-run"
+      - name: The Store pack's image builds and its release gate passes
+        run: docker build -t kernel-harness "_store/${{ steps.v.outputs.store_pack }}"
+      - name: The image with this data builds and the pack's release gate passes again
+        run: docker build --build-arg PACK_IMAGE=kernel-harness -t shovel-on-harness .
+      - name: The image's company is loaded from the data inside it
+        run: |
+          pack="$(jq -r .version "_store/${{ steps.v.outputs.store_pack }}/manifest.json")"
+          if [ "$pack" != "${{ steps.v.outputs.harness_version }}" ]; then
+            echo "::warning::the Store pack is $pack and this data is made for ${{ steps.v.outputs.harness_version }}: the load into the image runs once versions.json names a Store commit that carries it"
+            exit 0
+          fi
+          export ADMIN_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          hash="$(python -c 'import hashlib, os; print(hashlib.sha256(os.environ["ADMIN_TOKEN"].encode()).hexdigest())')"
+          docker run -d --name company -p 18080:8080 --read-only --cap-drop ALL --tmpfs /tmp:mode=1777 \
+            -v company:/var/lib/kharness -e COMPANY_NAME="CI company" -e KHARNESS_ADMIN_TOKEN_SHA256="$hash" shovel-on-harness
+          for i in $(seq 60); do curl -fs http://localhost:18080/api/health > /dev/null && break; sleep 1; done
+          python scripts/load_company.py --container company --url http://localhost:18080 --token-env ADMIN_TOKEN
+          docker image inspect shovel-on-harness --format 'image {{.Id}}'

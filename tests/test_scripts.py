@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 import sys
@@ -18,6 +19,8 @@ DATA = ROOT / "data"
 SHOVEL = Path(os.environ["SHOVEL"]).resolve()
 sys.path[:0] = [str(ROOT / "scripts"), str(SHOVEL)]
 
+import calculators_from_registry as cfr  # noqa: E402
+import company  # noqa: E402
 import coverage as coverage_script  # noqa: E402
 import files_from_knowledge  # noqa: E402
 import formulas_from_registry as ffr  # noqa: E402
@@ -30,6 +33,7 @@ from app.lib import formula_registry as fr  # noqa: E402
 INDEX = json.loads((DATA / "formulas_index.json").read_text())
 CARRIED = sorted(INDEX["carried"])
 REGISTERED = sorted(set(CARRIED) & {s.name for s in fr.all_specs()})  # the calculators among them
+PROGRAMS = sorted(json.loads((DATA / "calculators_index.json").read_text())["carried"])
 QUESTIONS = json.loads((DATA / "questions.json").read_text())["questions"]
 ROUTES = json.loads((DATA / "routes.json").read_text())
 
@@ -55,6 +59,27 @@ def test_a_calculator_becomes_formulas_that_give_its_own_answers(calculator):
     registry = FormulaRegistry()
     registry.load([{**d, "author": "test"} for d in kept], seed=True)  # the load runs every test of every formula
     assert all(len(d["tests"]) >= ffr.MIN_TESTS for d in kept)
+
+
+@pytest.mark.parametrize("calculator", [PROGRAMS[0], PROGRAMS[-1]])
+def test_a_program_is_lifted_out_of_the_shovel_and_answers_as_it_did(calculator, tmp_path):
+    spec = next(s for s in fr.all_specs() if s.name == calculator)
+    text, formulas, _packages = cfr.lift_calculator(spec, fr.parameters(spec), None, SHOVEL, "test")
+    imported = [n for n in ast.walk(ast.parse(text)) if isinstance(n, (ast.Import, ast.ImportFrom))]
+    roots = {(n.module if isinstance(n, ast.ImportFrom) else n.names[0].name).split(".")[0] for n in imported}
+    assert roots <= set(sys.stdlib_module_names)  # nothing of the Shovel, and no package the image lacks
+    (tmp_path / f"{calculator}.py").write_text(text)
+    drafts = [
+        {
+            "name": f["output"], "namespace": "enterprise", "quantity": f["output"], "unit": f["unit"], "inputs": f["inputs"],
+            "calculator": {"file": f"calculators/{calculator}.py", "function": cfr.ENTRY, "result": f["output"]},
+            "tests": [{"inputs": c, "expected": e, "tolerance": max(1e-9, abs(e) * 1e-9)} for c, e in f["cases"]],
+            "source": f["source"],
+        }
+        for f in formulas
+    ]
+    kept, refused = cfr.checked(tmp_path, drafts)  # every test, through the harness's own child process
+    assert kept and not refused and all(len(d["tests"]) >= ffr.MIN_TESTS for d in kept)
 
 
 @pytest.mark.parametrize("text, codes", [("priced at 120 SAR per m3", "SAR"), ("a ratio of 0.45 by mass", "none stated")])
@@ -96,19 +121,21 @@ def test_a_figure_is_written_the_same_in_the_question_set_and_by_the_stand_in(va
     assert questions_from_data.figure(value) == stand_in_model.figure(value) == written
 
 
-@pytest.mark.parametrize("question", [QUESTIONS[0], QUESTIONS[-1]])
+@pytest.mark.parametrize("question", [QUESTIONS[0], QUESTIONS[-1]])  # a chain of formulas, and a kernel with a calculator
 def test_the_stand_in_takes_the_named_route_and_writes_only_what_a_tool_returned(question):
     route = ROUTES[question["id"]]
-    units = {f["name"]: {i["name"]: i["unit"] for i in f["inputs"]} for f in json.loads((DATA / "formulas.json").read_text())}
+    units = {f["name"]: {i["name"]: i["unit"] for i in f["inputs"]} for f in company.formulas(DATA)}
     by_question = {question["question"]: route}
     messages = [{"role": "user", "content": question["question"]}]
     assert json.loads(stand_in_model.reply({"messages": messages}, by_question, units)["content"])["in_scope"] is True
-    registry = FormulaRegistry()
-    registry.load([{**f, "author": "test"} for f in json.loads((DATA / "formulas.json").read_text())], seed=True)
+    registry = company.registry(DATA)
     for n, step in enumerate(route):
         call = stand_in_model.reply({"messages": messages, "tools": [{}]}, by_question, units)["tool_calls"][0]["function"]
         arguments = json.loads(call["arguments"])
-        if "file" in step:
+        if "kernel" in step:
+            assert (call["name"], arguments["name"]) == ("load_kernel", step["kernel"])
+            result = {"name": step["kernel"]}
+        elif "file" in step:
             assert call["name"] == "grep"
             result = [{"file_id": "f", "text": step["find"], "pointer": "p"}]
         else:
