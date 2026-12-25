@@ -1,0 +1,2203 @@
+{
+ "shovel_commit": "6ffec2d",
+ "calculators": 117,
+ "knowledge_base_formulas": 42,
+ "carried": {
+  "asphalt.bitumen_budget": [
+   "asphalt_bitumen_budget"
+  ],
+  "asphalt.haul_ton_km": [
+   "asphalt_haul_ton_km"
+  ],
+  "asphalt.marshall_stiffness": [
+   "asphalt_marshall_stiffness"
+  ],
+  "asphalt.material_overconsumption": [
+   "asphalt_material_overconsumption"
+  ],
+  "asphalt.material_stock": [
+   "asphalt_material_stock"
+  ],
+  "asphalt.paving_hours": [
+   "asphalt_paving_hours"
+  ],
+  "asphalt.theoretical_bitumen": [
+   "asphalt_theoretical_bitumen"
+  ],
+  "backfill_volume": [
+   "void_volume_m3",
+   "loose_backfill_needed_m3",
+   "swell_factor"
+  ],
+  "beam_deflection_cantilever_point_load": [
+   "beam_deflection_cantilever_point_load"
+  ],
+  "beam_deflection_cantilever_udl": [
+   "beam_deflection_cantilever_udl"
+  ],
+  "beam_deflection_ss_point_load_midspan": [
+   "beam_deflection_ss_point_load_midspan"
+  ],
+  "beam_deflection_ss_udl": [
+   "beam_deflection_ss_udl"
+  ],
+  "beam_moment_fixed_udl": [
+   "support_moment_kn_m",
+   "midspan_moment_kn_m",
+   "beam_moment_fixed_udl_max_moment_kn_m"
+  ],
+  "beam_moment_point_load": [
+   "beam_moment_point_load_max_moment_kn_m"
+  ],
+  "beam_moment_simple": [
+   "beam_moment_simple_max_moment_kn_m"
+  ],
+  "beam_shear_simple": [
+   "max_shear_kn"
+  ],
+  "break_even_point": [
+   "break_even_units",
+   "break_even_revenue",
+   "contribution_per_unit",
+   "contribution_ratio",
+   "margin_of_safety_percent",
+   "margin_of_safety_units",
+   "profit_at_expected",
+   "units_to_cover_fixed_costs"
+  ],
+  "calculate_evm": [
+   "CPI",
+   "SPI",
+   "CV",
+   "SV",
+   "EAC",
+   "ETC",
+   "VAC",
+   "AC",
+   "ACWP",
+   "BAC",
+   "BCWP",
+   "BCWS",
+   "EV",
+   "PV"
+  ],
+  "calculate_interim_payment": [
+   "gross_valuation",
+   "retention_percent",
+   "retention_amount",
+   "net_payment"
+  ],
+  "calculate_payment": [
+   "claimed_amount",
+   "certified_amount",
+   "retention_held",
+   "net_payment_due",
+   "cumulative_certified",
+   "percent_complete",
+   "disputed_amount",
+   "retention_rate_pct"
+  ],
+  "carbon_footprint_concrete": [
+   "total_kgco2e",
+   "total_tco2e",
+   "factor_kgco2e_m3"
+  ],
+  "column_axial_capacity": [
+   "axial_capacity_kn",
+   "slenderness_ratio",
+   "euler_critical_load_kn",
+   "moment_magnifier_delta_ns"
+  ],
+  "compaction.field_density": [
+   "compaction_field_density"
+  ],
+  "compaction_control": [
+   "compaction_percent",
+   "required_percent"
+  ],
+  "composite_column_design": [
+   "concrete_area_mm2",
+   "option_a_capacity_kn",
+   "option_b_capacity_kn"
+  ],
+  "concrete.equivalent_temperature_drop": [
+   "concrete_equivalent_temperature_drop"
+  ],
+  "concrete.modulus_of_rupture_beam": [
+   "concrete_modulus_of_rupture_beam"
+  ],
+  "concrete.split_cylinder_tensile": [
+   "concrete_split_cylinder_tensile"
+  ],
+  "concrete.target_mean_strength": [
+   "concrete_target_mean_strength"
+  ],
+  "concrete.workability_water": [
+   "concrete_workability_water"
+  ],
+  "concrete_curing_time": [
+   "days_to_target",
+   "target_fraction"
+  ],
+  "concrete_cylinders": [
+   "compressive_strength_mpa",
+   "cylinder_area_mm2"
+  ],
+  "concrete_mix_design_sg": [
+   "w_c_ratio",
+   "cement_kg_m3",
+   "water_litres_m3",
+   "fine_aggregate_kg_m3",
+   "coarse_aggregate_kg_m3",
+   "total_weight_kg_m3"
+  ],
+  "concrete_mix_proportions": [
+   "wet_volume",
+   "dry_volume",
+   "dry_volume_factor",
+   "cement_volume",
+   "sand_volume",
+   "aggregate_volume"
+  ],
+  "concrete_shrinkage": [
+   "shrinkage_microstrain",
+   "concrete_shrinkage_shrinkage_strain",
+   "fraction_of_ultimate"
+  ],
+  "concrete_thermal_cracking_check": [
+   "core_temp_c",
+   "surface_temp_c",
+   "delta_t_c"
+  ],
+  "concrete_volume": [
+   "concrete_volume_quantity",
+   "volume_m3",
+   "net_volume_m3",
+   "concrete_volume_volume_with_waste_m3",
+   "concrete_volume_value",
+   "waste_percent"
+  ],
+  "cost_buildup_concrete": [
+   "material_cost_per_m3",
+   "direct_cost_per_m3",
+   "selling_price_per_m3",
+   "cost_buildup_concrete_total_project_value"
+  ],
+  "cost_buildup_formwork": [
+   "shuttering_per_m2",
+   "scaffolding_per_m2",
+   "material_per_m2",
+   "labour_per_m2",
+   "selling_price_per_m2",
+   "total_for_area"
+  ],
+  "cost_buildup_rebar": [
+   "material_per_t",
+   "labour_per_t",
+   "equipment_per_t",
+   "selling_price_per_t",
+   "cost_buildup_rebar_total_project_value"
+  ],
+  "cost_per_area": [
+   "cost_per_area"
+  ],
+  "crane_cost_estimate": [
+   "num_cranes",
+   "crane_cost_estimate_crane_capacity_tons",
+   "crane_cost_estimate_duration_months",
+   "dry_hire_per_month",
+   "operator_per_month",
+   "riggers_per_month",
+   "crane_cost_estimate_remote_area_factor",
+   "per_crane_monthly",
+   "total_project_cost",
+   "mobilization",
+   "demobilization",
+   "crane_cost_estimate_grand_total"
+  ],
+  "crane_lift_capacity": [
+   "net_capacity_t",
+   "utilization_percent",
+   "max_utilization_percent"
+  ],
+  "crane_planning": [
+   "total_lift_demand_tons",
+   "crane_planning_crane_capacity_tons",
+   "crane_planning_utilization_pct",
+   "shifts_per_day",
+   "hours_per_shift",
+   "cycle_time_minutes",
+   "lifts_per_hour_per_crane",
+   "daily_tonnage_per_crane",
+   "cranes_required",
+   "monthly_rate",
+   "total_monthly_cost"
+  ],
+  "crew_sizing": [
+   "crews_required",
+   "crews_required_rounded_up",
+   "crew_sizing_crew_days",
+   "man_hours",
+   "duration_for_crews",
+   "identity_check"
+  ],
+  "cut_fill_balance": [
+   "balance_bank_m3",
+   "haul_loose_m3"
+  ],
+  "delay_damages_daily": [
+   "total_amount",
+   "daily_amount",
+   "rate_percent",
+   "contract_amount",
+   "days"
+  ],
+  "dewatering_uplift_check": [
+   "uplift_force_t_m2",
+   "counter_weight_t_m2",
+   "fos",
+   "min_floors_for_stop"
+  ],
+  "dewatering_well_point_spacing": [
+   "permeability_m_s",
+   "required_drawdown_m",
+   "stages_needed",
+   "max_depth_capacity_m",
+   "well_point_spacing_m",
+   "well_point_diameter_m"
+  ],
+  "diaphragm_wall_panel_volume": [
+   "panel_count",
+   "volume_per_panel_m3",
+   "total_volume_m3",
+   "diaphragm_wall_panel_volume_volume_with_waste_m3"
+  ],
+  "earthworks.compacted_material": [
+   "earthworks_compacted_material"
+  ],
+  "earthworks.compaction_water": [
+   "earthworks_compaction_water"
+  ],
+  "earthworks.dry_density": [
+   "earthworks_dry_density"
+  ],
+  "earthworks.fill_layers": [
+   "earthworks_fill_layers"
+  ],
+  "earthworks.grader_volume_rate": [
+   "earthworks_grader_volume_rate"
+  ],
+  "earthworks.grading_area_rate": [
+   "earthworks_grading_area_rate"
+  ],
+  "earthworks.loader_buckets_per_truck": [
+   "earthworks_loader_buckets_per_truck"
+  ],
+  "earthworks.moisture_content": [
+   "earthworks_moisture_content"
+  ],
+  "earthworks.sand_bulk_density": [
+   "earthworks_sand_bulk_density"
+  ],
+  "earthworks.sand_cone_hole_volume": [
+   "earthworks_sand_cone_hole_volume"
+  ],
+  "earthworks.swelling_factor": [
+   "earthworks_swelling_factor"
+  ],
+  "earthworks.wet_density": [
+   "earthworks_wet_density"
+  ],
+  "equipment.cycle_production": [
+   "equipment_cycle_production"
+  ],
+  "equipment.fleet_study_hourly_rate": [
+   "equipment_fleet_study_hourly_rate"
+  ],
+  "equipment.fleet_study_machines": [
+   "equipment_fleet_study_machines"
+  ],
+  "equipment.machines_required": [
+   "equipment_machines_required"
+  ],
+  "equipment.required_daily_rate": [
+   "equipment_required_daily_rate"
+  ],
+  "equipment.required_hourly_rate": [
+   "equipment_required_hourly_rate"
+  ],
+  "equipment.shift_quantity": [
+   "equipment_shift_quantity"
+  ],
+  "equipment.truck_cycle_time": [
+   "equipment_truck_cycle_time"
+  ],
+  "excavation_volume": [
+   "bank_volume_m3",
+   "loose_volume_m3",
+   "bulked_volume_m3",
+   "bulking_factor"
+  ],
+  "fall_arrest_force": [
+   "max_arrest_force_kn"
+  ],
+  "fall_clearance": [
+   "distance_needed_below_anchor_m",
+   "clearance_left_m"
+  ],
+  "formwork_striking_time": [
+   "recommended_hours",
+   "bs8110_minimum_hours",
+   "ciria_minimum_strength_n_mm2",
+   "design_required_strength_n_mm2",
+   "actual_early_strength_n_mm2"
+  ],
+  "foundation.dewatering_stop_floors": [
+   "foundation_dewatering_stop_floors"
+  ],
+  "foundation.floor_counterweight": [
+   "foundation_floor_counterweight"
+  ],
+  "foundation.uplift_fos": [
+   "foundation_uplift_fos"
+  ],
+  "foundation.uplift_pressure": [
+   "foundation_uplift_pressure"
+  ],
+  "foundation_bearing_pressure": [
+   "bearing_pressure_kn_m2",
+   "net_pressure_kn_m2",
+   "fos_against_bearing"
+  ],
+  "ground_improvement.dynamic_compaction": [
+   "ground_improvement_dynamic_compaction"
+  ],
+  "ground_improvement.dynamic_compaction_vibration_radius": [
+   "ground_improvement_dynamic_compaction_vibration_radius"
+  ],
+  "grout_pressure_calc": [
+   "duct_area_mm2",
+   "grout_volume_l_m",
+   "pressure_n_mm2",
+   "strength_28d_n_mm2",
+   "strength_7d_n_mm2",
+   "mixing_time_min"
+  ],
+  "interim_payment_to_date": [
+   "gross_to_date",
+   "retention_to_date",
+   "advance_recovery_to_date",
+   "previously_certified_net",
+   "net_to_date",
+   "amount_due",
+   "previously_certified"
+  ],
+  "interior_finishes_takeoff": [
+   "floor_screed_m2",
+   "floor_tiling_m2",
+   "ceiling_finish_m2",
+   "skirting_m",
+   "wall_paint_m2",
+   "blockwork_m2",
+   "gross_wall_face_m2",
+   "door_deduction_m2"
+  ],
+  "labour_productivity_report_line": [
+   "budget_manhours_per_unit",
+   "quantity_this_period",
+   "hours_to_date",
+   "actual_manhours_per_unit_this_period",
+   "actual_manhours_per_unit_to_date",
+   "budget_allowance_this_period",
+   "budget_allowance_to_date",
+   "variance_this_period",
+   "variance_to_date",
+   "forecast_manhours",
+   "manhours_at_forecast_quantity_budget_rate",
+   "percent_complete_to_date",
+   "percent_complete_this_period",
+   "productivity_factor_this_period",
+   "productivity_factor_to_date",
+   "allowance_this_period_percent_of_project",
+   "allowance_to_date_percent_of_project"
+  ],
+  "laser_scan_accuracy": [
+   "range_m",
+   "estimated_accuracy_mm"
+  ],
+  "leed_points_estimate": [
+   "points"
+  ],
+  "live_load_reduction": [
+   "reduced_live_load_kn_m2",
+   "reduction_factor"
+  ],
+  "manhours_per_unit_from_source": [
+   "manhours_per_unit"
+  ],
+  "masonry_wall_capacity": [
+   "masonry_wall_capacity_capacity_kn",
+   "slenderness_reduction_R",
+   "h_over_r"
+  ],
+  "material_consumption": [
+   "material_required",
+   "base_without_waste",
+   "waste_factor"
+  ],
+  "material_stock_reconciliation": [
+   "sub_total",
+   "consumption",
+   "wastage",
+   "material_stock_reconciliation_wastage_percent",
+   "excess_wastage_percent"
+  ],
+  "material_wastage_percent": [
+   "material_wastage_percent_wastage_percent",
+   "difference"
+  ],
+  "modulus_of_elasticity_concrete": [
+   "modulus_of_elasticity_concrete_value",
+   "value_mpa"
+  ],
+  "modulus_of_rupture": [
+   "fck_n_mm2",
+   "modulus_of_rupture_value",
+   "modulus_of_rupture_n_mm2",
+   "split_cylinder_aci_n_mm2",
+   "tensile_pct_of_compressive"
+  ],
+  "post_tensioning_force": [
+   "tendon_force_kn",
+   "tendon_area_mm2",
+   "num_strands",
+   "balanced_load_kn_m",
+   "eccentricity_mm"
+  ],
+  "precast_beam_erection_check": [
+   "effective_lift_weight_t",
+   "precast_beam_erection_check_utilization_pct"
+  ],
+  "productivity_manpower_duration": [
+   "productivity",
+   "required_manpower",
+   "manhours_required",
+   "daily_required_production",
+   "duration",
+   "productivity_manpower_duration_total_cost",
+   "crew_cost_per_day",
+   "manhours"
+  ],
+  "productivity_rate": [
+   "rate_per_hour",
+   "rate_per_worker_hour",
+   "rate_per_crew_hour",
+   "crew_hours",
+   "crew_size",
+   "productivity_rate_value"
+  ],
+  "progress_kpi": [
+   "planned_pct",
+   "actual_pct",
+   "variance_pct",
+   "spi_progress"
+  ],
+  "progress_quantity": [
+   "planned_percent",
+   "actual_percent",
+   "planned_qty",
+   "actual_qty",
+   "remaining_qty",
+   "progress_variance_percent",
+   "total_qty"
+  ],
+  "rc_beam_moment_capacity": [
+   "moment_capacity_kn_m"
+  ],
+  "rc_beam_shear_capacity": [
+   "shear_capacity_kn"
+  ],
+  "rebar_by_area": [
+   "bars_per_m",
+   "total_bar_length_m",
+   "rebar_by_area_total_mass_kg"
+  ],
+  "rebar_lap_length": [
+   "lap_length_mm"
+  ],
+  "rebar_weight": [
+   "unit_mass_kg_m",
+   "rebar_weight_total_mass_kg",
+   "total_mass_t",
+   "total_length_m",
+   "metres_run"
+  ],
+  "resource_line_cost": [
+   "resource_line_cost_quantity",
+   "resource_line_cost_crew_days",
+   "labour_cost",
+   "plant_cost",
+   "material_cost",
+   "resource_line_cost_total_cost"
+  ],
+  "roads.heavy_lift_feasibility": [
+   "roads_heavy_lift_feasibility"
+  ],
+  "roi_calculator": [
+   "net_profit",
+   "roi_percent"
+  ],
+  "scaffold_load_capacity": [
+   "intended_load_kn",
+   "required_capacity_kn",
+   "safety_factor"
+  ],
+  "score_risk": [
+   "probability",
+   "impact",
+   "score"
+  ],
+  "seismic_base_shear": [
+   "base_shear_kn",
+   "seismic_response_coefficient_cs"
+  ],
+  "shear_stress_check": [
+   "shear_force_kn",
+   "width_mm",
+   "effective_depth_mm",
+   "shear_stress_n_mm2"
+  ],
+  "slab_thickness_min": [
+   "min_thickness_mm"
+  ],
+  "steel_tension_capacity": [
+   "steel_tension_capacity_capacity_kn",
+   "yield_capacity_kn",
+   "rupture_capacity_kn"
+  ],
+  "structure.axial_shortening": [
+   "structure_axial_shortening"
+  ],
+  "supervision_ratio": [
+   "civil_supervisors",
+   "structural_supervisors",
+   "piping_supervisors",
+   "electrical_supervisors",
+   "general_supervisors"
+  ],
+  "thermal.equilibrium_time": [
+   "thermal_equilibrium_time"
+  ],
+  "thermal_shrinkage_equivalence": [
+   "thermal_shrinkage_equivalence_shrinkage_strain",
+   "equivalent_temp_drop_c"
+  ],
+  "tolerance_check": [
+   "deviation",
+   "lower_limit",
+   "upper_limit",
+   "margin"
+  ],
+  "unit_cost_total": [
+   "unit_cost_total_total_cost"
+  ],
+  "unit_weight_concrete": [
+   "unit_weight_kg_m3"
+  ],
+  "weld_capacity": [
+   "weld_capacity_capacity_kn",
+   "capacity_per_mm_kn",
+   "effective_throat_mm"
+  ],
+  "wind_load_on_formwork": [
+   "wind_pressure_kpa",
+   "wind_force_kn",
+   "overturning_moment_kn_m",
+   "bending_stress_n_m2"
+  ],
+  "wind_pressure": [
+   "velocity_pressure_pa",
+   "velocity_pressure_kn_m2"
+  ]
+ },
+ "not_carried": [
+  {
+   "id": "formula:arithmetic_step",
+   "kind": "calculator",
+   "reason": "takes operator (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:beam_governing_moment",
+   "kind": "calculator",
+   "reason": "gives no figure worked out from its numeric inputs"
+  },
+  {
+   "id": "formula:beam_reactions",
+   "kind": "calculator",
+   "reason": "gives no figure worked out from its numeric inputs"
+  },
+  {
+   "id": "formula:bid_weighted_totals",
+   "kind": "calculator",
+   "reason": "takes bidders (table), weights (table): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:bim_clash_tolerance",
+   "kind": "calculator",
+   "reason": "reads a table by one of its inputs: a formula holds no table"
+  },
+  {
+   "id": "formula:bolt_shear_capacity",
+   "kind": "calculator",
+   "reason": "takes bolt_area_mm2 (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:calendar_date_step",
+   "kind": "calculator",
+   "reason": "takes start_date (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:case_rate_per_hours_worked",
+   "kind": "calculator",
+   "reason": "rounds to a number of places worked out from an input"
+  },
+  {
+   "id": "formula:cash_flow",
+   "kind": "calculator",
+   "reason": "takes monthly_value (series), monthly_cost (series): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:check_review_timeline",
+   "kind": "calculator",
+   "reason": "takes distribution_date (text), workshop_date (text), procedure_text (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:concrete_maturity_strength",
+   "kind": "calculator",
+   "reason": "takes temperature_history_c (series), time_intervals_hours (series): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:concrete_mix_slip_form",
+   "kind": "calculator",
+   "reason": "takes no number: it gives fixed values, which a formula does not hold"
+  },
+  {
+   "id": "formula:cost_plus_additions",
+   "kind": "calculator",
+   "reason": "takes rates_percent (series), basis (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:cpm_network",
+   "kind": "calculator",
+   "reason": "takes activities (table): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:crew_days_from_rate_row",
+   "kind": "calculator",
+   "reason": "takes work_item (text), quantity_unit (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:critical_path_float",
+   "kind": "calculator",
+   "reason": "refuses every input set tried inside its declared ranges: the dates are inconsistent: the start float LS - ES = 0 - 2.25 = -2.25 but the finish float LF - EF = 7050 - 19.5 = 7030.5. One activity has one total float, so"
+  },
+  {
+   "id": "formula:electrical_installation_sequence",
+   "kind": "calculator",
+   "reason": "takes stage_output_rates (table): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:enforce_critical_rules",
+   "kind": "calculator",
+   "reason": "takes document_text (text), procedure_text (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:evaluate_tender",
+   "kind": "calculator",
+   "reason": "takes tenderers (table), weights (table): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:fineness_modulus",
+   "kind": "calculator",
+   "reason": "takes sieve_retained_percentages (series): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:floor_cycle_progress",
+   "kind": "calculator",
+   "reason": "takes completed_units (series), total_units (series), weights (series): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:generate_doc_number",
+   "kind": "calculator",
+   "reason": "takes doc_type (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:guardrail_top_rail_height",
+   "kind": "calculator",
+   "reason": "takes no number: it gives fixed values, which a formula does not hold"
+  },
+  {
+   "id": "formula:manhours_scurve",
+   "kind": "calculator",
+   "reason": "takes planned_mh (series), actual_mh (series): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:mobilization_cost_estimate",
+   "kind": "calculator",
+   "reason": "the calculator gave it on 1 input sets; a formula needs 5"
+  },
+  {
+   "id": "formula:monte_carlo_cost_percentiles",
+   "kind": "calculator",
+   "reason": "takes low (series), most_likely (series), high (series): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:monte_carlo_percentiles",
+   "kind": "calculator",
+   "reason": "takes low (series), most_likely (series), high (series): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:next_ncr_status",
+   "kind": "calculator",
+   "reason": "takes ncr_status (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:pe_unit_convert",
+   "kind": "calculator",
+   "reason": "takes from_unit (text), to_unit (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:plumbing_flow_programme",
+   "kind": "calculator",
+   "reason": "takes stage_output_rates (table), fixed_stage_days (table): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:productivity_benchmark",
+   "kind": "calculator",
+   "reason": "takes work_item (text): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:rate_sources_side_by_side",
+   "kind": "calculator",
+   "reason": "takes sources (table): a harness formula takes numbers only"
+  },
+  {
+   "id": "formula:slope_fos_simple",
+   "kind": "calculator",
+   "reason": "tan(): a harness formula has no such function"
+  },
+  {
+   "id": "formula:supervision_ratio (result document_controllers)",
+   "kind": "calculator result",
+   "reason": "its expression is 5452 characters; the harness takes 2000"
+  },
+  {
+   "id": "formula:supervision_ratio (result hse_officers)",
+   "kind": "calculator result",
+   "reason": "its expression is 5412 characters; the harness takes 2000"
+  },
+  {
+   "id": "formula:supervision_ratio (result total_supervision_staff)",
+   "kind": "calculator result",
+   "reason": "its expression is 14390 characters; the harness takes 2000"
+  },
+  {
+   "id": "formula:supervision_ratio (result total_supervisors)",
+   "kind": "calculator result",
+   "reason": "its expression is 4512 characters; the harness takes 2000"
+  },
+  {
+   "id": "formula:validate_design_status",
+   "kind": "calculator",
+   "reason": "takes design_status (text), procedure_text (text): a harness formula takes numbers only"
+  }
+ ],
+ "refusals": [
+  {
+   "calculator": "backfill_volume",
+   "when": "excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 != 0 and (excavation_bank_m3 - structure_volume_m3) < 0 and structure_volume_m3 == structure_volume_m3 and excavation_bank_m3 == excavation_bank_m3",
+   "says": "structure_volume_m3 11800.0 is larger than excavation_bank_m3 10400.0: the structure cannot be larger than the excavation it stands in. Check both volumes."
+  },
+  {
+   "calculator": "backfill_volume",
+   "when": "excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 != 0 and (excavation_bank_m3 - structure_volume_m3) < 0 and structure_volume_m3 == structure_volume_m3 and excavation_bank_m3 == excavation_bank_m3",
+   "says": "structure_volume_m3 232000.0 is larger than excavation_bank_m3 12800.0: the structure cannot be larger than the excavation it stands in. Check both volumes."
+  },
+  {
+   "calculator": "backfill_volume",
+   "when": "excavation_bank_m3 >= 0 and structure_volume_m3 >= 0 and excavation_bank_m3 == 0",
+   "says": "excavation_bank_m3 is 0: backfill needs the excavated bank volume, more than 0, and the structure volume."
+  },
+  {
+   "calculator": "beam_moment_fixed_udl",
+   "when": "span_m <= 0",
+   "says": "span_m must be > 0."
+  },
+  {
+   "calculator": "beam_moment_point_load",
+   "when": "span_m <= 0",
+   "says": "span_m must be > 0."
+  },
+  {
+   "calculator": "beam_moment_point_load",
+   "when": "span_m > 0 and point_load_kn >= 0 and distance_from_left_m >= 0 and distance_from_left_m > span_m",
+   "says": "distance_from_left_m must lie on the span [0, span_m]."
+  },
+  {
+   "calculator": "beam_moment_simple",
+   "when": "span_m <= 0",
+   "says": "span_m must be > 0."
+  },
+  {
+   "calculator": "column_axial_capacity",
+   "when": "gross_area_mm2 > 0 and steel_area_mm2 >= 0 and steel_area_mm2 >= gross_area_mm2",
+   "says": "gross_area_mm2 must be > steel_area_mm2 >= 0."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 != 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (0 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2))",
+   "says": "ValueError: steel plus reinforcement area exceeds the gross section"
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 != 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (0 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2))",
+   "says": "ValueError: steel plus reinforcement area exceeds the gross section"
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 == 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and rebar_area_mm2 == 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 != 0 and steel_area_mm2 >= 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (steel_area_mm2 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2))",
+   "says": "ValueError: steel plus reinforcement area exceeds the gross section"
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 != 0 and steel_area_mm2 >= 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (0 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2))",
+   "says": "ValueError: steel plus reinforcement area exceeds the gross section"
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 == 0 and steel_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (steel_area_mm2 + 0) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2))",
+   "says": "ValueError: steel plus reinforcement area exceeds the gross section"
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and rebar_area_mm2 == 0 and steel_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and steel_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (steel_area_mm2 + 0) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2))",
+   "says": "ValueError: steel plus reinforcement area exceeds the gross section"
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 != 0 and steel_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 == 0 and rebar_area_mm2 != 0 and rebar_area_mm2 >= 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (0 + rebar_area_mm2) > (3.141592653589793 * ((column_diameter_mm / 2) ** 2))",
+   "says": "ValueError: steel plus reinforcement area exceeds the gross section"
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 == 0 and rebar_area_mm2 == 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 == 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_area_mm2 == 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam != 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "composite_column_design",
+   "when": "column_diameter_mm > 0 and axial_load_kn >= 0 and concrete_grade_n_mm2 > 0 and steel_fy_mpa > 0 and rebar_fy_mpa > 0 and use_i_beam == 0 and (3.141592653589793 * ((column_diameter_mm / 2) ** 2)) >= 0",
+   "says": "A column is worked from its steel. Give steel_area_mm2 for a composite column (a structural steel section filled with or encased in concrete), rebar_area_mm2 for a reinforced concrete column, or both to compare them."
+  },
+  {
+   "calculator": "concrete_curing_time",
+   "when": "target_strength_fraction <= 0",
+   "says": "target_strength_fraction must be > 0."
+  },
+  {
+   "calculator": "concrete_mix_design_sg",
+   "when": "w_c_ratio > 0 and min(cement_sg, fine_agg_sg, coarse_agg_sg) > 0 and fine_agg_ratio >= 0 and coarse_agg_ratio >= 0 and dune_sand_pct != 0",
+   "says": "ValueError: dune_sand_pct is not applied in the absolute-volume mix (no dune-sand SG is defined). Omit it or pass 0."
+  },
+  {
+   "calculator": "concrete_mix_proportions",
+   "when": "always",
+   "says": "concrete_mix_proportions requires wet_volume and cement_parts:sand_parts:aggregate_parts \u2014 refuse invented mixes."
+  },
+  {
+   "calculator": "concrete_mix_proportions",
+   "when": "cement_parts <= 0",
+   "says": "cement parts must be more than 0"
+  },
+  {
+   "calculator": "concrete_mix_proportions",
+   "when": "wet_volume <= 0",
+   "says": "wet concrete volume must be more than 0"
+  },
+  {
+   "calculator": "concrete_mix_proportions",
+   "when": "wet_volume > 0 and cement_parts > 0 and sand_parts >= 0 and aggregate_parts >= 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent",
+   "says": "waste_percent 0.00134 reads as a fraction, and waste_percent is in percent: write 0.134 for 0.134 percent."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m != 0",
+   "says": "top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m != 0 and length_m == 0",
+   "says": "top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m != 0",
+   "says": "top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and bottom_width_m >= 0 and quantity > 0 and bottom_width_m == 0 and bottom_width_m == 0 and length_m == 0",
+   "says": "top_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m != 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and depth_m >= 0 and quantity > 0 and length_m == 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m != 0",
+   "says": "height_m not given: a cylinder needs diameter_m and height_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and diameter_m >= 0 and quantity > 0 and diameter_m == 0",
+   "says": "height_m not given: a cylinder needs diameter_m and height_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and height_m >= 0 and quantity > 0 and length_m != 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and height_m >= 0 and quantity > 0 and length_m == 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and quantity > 0 and length_m != 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and quantity > 0 and length_m == 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m != 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m == 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent",
+   "says": "waste_percent 0.0456 reads as a fraction, and waste_percent is in percent: write 4.56 for 4.56 percent."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m != 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m == 0",
+   "says": "width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and thickness_m >= 0 and quantity > 0 and length_m != 0 and thickness_m != 0",
+   "says": "width_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and thickness_m >= 0 and quantity > 0 and length_m != 0 and thickness_m == 0",
+   "says": "width_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and thickness_m >= 0 and quantity > 0 and length_m == 0 and thickness_m != 0",
+   "says": "width_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and thickness_m >= 0 and quantity > 0 and length_m == 0 and thickness_m == 0",
+   "says": "width_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and top_width_m >= 0 and quantity > 0 and top_width_m != 0 and length_m != 0",
+   "says": "bottom_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and top_width_m >= 0 and quantity > 0 and top_width_m != 0 and length_m == 0",
+   "says": "bottom_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and top_width_m >= 0 and quantity > 0 and top_width_m == 0 and top_width_m == 0 and length_m != 0",
+   "says": "bottom_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and top_width_m >= 0 and quantity > 0 and top_width_m == 0 and top_width_m == 0 and length_m == 0",
+   "says": "bottom_width_m and depth_m not given: a trapezoidal section needs top_width_m, bottom_width_m, depth_m and length_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and quantity > 0 and length_m != 0 and width_m != 0",
+   "says": "thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and quantity > 0 and length_m != 0 and width_m == 0",
+   "says": "thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and quantity > 0 and length_m == 0 and width_m != 0",
+   "says": "thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and quantity > 0 and length_m == 0 and width_m == 0",
+   "says": "thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m != 0 and width_m != 0 and thickness_m == 0",
+   "says": "thickness_m is 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m != 0 and width_m == 0 and thickness_m != 0",
+   "says": "width_m is 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m != 0 and width_m == 0 and thickness_m == 0",
+   "says": "width_m and thickness_m are 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m == 0 and width_m != 0 and thickness_m != 0",
+   "says": "length_m is 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m == 0 and width_m != 0 and thickness_m == 0",
+   "says": "length_m and thickness_m are 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent <= 0 and length_m == 0 and width_m == 0 and thickness_m != 0",
+   "says": "length_m and width_m are 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent",
+   "says": "waste_percent 0.4 reads as a fraction, and waste_percent is in percent: write 40 for 40 percent."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m != 0 and width_m != 0 and thickness_m == 0",
+   "says": "thickness_m is 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m != 0 and width_m == 0 and thickness_m != 0",
+   "says": "width_m is 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m != 0 and width_m == 0 and thickness_m == 0",
+   "says": "width_m and thickness_m are 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m == 0 and width_m != 0 and thickness_m != 0",
+   "says": "length_m is 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m == 0 and width_m != 0 and thickness_m == 0",
+   "says": "length_m and thickness_m are 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "length_m >= 0 and width_m >= 0 and thickness_m >= 0 and diameter_m >= 0 and height_m >= 0 and top_width_m >= 0 and bottom_width_m >= 0 and depth_m >= 0 and quantity > 0 and waste_percent >= 0 and waste_percent > 0 and waste_percent >= 1 and length_m == 0 and width_m == 0 and thickness_m != 0",
+   "says": "length_m and width_m are 0: a rectangular element needs length_m, width_m and thickness_m, each more than 0."
+  },
+  {
+   "calculator": "concrete_volume",
+   "when": "quantity > 0",
+   "says": "length_m, width_m and thickness_m not given: a rectangular element needs length_m, width_m and thickness_m."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.0301 reads as a fraction, and margin_percent is in percent: write 3.01 for 3.01 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100",
+   "says": "indirect_percent 0.00165 reads as a fraction, and indirect_percent is in percent: write 0.165 for 0.165 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "indirect_percent 0.0667 reads as a fraction, and indirect_percent is in percent: write 6.67 for 6.67 percent. margin_percent 0.0232 reads as a fraction, and margin_percent is in percent: write 2.32 for 2.32 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "indirect_percent 0.0535 reads as a fraction, and indirect_percent is in percent: write 5.35 for 5.35 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "indirect_percent 0.537 reads as a fraction, and indirect_percent is in percent: write 53.7 for 53.7 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.0025 reads as a fraction, and margin_percent is in percent: write 0.25 for 0.25 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent <= 0 and margin_percent <= 0 and margin_percent < 100",
+   "says": "waste_percent 0.00446 reads as a fraction, and waste_percent is in percent: write 0.446 for 0.446 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "waste_percent 0.00172 reads as a fraction, and waste_percent is in percent: write 0.172 for 0.172 percent. margin_percent 0.0106 reads as a fraction, and margin_percent is in percent: write 1.06 for 1.06 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "waste_percent 0.291 reads as a fraction, and waste_percent is in percent: write 29.1 for 29.1 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "waste_percent 0.156 reads as a fraction, and waste_percent is in percent: write 15.6 for 15.6 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100",
+   "says": "waste_percent 0.00136 reads as a fraction, and waste_percent is in percent: write 0.136 for 0.136 percent. indirect_percent 0.511 reads as a fraction, and indirect_percent is in percent: write 51.1 for 51.1 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "waste_percent 0.412 reads as a fraction, and waste_percent is in percent: write 41.2 for 41.2 percent. indirect_percent 0.0631 reads as a fraction, and indirect_percent is in percent: write 6.31 for 6.31 percent. margin_percent 0.0267 reads as a fraction, and margin_percent is in percent: write 2.67 for 2.67 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "waste_percent 0.113 reads as a fraction, and waste_percent is in percent: write 11.3 for 11.3 percent. indirect_percent 0.0579 reads as a fraction, and indirect_percent is in percent: write 5.79 for 5.79 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "waste_percent 0.0013 reads as a fraction, and waste_percent is in percent: write 0.13 for 0.13 percent. indirect_percent 0.816 reads as a fraction, and indirect_percent is in percent: write 81.6 for 81.6 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent <= 0 and margin_percent < 100",
+   "says": "waste_percent 0.0411 reads as a fraction, and waste_percent is in percent: write 4.11 for 4.11 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "waste_percent 0.00166 reads as a fraction, and waste_percent is in percent: write 0.166 for 0.166 percent. margin_percent 0.0447 reads as a fraction, and margin_percent is in percent: write 4.47 for 4.47 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "waste_percent 0.651 reads as a fraction, and waste_percent is in percent: write 65.1 for 65.1 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "waste_percent 0.218 reads as a fraction, and waste_percent is in percent: write 21.8 for 21.8 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.0135 reads as a fraction, and margin_percent is in percent: write 1.35 for 1.35 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100",
+   "says": "indirect_percent 0.00821 reads as a fraction, and indirect_percent is in percent: write 0.821 for 0.821 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "indirect_percent 0.272 reads as a fraction, and indirect_percent is in percent: write 27.2 for 27.2 percent. margin_percent 0.459 reads as a fraction, and margin_percent is in percent: write 45.9 for 45.9 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "indirect_percent 0.00105 reads as a fraction, and indirect_percent is in percent: write 0.105 for 0.105 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "indirect_percent 0.00427 reads as a fraction, and indirect_percent is in percent: write 0.427 for 0.427 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.0973 reads as a fraction, and margin_percent is in percent: write 9.73 for 9.73 percent."
+  },
+  {
+   "calculator": "cost_buildup_concrete",
+   "when": "quantity_m3 >= 0 and cement_kg_m3 >= 50 and cement_kg_m3 <= 1000 and aggregate_kg_m3 >= 300 and aggregate_kg_m3 <= 4000 and water_l_m3 >= 50 and water_l_m3 <= 400 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.00288 reads as a fraction, and margin_percent is in percent: write 0.288 for 0.288 percent."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100",
+   "says": "indirect_percent 0.444 reads as a fraction, and indirect_percent is in percent: write 44.4 for 44.4 percent."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "indirect_percent 0.00669 reads as a fraction, and indirect_percent is in percent: write 0.669 for 0.669 percent. margin_percent 0.378 reads as a fraction, and margin_percent is in percent: write 37.8 for 37.8 percent."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "indirect_percent 0.013 reads as a fraction, and indirect_percent is in percent: write 1.3 for 1.3 percent."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "indirect_percent 0.0163 reads as a fraction, and indirect_percent is in percent: write 1.63 for 1.63 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.0016 reads as a fraction, and margin_percent is in percent: write 0.16 for 0.16 percent."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "area_m2 >= 0 and shuttering_uses > 0 and crane_output_m2_hr > 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_formwork",
+   "when": "crane_output_m2_hr <= 0",
+   "says": "crane output must be more than 0"
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg <= 0",
+   "says": "quantity must be more than 0"
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent <= 0 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.00161 reads as a fraction, and margin_percent is in percent: write 0.161 for 0.161 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100",
+   "says": "indirect_percent 0.502 reads as a fraction, and indirect_percent is in percent: write 50.2 for 50.2 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "indirect_percent 0.00255 reads as a fraction, and indirect_percent is in percent: write 0.255 for 0.255 percent. margin_percent 0.00169 reads as a fraction, and margin_percent is in percent: write 0.169 for 0.169 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "indirect_percent 0.0567 reads as a fraction, and indirect_percent is in percent: write 5.67 for 5.67 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "indirect_percent 0.0146 reads as a fraction, and indirect_percent is in percent: write 1.46 for 1.46 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.0252 reads as a fraction, and margin_percent is in percent: write 2.52 for 2.52 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent <= 0 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent <= 0 and margin_percent <= 0 and margin_percent < 100",
+   "says": "waste_percent 0.00335 reads as a fraction, and waste_percent is in percent: write 0.335 for 0.335 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "waste_percent 0.0758 reads as a fraction, and waste_percent is in percent: write 7.58 for 7.58 percent. margin_percent 0.00368 reads as a fraction, and margin_percent is in percent: write 0.368 for 0.368 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent <= 0 and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "waste_percent 0.254 reads as a fraction, and waste_percent is in percent: write 25.4 for 25.4 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100",
+   "says": "waste_percent 0.0016 reads as a fraction, and waste_percent is in percent: write 0.16 for 0.16 percent. indirect_percent 0.131 reads as a fraction, and indirect_percent is in percent: write 13.1 for 13.1 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "waste_percent 0.00822 reads as a fraction, and waste_percent is in percent: write 0.822 for 0.822 percent. indirect_percent 0.0013 reads as a fraction, and indirect_percent is in percent: write 0.13 for 0.13 percent. margin_percent 0.07 reads as a fraction, and margin_percent is in percent: write 7 for 7 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "waste_percent 0.133 reads as a fraction, and waste_percent is in percent: write 13.3 for 13.3 percent. indirect_percent 0.133 reads as a fraction, and indirect_percent is in percent: write 13.3 for 13.3 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "waste_percent 0.04 reads as a fraction, and waste_percent is in percent: write 4 for 4 percent. indirect_percent 0.00202 reads as a fraction, and indirect_percent is in percent: write 0.202 for 0.202 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent <= 0 and margin_percent < 100",
+   "says": "waste_percent 0.00286 reads as a fraction, and waste_percent is in percent: write 0.286 for 0.286 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "waste_percent 0.00166 reads as a fraction, and waste_percent is in percent: write 0.166 for 0.166 percent. margin_percent 0.011 reads as a fraction, and margin_percent is in percent: write 1.1 for 1.1 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "waste_percent 0.729 reads as a fraction, and waste_percent is in percent: write 72.9 for 72.9 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "waste_percent 0.00108 reads as a fraction, and waste_percent is in percent: write 0.108 for 0.108 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent >= 1 and indirect_percent <= 0 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.195 reads as a fraction, and margin_percent is in percent: write 19.5 for 19.5 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent <= 0 and margin_percent < 100",
+   "says": "indirect_percent 0.0198 reads as a fraction, and indirect_percent is in percent: write 1.98 for 1.98 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "indirect_percent 0.0141 reads as a fraction, and indirect_percent is in percent: write 1.41 for 1.41 percent. margin_percent 0.0203 reads as a fraction, and margin_percent is in percent: write 2.03 for 2.03 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent < 100",
+   "says": "indirect_percent 0.00141 reads as a fraction, and indirect_percent is in percent: write 0.141 for 0.141 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent < 1 and indirect_percent == indirect_percent and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "indirect_percent 0.629 reads as a fraction, and indirect_percent is in percent: write 62.9 for 62.9 percent. margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent < 1 and margin_percent == margin_percent",
+   "says": "margin_percent 0.0104 reads as a fraction, and margin_percent is in percent: write 1.04 for 1.04 percent."
+  },
+  {
+   "calculator": "cost_buildup_rebar",
+   "when": "quantity_kg > 0 and waste_percent > 0 and waste_percent >= 1 and indirect_percent > 0 and indirect_percent >= 1 and margin_percent > 0 and margin_percent >= 1 and margin_percent >= 100",
+   "says": "margin must be less than 100 percent: margin_percent is the margin on selling price, so 100 or more leaves no selling price."
+  },
+  {
+   "calculator": "cost_per_area",
+   "when": "area <= 0",
+   "says": "area must be > 0 \u2014 cannot compute a unit cost from a zero or negative area."
+  },
+  {
+   "calculator": "crane_cost_estimate",
+   "when": "always",
+   "says": "remote_area_factor not given: give 1 for no remote-area uplift"
+  },
+  {
+   "calculator": "crane_cost_estimate",
+   "when": "crane_capacity_tons <= 0",
+   "says": "crane capacity (recorded, not priced) must be more than 0"
+  },
+  {
+   "calculator": "crane_cost_estimate",
+   "when": "include_operator != 0 and include_riggers != 0",
+   "says": "crew included but its rate was not given"
+  },
+  {
+   "calculator": "crane_cost_estimate",
+   "when": "include_operator != 0 and include_riggers == 0",
+   "says": "crew included but its rate was not given"
+  },
+  {
+   "calculator": "crane_cost_estimate",
+   "when": "include_operator == 0 and include_riggers != 0",
+   "says": "crew included but its rate was not given"
+  },
+  {
+   "calculator": "crane_lift_capacity",
+   "when": "chart_capacity_t <= 0",
+   "says": "chart_capacity_t must be > 0."
+  },
+  {
+   "calculator": "crane_lift_capacity",
+   "when": "chart_capacity_t > 0 and deductions_t >= 0 and load_t >= 0 and (chart_capacity_t - deductions_t) <= 0",
+   "says": "deductions_t must be less than chart_capacity_t (net capacity would be <= 0)."
+  },
+  {
+   "calculator": "crane_planning",
+   "when": "crane_capacity_tons <= 0",
+   "says": "crane capacity must be more than 0"
+  },
+  {
+   "calculator": "crane_planning",
+   "when": "total_lift_demand_tons >= 0 and crane_capacity_tons <= 0 and crane_capacity_tons == crane_capacity_tons",
+   "says": "crane_capacity_tons must be more than 0 (given 0.0); a crane plan with 0 there lifts nothing"
+  },
+  {
+   "calculator": "crane_planning",
+   "when": "total_lift_demand_tons >= 0 and crane_capacity_tons > 0 and utilization_pct > 0 and shifts_per_day > 0 and hours_per_shift > 0 and cycle_time_minutes > 0 and working_days > 0 and utilization_pct > 0 and utilization_pct < 1 and utilization_pct == utilization_pct",
+   "says": "utilization_pct 0.00138 reads as a fraction, and utilization_pct is in percent: write 0.138 for 0.138 percent."
+  },
+  {
+   "calculator": "crane_planning",
+   "when": "total_lift_demand_tons >= 0 and crane_capacity_tons > 0 and utilization_pct > 0 and shifts_per_day > 0 and hours_per_shift > 0 and cycle_time_minutes > 0 and working_days > 0 and utilization_pct > 0 and utilization_pct < 1 and utilization_pct == utilization_pct",
+   "says": "utilization_pct 0.0425 reads as a fraction, and utilization_pct is in percent: write 4.25 for 4.25 percent."
+  },
+  {
+   "calculator": "crane_planning",
+   "when": "utilization_pct <= 0",
+   "says": "crane utilisation, percent must be more than 0"
+  },
+  {
+   "calculator": "crew_sizing",
+   "when": "hours_per_day <= 0",
+   "says": "working hours per day must be more than 0"
+  },
+  {
+   "calculator": "crew_sizing",
+   "when": "min(quantity, duration_days, rate_per_crew_day) <= 0",
+   "says": "quantity, duration_days and rate_per_crew_day must all be > 0."
+  },
+  {
+   "calculator": "crew_sizing",
+   "when": "min(quantity, duration_days, rate_per_crew_day) > 0 and crew_size <= 0",
+   "says": "crew_size, the persons in one crew, must be > 0 when given."
+  },
+  {
+   "calculator": "crew_sizing",
+   "when": "min(quantity, duration_days, rate_per_crew_day) > 0 and crews > 0 and crew_size <= 0",
+   "says": "crew_size, the persons in one crew, must be > 0 when given."
+  },
+  {
+   "calculator": "delay_damages_daily",
+   "when": "days >= 0",
+   "says": "delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates)."
+  },
+  {
+   "calculator": "delay_damages_daily",
+   "when": "rate_percent != 0 and contract_amount == 0 and rate_percent >= 0 and amount_per_day == 0 and days >= 0",
+   "says": "delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates)."
+  },
+  {
+   "calculator": "delay_damages_daily",
+   "when": "rate_percent != 0 and contract_amount == 0 and rate_percent >= 0 and days >= 0",
+   "says": "delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates)."
+  },
+  {
+   "calculator": "delay_damages_daily",
+   "when": "rate_percent == 0 and contract_amount == 0 and amount_per_day == 0 and days >= 0",
+   "says": "delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates)."
+  },
+  {
+   "calculator": "delay_damages_daily",
+   "when": "rate_percent == 0 and contract_amount == 0 and days >= 0",
+   "says": "delay_damages_daily needs a contract_amount (unbound delay-damages / empty rates)."
+  },
+  {
+   "calculator": "dewatering_uplift_check",
+   "when": "water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and (water_depth * water_unit_weight) <= 0 and (floor_thickness * concrete_unit_weight) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "dewatering_uplift_check",
+   "when": "water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) < 1.2 and (floor_thickness * concrete_unit_weight) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "dewatering_uplift_check",
+   "when": "water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) >= 1.2 and (floor_thickness * concrete_unit_weight) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "dewatering_uplift_check",
+   "when": "water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and required_fos > 0 and (water_depth * water_unit_weight) <= 0 and (floor_thickness * concrete_unit_weight) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "dewatering_uplift_check",
+   "when": "water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and required_fos > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) < required_fos and (floor_thickness * concrete_unit_weight) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "dewatering_uplift_check",
+   "when": "water_depth >= 0 and raft_thickness >= 0 and floor_count >= 0 and floor_thickness >= 0 and concrete_unit_weight > 0 and water_unit_weight > 0 and required_fos > 0 and (water_depth * water_unit_weight) > 0 and (water_depth * water_unit_weight) != 0 and (((raft_thickness * concrete_unit_weight) + ((floor_count * floor_thickness) * concrete_unit_weight)) / (water_depth * water_unit_weight)) >= required_fos and (floor_thickness * concrete_unit_weight) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "diaphragm_wall_panel_volume",
+   "when": "panel_length <= 0",
+   "says": "panel length, wall thickness and excavation depth must be > 0."
+  },
+  {
+   "calculator": "diaphragm_wall_panel_volume",
+   "when": "panel_length > 0 and wall_thickness <= 0",
+   "says": "panel length, wall thickness and excavation depth must be > 0."
+  },
+  {
+   "calculator": "diaphragm_wall_panel_volume",
+   "when": "panel_length > 0 and wall_thickness > 0 and excavation_depth <= 0",
+   "says": "panel length, wall thickness and excavation depth must be > 0."
+  },
+  {
+   "calculator": "excavation_volume",
+   "when": "min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m != 0 and depth_m == 0",
+   "says": "depth_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0."
+  },
+  {
+   "calculator": "excavation_volume",
+   "when": "min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m != 0",
+   "says": "width_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0."
+  },
+  {
+   "calculator": "excavation_volume",
+   "when": "min(length_m, width_m, depth_m) >= 0 and length_m != 0 and width_m == 0 and depth_m == 0",
+   "says": "width_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0."
+  },
+  {
+   "calculator": "excavation_volume",
+   "when": "min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m != 0",
+   "says": "length_m is 0: an excavation needs length_m, width_m and depth_m, each more than 0."
+  },
+  {
+   "calculator": "excavation_volume",
+   "when": "min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m != 0 and depth_m == 0",
+   "says": "length_m and depth_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0."
+  },
+  {
+   "calculator": "excavation_volume",
+   "when": "min(length_m, width_m, depth_m) >= 0 and length_m == 0 and width_m == 0 and depth_m != 0",
+   "says": "length_m and width_m are 0: an excavation needs length_m, width_m and depth_m, each more than 0."
+  },
+  {
+   "calculator": "fall_arrest_force",
+   "when": "worker_mass_kg > 0 and free_fall_m >= 0 and deceleration_distance_m <= 0",
+   "says": "deceleration_distance_m must be > 0."
+  },
+  {
+   "calculator": "foundation_bearing_pressure",
+   "when": "foundation_width_m <= 0",
+   "says": "foundation_width_m and foundation_length_m must be > 0"
+  },
+  {
+   "calculator": "foundation_bearing_pressure",
+   "when": "foundation_width_m > 0 and foundation_length_m <= 0",
+   "says": "foundation_width_m and foundation_length_m must be > 0"
+  },
+  {
+   "calculator": "interim_payment_to_date",
+   "when": "always",
+   "says": "previously_certified is required (the net total of earlier certificates; 0 for the first), or previous_work_value (the value of their work before deductions); neither has a default."
+  },
+  {
+   "calculator": "interim_payment_to_date",
+   "when": "always",
+   "says": "Give the earlier certificates once: previously_certified (net, after deductions) or previous_work_value (before deductions), not both."
+  },
+  {
+   "calculator": "interim_payment_to_date",
+   "when": "materials_on_site != 0 and min(work_value_to_date, materials_on_site, previously_certified) >= 0 and (retention_percent + 0) >= 0 and (retention_percent + 0) <= 100 and advance_recovery_limit >= 0",
+   "says": "advance_recovery_limit is given without advance_recovery_percent: give the contract's rate of recovery."
+  },
+  {
+   "calculator": "interim_payment_to_date",
+   "when": "materials_on_site == 0 and min(work_value_to_date, 0, previously_certified) >= 0 and (retention_percent + 0) >= 0 and (retention_percent + 0) <= 100 and advance_recovery_limit >= 0",
+   "says": "advance_recovery_limit is given without advance_recovery_percent: give the contract's rate of recovery."
+  },
+  {
+   "calculator": "interior_finishes_takeoff",
+   "when": "door_height_m <= 0",
+   "says": "door height must be more than 0"
+  },
+  {
+   "calculator": "interior_finishes_takeoff",
+   "when": "door_width_m <= 0",
+   "says": "door width must be more than 0"
+  },
+  {
+   "calculator": "interior_finishes_takeoff",
+   "when": "floor_to_ceiling_m <= 0",
+   "says": "floor_to_ceiling_m is required (> 0): the height varies per project and per floor and is never assumed here. Take it from the section drawing or project facts."
+  },
+  {
+   "calculator": "interior_finishes_takeoff",
+   "when": "floor_to_ceiling_m > 0 and doors_per_room > 0",
+   "says": "doors per room were given without their size"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "always",
+   "says": "budget man-hours for one unit not given, and not both budget hours and budget quantity"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "budget_manhours_per_unit <= 0",
+   "says": "budget man-hours for one unit must be more than 0"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "budget_quantity <= 0",
+   "says": "budget quantity must be more than 0"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "forecast_quantity <= 0",
+   "says": "forecast quantity must be more than 0"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "forecast_quantity_previous <= 0",
+   "says": "forecast quantity at the previous report must be more than 0"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "project_total_manhours_at_forecast <= 0",
+   "says": "project's total man-hours at forecast quantity at budget rate must be more than 0"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date <= 0 and (quantity_to_date - quantity_to_date_previous) <= 0 and (quantity_to_date - quantity_to_date_previous) == (quantity_to_date - quantity_to_date_previous) and forecast_quantity_previous != 0 and project_total_manhours_at_forecast == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date <= 0 and (quantity_to_date - quantity_to_date_previous) <= 0 and (quantity_to_date - quantity_to_date_previous) == (quantity_to_date - quantity_to_date_previous) and forecast_quantity_previous == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous != 0 and hours_to_date_previous != 0 and quantity_to_date > 0 and quantity_to_date != 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date > 0 and (quantity_to_date - quantity_to_date_previous) > 0 and (quantity_to_date - quantity_to_date_previous) != 0 and ((quantity_to_date - quantity_to_date_previous) * budget_manhours_per_unit) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous != 0 and hours_to_date_previous == 0 and quantity_to_date > 0 and quantity_to_date != 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date > 0 and (quantity_to_date - quantity_to_date_previous) > 0 and (quantity_to_date - quantity_to_date_previous) != 0 and ((quantity_to_date - quantity_to_date_previous) * budget_manhours_per_unit) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous != 0 and hours_to_date_previous == 0 and quantity_to_date > 0 and quantity_to_date != 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) > 0 and (quantity_to_date * budget_manhours_per_unit) != 0 and quantity_to_date > 0 and (quantity_to_date - quantity_to_date_previous) <= 0 and (quantity_to_date - quantity_to_date_previous) == (quantity_to_date - quantity_to_date_previous) and quantity_to_date_previous > 0 and forecast_quantity == forecast_quantity and forecast_quantity != 0 and project_total_manhours_at_forecast == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous == 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date <= 0 and (quantity_to_date - 0) <= 0 and (quantity_to_date - 0) == (quantity_to_date - 0) and forecast_quantity_previous == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous == 0 and hours_to_date_previous != 0 and quantity_to_date <= 0 and forecast_quantity == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous == 0 and hours_to_date_previous != 0 and quantity_to_date > 0 and quantity_to_date != 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date > 0 and (quantity_to_date - 0) > 0 and (quantity_to_date - 0) != 0 and ((quantity_to_date - 0) * budget_manhours_per_unit) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous == 0 and hours_to_date_previous != 0 and quantity_to_date > 0 and quantity_to_date != 0 and forecast_quantity == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous == 0 and hours_to_date_previous == 0 and quantity_to_date <= 0 and forecast_quantity == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "labour_productivity_report_line",
+   "when": "quantity_to_date_previous == 0 and hours_to_date_previous == 0 and quantity_to_date > 0 and quantity_to_date != 0 and forecast_quantity != 0 and (quantity_to_date * budget_manhours_per_unit) <= 0 and quantity_to_date > 0 and (quantity_to_date - 0) > 0 and (quantity_to_date - 0) != 0 and ((quantity_to_date - 0) * budget_manhours_per_unit) == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "crew_size <= 0 and crew_size <= 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "crew_size > 0 and crew_size > 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day, the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "hours_per_day <= 0 and hours_per_day <= 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "hours_per_day > 0 and hours_per_day > 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day, the crew size not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "output_per_day <= 0 and output_per_day <= 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "output_per_day > 0 and output_per_day > 0",
+   "says": "not worked: no man-hours for one unit stated, and the crew size, the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "stated_manhours_per_unit <= 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day, the crew size, the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "stated_manhours_per_unit <= 0 and output_per_day <= 0 and crew_size <= 0 and hours_per_day > 0 and output_per_day <= 0 and crew_size <= 0 and hours_per_day > 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day, the crew size not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "stated_manhours_per_unit <= 0 and output_per_day <= 0 and crew_size > 0 and hours_per_day > 0 and output_per_day <= 0 and crew_size > 0 and hours_per_day > 0",
+   "says": "not worked: no man-hours for one unit stated, and the output in a working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "stated_manhours_per_unit <= 0 and output_per_day > 0 and crew_size <= 0 and hours_per_day <= 0 and output_per_day > 0 and crew_size <= 0 and hours_per_day <= 0",
+   "says": "not worked: no man-hours for one unit stated, and the crew size, the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "stated_manhours_per_unit <= 0 and output_per_day > 0 and crew_size <= 0 and hours_per_day > 0 and output_per_day > 0 and crew_size <= 0 and hours_per_day > 0",
+   "says": "not worked: no man-hours for one unit stated, and the crew size not given (or not above 0)"
+  },
+  {
+   "calculator": "manhours_per_unit_from_source",
+   "when": "stated_manhours_per_unit <= 0 and output_per_day > 0 and crew_size > 0 and hours_per_day <= 0 and output_per_day > 0 and crew_size > 0 and hours_per_day <= 0",
+   "says": "not worked: no man-hours for one unit stated, and the hours of the working day not given (or not above 0)"
+  },
+  {
+   "calculator": "material_consumption",
+   "when": "always",
+   "says": "material_consumption requires quantity_of_work and output_per_unit \u2014 refuse without inputs."
+  },
+  {
+   "calculator": "material_consumption",
+   "when": "output_per_unit <= 0",
+   "says": "output_per_unit must be > 0."
+  },
+  {
+   "calculator": "material_consumption",
+   "when": "output_per_unit <= 0",
+   "says": "output per unit must be more than 0"
+  },
+  {
+   "calculator": "material_consumption",
+   "when": "output_per_unit > 0 and waste_percent > 0 and waste_percent < 1 and waste_percent == waste_percent",
+   "says": "waste_percent 0.00362 reads as a fraction, and waste_percent is in percent: write 0.362 for 0.362 percent."
+  },
+  {
+   "calculator": "material_stock_reconciliation",
+   "when": "accounted_for <= 0",
+   "says": "accounted for: theoretical consumption of what was produced, or the issues must be more than 0"
+  },
+  {
+   "calculator": "material_stock_reconciliation",
+   "when": "accounted_for == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "material_wastage_percent",
+   "when": "agreed_production <= 0",
+   "says": "agreed (measured) production must be more than 0"
+  },
+  {
+   "calculator": "material_wastage_percent",
+   "when": "agreed_production == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "precast_beam_erection_check",
+   "when": "crane_capacity_t == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "always",
+   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day <= 0",
+   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day <= 0 and day_rate <= 0 and gang_cost_per_day <= 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
+   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day <= 0 and day_rate <= 0 and gang_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
+   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day <= 0 and day_rate > 0 and man_hours <= 0 and man_hours == man_hours",
+   "says": "The man-hours must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day <= 0 and day_rate > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) <= 0 and (quantity_executed / man_hours) == (quantity_executed / man_hours)",
+   "says": "The labour productivity must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day <= 0 and day_rate > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
+   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day > 0",
+   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day > 0 and man_hours <= 0 and man_hours == man_hours",
+   "says": "The man-hours must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) <= 0 and (quantity_executed / man_hours) == (quantity_executed / man_hours)",
+   "says": "The labour productivity must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours <= 0 and available_hours == available_hours",
+   "says": "The available hours must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production <= 0 and daily_production == daily_production",
+   "says": "The daily production must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "crew_cost_per_day > 0 and man_hours > 0 and man_hours != 0 and (quantity_executed / man_hours) > 0 and (quantity_executed / man_hours) != 0 and available_hours > 0 and available_hours != 0 and daily_production > 0 and daily_production != 0 and remaining_days <= 0 and remaining_days == remaining_days",
+   "says": "The remaining duration must be greater than zero; 0.0 was given, so it cannot be used."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "day_rate <= 0",
+   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "day_rate > 0",
+   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "gang_cost_per_day <= 0",
+   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
+  },
+  {
+   "calculator": "productivity_manpower_duration",
+   "when": "gang_cost_per_day > 0",
+   "says": "productivity_manpower_duration needs paired inputs (no invented rates): quantity_executed (qty) + man_hours (h); quantity (qty) + productivity (qty/h); quantity (qty) + daily_production (qty/day); quantity (qty) + productivity_rate (qty/gang-day) + crew_cost_per_day (currency/day); manpower (persons) + working_hours (h); remaining_manhours (h) + available_hours (h); or remaining_qty (qty) + remaining_days (days)."
+  },
+  {
+   "calculator": "productivity_rate",
+   "when": "labor_hours <= 0",
+   "says": "labor_hours must be > 0"
+  },
+  {
+   "calculator": "productivity_rate",
+   "when": "labor_hours > 0 and labor_hours != 0 and crew_size <= 0",
+   "says": "crew_size must be > 0 -- a crew has at least one person."
+  },
+  {
+   "calculator": "progress_kpi",
+   "when": "planned_cum <= 0 and planned_total <= 0",
+   "says": "planned_total must be > 0."
+  },
+  {
+   "calculator": "progress_kpi",
+   "when": "planned_cum > 0 and planned_cum != 0 and planned_total <= 0",
+   "says": "planned_total must be > 0."
+  },
+  {
+   "calculator": "progress_quantity",
+   "when": "total_qty <= 0",
+   "says": "progress_quantity requires total_qty > 0 \u2014 refuse empty total."
+  },
+  {
+   "calculator": "progress_quantity",
+   "when": "total_qty > 0",
+   "says": "progress_quantity needs planned_qty and/or actual_qty in addition to total_qty \u2014 no invented quantities."
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "always",
+   "says": "rebar_weight needs bar_diameter_mm (mm) and either total_length_m (m), length_per_bar_m with quantity, or total_weight_kg (kg) with mode=weight_to_length."
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "always",
+   "says": "length_per_bar_m needs quantity, the number of bars."
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "always",
+   "says": "give one mass, not 3: total_weight_kg, total_mass_kg, total_mass_t were all given."
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "length_per_bar_m <= 0",
+   "says": "length of one bar must be more than 0"
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "total_length_m <= 0",
+   "says": "total length of all the bars must be more than 0"
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "total_mass_kg <= 0",
+   "says": "total mass must be more than 0"
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "total_mass_t <= 0",
+   "says": "total mass in tonnes must be more than 0"
+  },
+  {
+   "calculator": "rebar_weight",
+   "when": "total_weight_kg <= 0",
+   "says": "total weight must be more than 0"
+  },
+  {
+   "calculator": "resource_line_cost",
+   "when": "daily_output <= 0",
+   "says": "daily_output and day_rate are required (> 0): productivity and rates vary per project and are never assumed here. Supply them from project facts, the knowledge base, or the operator."
+  },
+  {
+   "calculator": "resource_line_cost",
+   "when": "daily_output > 0 and day_rate <= 0",
+   "says": "daily_output and day_rate are required (> 0): productivity and rates vary per project and are never assumed here. Supply them from project facts, the knowledge base, or the operator."
+  },
+  {
+   "calculator": "roi_calculator",
+   "when": "cost == 0",
+   "says": "cost must be non-zero to compute ROI"
+  },
+  {
+   "calculator": "seismic_base_shear",
+   "when": "always",
+   "says": "ASCE 7-16 base shear needs the site and structural-system value(s) sds, r, which belong to the site and the chosen lateral system and are not assumed. Provide them, or give seismic_coefficient (Cs) directly."
+  },
+  {
+   "calculator": "seismic_base_shear",
+   "when": "always",
+   "says": "ASCE 7-16 base shear needs the site and structural-system value(s) r, which belong to the site and the chosen lateral system and are not assumed. Provide them, or give seismic_coefficient (Cs) directly."
+  },
+  {
+   "calculator": "seismic_base_shear",
+   "when": "always",
+   "says": "ASCE 7-16 base shear needs the site and structural-system value(s) sds, which belong to the site and the chosen lateral system and are not assumed. Provide them, or give seismic_coefficient (Cs) directly."
+  },
+  {
+   "calculator": "supervision_ratio",
+   "when": "always",
+   "says": "no quantity given: give at least one discipline's quantity"
+  },
+  {
+   "calculator": "supervision_ratio",
+   "when": "area_m2 > 0 and area_m2 > 0",
+   "says": "project supervision ratios not given"
+  },
+  {
+   "calculator": "supervision_ratio",
+   "when": "concrete_m3 > 0 and concrete_m3 > 0",
+   "says": "project supervision ratios not given"
+  },
+  {
+   "calculator": "supervision_ratio",
+   "when": "electrical_cable_km > 0 and electrical_cable_km > 0",
+   "says": "project supervision ratios not given"
+  },
+  {
+   "calculator": "supervision_ratio",
+   "when": "piping_dia_inch > 0 and piping_dia_inch > 0",
+   "says": "project supervision ratios not given"
+  },
+  {
+   "calculator": "supervision_ratio",
+   "when": "structural_steel_t > 0 and structural_steel_t > 0",
+   "says": "project supervision ratios not given"
+  },
+  {
+   "calculator": "thermal_shrinkage_equivalence",
+   "when": "alpha_c == 0",
+   "says": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "always",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_area_m2 <= 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_height_m != 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_height_m == 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_width_m != 0 and formwork_height_m == 0 and formwork_area_m2 <= 0 and formwork_width_m > 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_width_m != 0 and formwork_width_m > 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_width_m == 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_width_m == 0 and formwork_height_m != 0 and formwork_area_m2 <= 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  },
+  {
+   "calculator": "wind_load_on_formwork",
+   "when": "formwork_width_m == 0 and formwork_height_m == 0 and formwork_area_m2 <= 0",
+   "says": "The wind load check needs the formwork area, or both the width and the height."
+  }
+ ],
+ "last_place_ties": {
+  "break_even_units": 1,
+  "retention_to_date": 1,
+  "net_to_date": 1,
+  "amount_due": 1
+ }
+}
